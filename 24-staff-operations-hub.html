@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 — Staff Operations Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    :root {
+      --mod-core: #4f46e5;
+      --mod-finance: #0d9488;
+      --mod-governance: #b45309;
+      --mod-engage: #be123c;
+      --mod-admin: #6d28d9;
+      --mod-intel: #2563eb;
+      --mosaic-gap: 10px;
+      --card-radius: 14px;
+      --sidebar-width: 280px;
+      --sidebar-bg: #1a1640;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #f5f3ef;
+      background-image: radial-gradient(circle, #d5d0c8 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh; margin: 0;
+    }
+    html[data-bs-theme="dark"] body {
+      background-color: #0f0f0f;
+      background-image: radial-gradient(circle, #222 1px, transparent 1px);
+    }
+    h1,h2,h3,h4,h5,.brand,.nav-pill,.kpi-val { font-family: "Sora", sans-serif; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-width); z-index: 200;
+      background: var(--sidebar-bg);
+      color: #c7c3db;
+      display: flex; flex-direction: column;
+      overflow-y: auto; overflow-x: hidden;
+    }
+    .sidebar-header {
+      padding: 20px 18px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .sidebar-brand {
+      font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.1rem;
+      color: #fff; letter-spacing: -0.5px; margin-bottom: 12px;
+    }
+    .sidebar-brand span {
+      background: linear-gradient(135deg, #7c6cf0, #0d9488);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sidebar-profile-switcher {
+      display: flex; gap: 4px;
+    }
+    .sidebar-profile-btn {
+      padding: 4px 10px; border-radius: 999px; font-size: .68rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,.15); background: transparent;
+      color: #9992b8; cursor: pointer; transition: all .2s;
+      font-family: "Sora", sans-serif;
+    }
+    .sidebar-profile-btn:hover { border-color: rgba(255,255,255,.3); color: #c7c3db; }
+    .sidebar-profile-btn.active { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); }
+
+    .sidebar-section {
+      padding: 16px 0 4px;
+    }
+    .sidebar-section-label {
+      font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+      color: #6e6893; padding: 0 18px 6px;
+    }
+    .sidebar-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 18px; font-size: .82rem;
+      color: #9992b8; cursor: pointer; transition: all .15s;
+      position: relative; text-decoration: none; border: none; background: none; width: 100%;
+      text-align: left;
+    }
+    .sidebar-item:hover { color: #d5d0f0; background: rgba(255,255,255,.04); }
+    .sidebar-item.active {
+      color: #fff; background: rgba(255,255,255,.07);
+    }
+    .sidebar-item.active::before {
+      content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+      width: 3px; background: #7c6cf0; border-radius: 0 2px 2px 0;
+    }
+    .sidebar-item i { font-size: 1rem; width: 20px; text-align: center; }
+    .sidebar-badge {
+      margin-left: auto; font-size: .62rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 999px;
+      background: rgba(239,68,68,.85); color: #fff;
+    }
+    .sidebar-badge.amber { background: rgba(245,158,11,.85); }
+    .sidebar-badge.blue { background: rgba(37,99,235,.7); }
+
+    .sidebar-footer {
+      margin-top: auto; padding: 16px 18px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sidebar-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #7c6cf0, #0d9488);
+      display: grid; place-items: center;
+      color: #fff; font-weight: 700; font-size: .82rem;
+    }
+    .sidebar-user-info { flex: 1; min-width: 0; }
+    .sidebar-user-name { font-size: .82rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-user-role { font-size: .68rem; color: #6e6893; }
+
+    /* ── Main Content Area ── */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+    }
+
+    /* ── Top Bar ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 20px;
+      background: rgba(245,243,239,.82);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    html[data-bs-theme="dark"] .topbar { background: rgba(15,15,15,.85); border-bottom-color: rgba(255,255,255,.06); }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.5px; white-space: nowrap; }
+    .search-box {
+      flex: 1; max-width: 420px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(0,0,0,.04); border: 1.5px solid transparent;
+      font-size: .88rem; color: var(--shell-muted); cursor: pointer; transition: all .2s;
+    }
+    .search-box:hover { border-color: var(--tenant-primary); background: rgba(0,0,0,.02); }
+    html[data-bs-theme="dark"] .search-box { background: rgba(255,255,255,.06); }
+    .topbar-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--shell-border); background: var(--shell-surface);
+      display: grid; place-items: center; cursor: pointer; transition: all .15s;
+      color: var(--shell-muted); font-size: 1.05rem;
+    }
+    .topbar-btn:hover { border-color: var(--tenant-primary); color: var(--tenant-primary); }
+
+    /* ── Hamburger (mobile only) ── */
+    .hamburger-btn {
+      display: none;
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--shell-border); background: var(--shell-surface);
+      place-items: center; cursor: pointer; color: var(--shell-muted); font-size: 1.1rem;
+    }
+
+    /* ── Attention Lane ── */
+    .attention-lane {
+      display: flex; gap: 10px; padding: 12px 20px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .attention-lane::-webkit-scrollbar { height: 4px; }
+    .attention-lane::-webkit-scrollbar-thumb { background: rgba(0,0,0,.15); border-radius: 2px; }
+    .attn-card {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 10px;
+      background: var(--shell-surface); white-space: nowrap;
+      font-size: .82rem; font-weight: 500;
+      border-left: 4px solid #94a3b8;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      flex-shrink: 0;
+    }
+    .attn-card.urgent { border-left-color: #ef4444; color: #b91c1c; }
+    .attn-card.urgent i { color: #ef4444; }
+    .attn-card.warning { border-left-color: #f59e0b; color: #92400e; }
+    .attn-card.warning i { color: #f59e0b; }
+    .attn-card.info { border-left-color: #2563eb; color: #1e40af; }
+    .attn-card.info i { color: #2563eb; }
+    .attn-card.success { border-left-color: #22c55e; color: #166534; }
+    .attn-card.success i { color: #22c55e; }
+    html[data-bs-theme="dark"] .attn-card.urgent { color: #fca5a5; }
+    html[data-bs-theme="dark"] .attn-card.warning { color: #fcd34d; }
+    html[data-bs-theme="dark"] .attn-card.info { color: #93c5fd; }
+    html[data-bs-theme="dark"] .attn-card.success { color: #86efac; }
+
+    /* ── Mosaic Grid ── */
+    .mosaic {
+      display: grid; grid-template-columns: repeat(12, 1fr);
+      gap: var(--mosaic-gap); padding: 0 20px 20px;
+    }
+    .m-card {
+      border-radius: var(--card-radius); background: var(--shell-surface);
+      overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      transition: transform .25s cubic-bezier(.4,0,.2,1), box-shadow .25s cubic-bezier(.4,0,.2,1);
+      position: relative;
+      opacity: 0; transform: translateY(16px); animation: cardIn .5s ease forwards;
+    }
+    .m-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+    .m-card::before { content: ''; display: block; height: 5px; background: var(--mod-color, var(--mod-core)); }
+    .m-card-body { padding: 16px 18px 18px; }
+    .m-card h5 { font-family: "Sora", sans-serif; font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+    .m-card .tagline { font-size: .76rem; color: var(--shell-muted); margin-bottom: 12px; }
+    .m-card .stat-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .m-card .stat { text-align: center; }
+    .m-card .stat .val { font-family: "Sora", sans-serif; font-size: 1.15rem; font-weight: 700; line-height: 1; }
+    .m-card .stat .lbl { font-size: .68rem; color: var(--shell-muted); margin-top: 2px; }
+    .m-card .mini-list { list-style: none; padding: 0; margin: 0; font-size: .78rem; }
+    .m-card .mini-list li { padding: 4px 0; border-bottom: 1px solid var(--shell-border); display: flex; justify-content: space-between; }
+    .m-card .mini-list li:last-child { border: none; }
+    .m-card .badge-row { display: flex; gap: 4px; margin-top: 10px; }
+    .m-card .pbadge { font-size: .62rem; padding: 2px 7px; border-radius: 999px; font-weight: 600; background: rgba(0,0,0,.05); }
+    html[data-bs-theme="dark"] .m-card .pbadge { background: rgba(255,255,255,.08); }
+
+    .mod-core       { --mod-color: var(--mod-core); }
+    .mod-finance    { --mod-color: var(--mod-finance); }
+    .mod-governance { --mod-color: var(--mod-governance); }
+    .mod-engage     { --mod-color: var(--mod-engage); }
+    .mod-admin      { --mod-color: var(--mod-admin); }
+    .mod-intel      { --mod-color: var(--mod-intel); }
+
+    .span-3  { grid-column: span 3; }
+    .span-4  { grid-column: span 4; }
+    .span-6  { grid-column: span 6; }
+    .span-8  { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    /* ── Hero ── */
+    .hero-card {
+      border-radius: var(--card-radius); padding: 28px 32px;
+      background: linear-gradient(135deg, var(--tenant-primary), color-mix(in srgb, var(--tenant-secondary) 60%, var(--tenant-primary)));
+      color: #fff; position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(16px); animation: cardIn .5s ease forwards;
+    }
+    .hero-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.12)'/%3E%3C/svg%3E");
+    }
+    .hero-card * { position: relative; z-index: 1; }
+    .hero-card h2 { font-family: "Sora", sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card p { opacity: .85; font-size: .88rem; margin-bottom: 16px; }
+    .kpi-strip { display: flex; gap: 24px; flex-wrap: wrap; }
+    .kpi-item .kpi-val { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .kpi-item .kpi-lbl { font-size: .72rem; opacity: .7; margin-top: 2px; }
+
+    /* ── Visualizations ── */
+    .mini-bars { display: flex; align-items: flex-end; gap: 3px; height: 36px; }
+    .mini-bars .bar { width: 8px; border-radius: 3px 3px 0 0; background: var(--mod-color, var(--tenant-primary)); opacity: .7; transition: opacity .2s; }
+    .mini-bars .bar:hover { opacity: 1; }
+    .pct-ring {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center; font-size: .72rem; font-weight: 700; font-family: "Sora", sans-serif;
+      background: conic-gradient(var(--mod-color, var(--tenant-primary)) var(--pct), rgba(0,0,0,.08) var(--pct));
+      position: relative;
+    }
+    .pct-ring::after { content: ''; width: 38px; height: 38px; border-radius: 50%; background: var(--shell-surface); position: absolute; }
+    .pct-ring span { z-index: 1; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .status-dot.green { background: #22c55e; }
+    .status-dot.amber { background: #f59e0b; }
+    .status-dot.red   { background: #ef4444; }
+    .sparkline { display: flex; align-items: flex-end; gap: 2px; height: 20px; }
+    .sparkline .dot { width: 4px; border-radius: 2px; background: var(--mod-color, var(--tenant-primary)); opacity: .6; }
+
+    /* ── Highlight (inverted) ── */
+    .m-card.highlight { background: var(--mod-color, var(--mod-core)); }
+    .m-card.highlight::before { display: none; }
+    .m-card.highlight, .m-card.highlight .m-card-body { color: #fff; }
+    .m-card.highlight .tagline { color: rgba(255,255,255,.7); }
+    .m-card.highlight .stat .lbl { color: rgba(255,255,255,.6); }
+    .m-card.highlight .mini-list li { border-color: rgba(255,255,255,.15); color: rgba(255,255,255,.9); }
+    .m-card.highlight .pbadge { background: rgba(255,255,255,.18); color: #fff; }
+
+    /* ── Rubric progress bars ── */
+    .rubric-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .78rem;
+    }
+    .rubric-label { width: 110px; flex-shrink: 0; font-weight: 500; }
+    .rubric-bar-track {
+      flex: 1; height: 8px; border-radius: 4px;
+      background: rgba(180,83,9,.12);
+    }
+    .rubric-bar-fill {
+      height: 100%; border-radius: 4px;
+      background: var(--mod-governance);
+      transition: width .3s ease;
+    }
+    .rubric-score { width: 42px; text-align: right; font-weight: 700; font-family: "Sora", sans-serif; font-size: .78rem; color: var(--mod-governance); }
+
+    /* ── Compliance timeline ── */
+    .compliance-timeline {
+      position: relative; padding-left: 18px; margin-top: 8px;
+    }
+    .compliance-timeline::before {
+      content: ''; position: absolute; left: 5px; top: 4px; bottom: 4px;
+      width: 2px; background: rgba(180,83,9,.2); border-radius: 1px;
+    }
+    .compliance-item {
+      position: relative; padding: 4px 0 8px; font-size: .76rem;
+    }
+    .compliance-item::before {
+      content: ''; position: absolute; left: -18px; top: 8px;
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 2px solid var(--mod-governance); background: var(--shell-surface);
+    }
+    .compliance-item.done::before { background: var(--mod-governance); }
+    .compliance-item.overdue::before { border-color: #ef4444; background: #ef4444; }
+
+    /* ── Funnel visualization ── */
+    .funnel-stages { display: flex; gap: 4px; margin: 12px 0; }
+    .funnel-stage {
+      padding: 10px 8px; border-radius: 6px; text-align: center; flex: 1;
+      transition: transform .15s;
+    }
+    .funnel-stage:hover { transform: scale(1.04); }
+    .funnel-stage .funnel-count { font-weight: 700; font-size: 1.25rem; font-family: "Sora", sans-serif; }
+    .funnel-stage .funnel-label { font-size: .68rem; color: var(--shell-muted); margin-top: 2px; }
+    .funnel-stage .funnel-value { font-size: .66rem; color: var(--mod-governance); font-weight: 600; margin-top: 1px; }
+
+    /* ── Vote items ── */
+    .vote-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 0; border-bottom: 1px solid var(--shell-border);
+      font-size: .78rem;
+    }
+    .vote-item:last-child { border: none; }
+    .vote-deadline {
+      margin-left: auto; font-size: .68rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .vote-deadline.soon { background: rgba(245,158,11,.12); color: #92400e; }
+    .vote-deadline.imminent { background: rgba(239,68,68,.12); color: #b91c1c; }
+    .vote-deadline.ok { background: rgba(34,197,94,.12); color: #166534; }
+    html[data-bs-theme="dark"] .vote-deadline.soon { color: #fcd34d; }
+    html[data-bs-theme="dark"] .vote-deadline.imminent { color: #fca5a5; }
+    html[data-bs-theme="dark"] .vote-deadline.ok { color: #86efac; }
+
+    /* ── Banner ── */
+    .banner-card {
+      border-radius: var(--card-radius); padding: 16px 24px;
+      background: linear-gradient(90deg, var(--mod-admin), color-mix(in srgb, var(--mod-admin) 60%, var(--mod-intel)));
+      color: #fff; display: flex; align-items: center; gap: 16px;
+      opacity: 0; transform: translateY(16px); animation: cardIn .5s ease forwards; animation-delay: .7s;
+    }
+    .banner-card h5 { font-family: "Sora", sans-serif; font-size: .92rem; margin: 0; }
+    .banner-card p { font-size: .78rem; opacity: .8; margin: 4px 0 0; }
+
+    /* ── Embed Slot ── */
+    .embed-slot-mosaic {
+      border: 1.5px dashed color-mix(in srgb, var(--tenant-secondary) 40%, var(--shell-border));
+      border-radius: var(--card-radius); padding: 14px 20px;
+      margin: 0 20px 12px; font-size: .78rem; color: var(--shell-muted);
+      background: color-mix(in srgb, var(--tenant-secondary) 5%, var(--shell-surface));
+    }
+
+    /* ── Theme Workbench ── */
+    .workbench { padding: 20px; }
+    .wb-toggle {
+      font-size: .78rem; font-weight: 600; cursor: pointer;
+      padding: 6px 16px; border-radius: 999px;
+      border: 1px solid var(--shell-border); background: var(--shell-surface);
+      font-family: "Sora", sans-serif; color: var(--bs-body-color);
+    }
+    .wb-panel { margin-top: 12px; }
+    .wb-panel label { font-size: .75rem; font-weight: 500; }
+
+    /* ── Animations ── */
+    @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+    .m-card:nth-child(1)  { animation-delay: .04s; }
+    .m-card:nth-child(2)  { animation-delay: .08s; }
+    .m-card:nth-child(3)  { animation-delay: .12s; }
+    .m-card:nth-child(4)  { animation-delay: .16s; }
+    .m-card:nth-child(5)  { animation-delay: .20s; }
+    .m-card:nth-child(6)  { animation-delay: .24s; }
+    .m-card:nth-child(7)  { animation-delay: .28s; }
+    .m-card:nth-child(8)  { animation-delay: .32s; }
+    .m-card:nth-child(9)  { animation-delay: .36s; }
+    .m-card:nth-child(10) { animation-delay: .40s; }
+    .m-card:nth-child(11) { animation-delay: .44s; }
+    .m-card:nth-child(12) { animation-delay: .48s; }
+    .m-card:nth-child(13) { animation-delay: .52s; }
+    .m-card:nth-child(14) { animation-delay: .56s; }
+    .m-card:nth-child(15) { animation-delay: .60s; }
+    .m-card:nth-child(n+16) { animation-delay: .64s; }
+    .hero-card { animation-delay: 0s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 991px) {
+      .span-3, .span-4 { grid-column: span 6; }
+      .span-8 { grid-column: span 12; }
+    }
+    @media (max-width: 767px) {
+      .sidebar { display: none; }
+      .sidebar.mobile-open { display: flex; width: 280px; z-index: 999; }
+      .sidebar-overlay {
+        display: none; position: fixed; inset: 0;
+        background: rgba(0,0,0,.5); z-index: 998;
+      }
+      .sidebar-overlay.active { display: block; }
+      .main-content { margin-left: 0; }
+      .hamburger-btn { display: grid; }
+      .mosaic { grid-template-columns: 1fr; }
+      .span-3,.span-4,.span-6,.span-8,.span-12 { grid-column: span 1; }
+      .topbar { flex-wrap: wrap; gap: 8px; }
+      .search-box { order: 10; max-width: 100%; flex-basis: 100%; }
+      .kpi-strip { gap: 16px; }
+      .kpi-item .kpi-val { font-size: 1.2rem; }
+      .hero-card { padding: 20px; }
+      .hero-card h2 { font-size: 1.2rem; }
+      .banner-card { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .mosaic { padding: 0 12px 16px; gap: 8px; }
+      .attention-lane {
+        flex-direction: column; padding: 8px 12px;
+      }
+      .attn-card { white-space: normal; }
+    }
+    .hidden-profile { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- TENANT HEADER EMBED (very top) -->
+<div class="embed-slot-mosaic" style="margin:0;border-radius:0"><i class="bi bi-code-square"></i> Tenant header embed slot &mdash; custom HTML/branding injected here</div>
+
+<!-- ═══ SIDEBAR OVERLAY (mobile) ═══ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand"><span>Atlas</span> Giving&nbsp;OS</div>
+    <div class="sidebar-profile-switcher">
+      <button class="sidebar-profile-btn active" onclick="setProfile('community')">Community</button>
+      <button class="sidebar-profile-btn" onclick="setProfile('private')">Private</button>
+    </div>
+  </div>
+
+  <!-- Core -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Core</div>
+    <button class="sidebar-item active"><i class="bi bi-grid-1x2"></i> Dashboard Home</button>
+    <button class="sidebar-item"><i class="bi bi-lightning-charge"></i> Quick Actions</button>
+    <button class="sidebar-item"><i class="bi bi-send-check"></i> Grant Recommendations</button>
+    <button class="sidebar-item"><i class="bi bi-inbox-fill"></i> Draft Queue <span class="sidebar-badge blue">3</span></button>
+    <button class="sidebar-item"><i class="bi bi-clock-history"></i> Grant &amp; Gift History</button>
+    <button class="sidebar-item"><i class="bi bi-lightbulb"></i> Funding Opportunities</button>
+  </div>
+
+  <!-- Finance -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Finance</div>
+    <button class="sidebar-item"><i class="bi bi-wallet2"></i> Fund Summary</button>
+    <button class="sidebar-item"><i class="bi bi-people"></i> Fund Advisor Console</button>
+    <button class="sidebar-item"><i class="bi bi-credit-card-2-front"></i> Donations &amp; Checkout</button>
+    <button class="sidebar-item"><i class="bi bi-arrow-repeat"></i> Recurring Giving</button>
+    <button class="sidebar-item"><i class="bi bi-person-badge"></i> Fund Profile</button>
+    <button class="sidebar-item"><i class="bi bi-bar-chart-line"></i> Endowment &amp; Portfolio</button>
+    <button class="sidebar-item"><i class="bi bi-graph-down-arrow"></i> Cash-Flow Forecasting</button>
+  </div>
+
+  <!-- Intelligence -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Intelligence</div>
+    <button class="sidebar-item"><i class="bi bi-graph-up-arrow"></i> Analytics Workspace</button>
+    <button class="sidebar-item"><i class="bi bi-file-earmark-ruled"></i> Fund Statements</button>
+    <button class="sidebar-item"><i class="bi bi-folder2-open"></i> Documents</button>
+    <button class="sidebar-item"><i class="bi bi-bullseye"></i> Impact &amp; Outcomes</button>
+  </div>
+
+  <!-- Governance -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Governance</div>
+    <button class="sidebar-item"><i class="bi bi-shield-check"></i> Board Governance</button>
+    <button class="sidebar-item"><i class="bi bi-funnel"></i> Grant Pipeline <span class="sidebar-badge amber">12</span></button>
+    <button class="sidebar-item"><i class="bi bi-card-checklist"></i> Review &amp; Scoring</button>
+    <button class="sidebar-item"><i class="bi bi-person-x"></i> COI Attestation</button>
+    <button class="sidebar-item"><i class="bi bi-search-heart"></i> Due Diligence</button>
+    <button class="sidebar-item"><i class="bi bi-clipboard2-check"></i> Post-Award &amp; Compliance <span class="sidebar-badge">2</span></button>
+    <button class="sidebar-item"><i class="bi bi-calculator"></i> Commitment &amp; Payout</button>
+  </div>
+
+  <!-- Admin & Ops -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Admin &amp; Ops</div>
+    <button class="sidebar-item"><i class="bi bi-list-task"></i> Task Inbox <span class="sidebar-badge">7</span></button>
+    <button class="sidebar-item"><i class="bi bi-chat-square-text"></i> Messaging Center</button>
+    <button class="sidebar-item"><i class="bi bi-bell-fill"></i> Notifications Engine</button>
+    <button class="sidebar-item"><i class="bi bi-chat-dots"></i> Commenting &amp; Collaboration</button>
+    <button class="sidebar-item"><i class="bi bi-gear-wide-connected"></i> Admin Studio</button>
+    <button class="sidebar-item"><i class="bi bi-plug"></i> Integration Hub</button>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-avatar">SM</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Sarah Mitchell</div>
+      <div class="sidebar-user-role">Program Officer</div>
+    </div>
+    <button class="topbar-btn" id="modeToggle" title="Toggle dark mode" style="border-color:rgba(255,255,255,.12);background:transparent;color:#9992b8;width:32px;height:32px;font-size:.9rem"><i class="bi bi-moon-stars"></i></button>
+  </div>
+</nav>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="main-content">
+
+  <!-- ═══ TOP BAR ═══ -->
+  <div class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn" onclick="openSidebar()"><i class="bi bi-list"></i></button>
+    <div class="search-box"><i class="bi bi-search"></i> Search modules, funds, orgs&hellip; <kbd style="margin-left:auto;font-size:.68rem;opacity:.5">&#8984;K</kbd></div>
+    <div style="flex:1"></div>
+    <button class="topbar-btn" title="Notifications" style="position:relative">
+      <i class="bi bi-bell"></i>
+      <span style="position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:2px solid var(--shell-surface)"></span>
+    </button>
+    <button class="topbar-btn" title="Help"><i class="bi bi-question-circle"></i></button>
+    <div style="font-size:.82rem;font-weight:500;white-space:nowrap;color:var(--shell-muted)"><span id="profileLabel">Community Foundation</span></div>
+  </div>
+
+  <!-- ═══ ATTENTION LANE ═══ -->
+  <div class="attention-lane">
+    <div class="attn-card urgent"><i class="bi bi-exclamation-triangle-fill"></i> 2 overdue reports</div>
+    <div class="attn-card warning"><i class="bi bi-clock-fill"></i> 3 reviews due this week</div>
+    <div class="attn-card info"><i class="bi bi-envelope-fill"></i> 4 unread messages</div>
+    <div class="attn-card success"><i class="bi bi-check-circle-fill"></i> Grant #847 approved</div>
+    <div class="attn-card warning"><i class="bi bi-person-exclamation"></i> COI attestation pending</div>
+    <div class="attn-card info"><i class="bi bi-calendar-check"></i> Board meeting in 5 days</div>
+  </div>
+
+  <!-- ═══ MOSAIC GRID ═══ -->
+  <div class="mosaic">
+
+    <!-- ════ OPERATIONAL KPI HERO (span-12) ════ -->
+    <div class="hero-card span-12" data-profiles="community private">
+      <h2><i class="bi bi-speedometer2"></i> Operations Overview</h2>
+      <p>Staff dashboard for <strong id="heroProfileLabel">Community Foundation</strong>. Real-time operational metrics.</p>
+      <div class="kpi-strip">
+        <div class="kpi-item"><div class="kpi-val">142</div><div class="kpi-lbl">Active Grants</div></div>
+        <div class="kpi-item"><div class="kpi-val">$3.8M</div><div class="kpi-lbl">Pipeline Value</div></div>
+        <div class="kpi-item"><div class="kpi-val">3.2 days</div><div class="kpi-lbl">Avg Processing</div></div>
+        <div class="kpi-item"><div class="kpi-val">96%</div><div class="kpi-lbl">Compliance Rate</div></div>
+        <div class="kpi-item"><div class="kpi-val">$1.2M</div><div class="kpi-lbl">Distributed YTD</div></div>
+      </div>
+    </div>
+
+    <!-- ════ CORE MODULE ════ -->
+
+    <!-- Dashboard Home (span-4) -->
+    <div class="m-card span-4 mod-core" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-grid-1x2"></i> Dashboard Home</h5>
+        <div class="tagline">Personalized landing, recent activity feed</div>
+        <ul class="mini-list">
+          <li><span>Rivera Family Fund - distribution</span><span style="font-size:.68rem;color:var(--shell-muted)">2h ago</span></li>
+          <li><span>Grant #846 moved to review</span><span style="font-size:.68rem;color:var(--shell-muted)">5h ago</span></li>
+          <li><span>New LOI from Youth Alliance</span><span style="font-size:.68rem;color:var(--shell-muted)">1d ago</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Quick Actions (span-4, highlight) -->
+    <div class="m-card span-4 mod-core highlight" data-profiles="community private" style="--mod-color:var(--mod-core)">
+      <div class="m-card-body">
+        <h5><i class="bi bi-lightning-charge"></i> Quick Actions</h5>
+        <div class="tagline">Common tasks at a glance</div>
+        <div class="d-flex flex-column gap-2" style="font-size:.82rem;">
+          <div style="padding:8px 12px;background:rgba(255,255,255,.15);border-radius:8px;cursor:pointer"><i class="bi bi-plus-circle"></i> New Grant Recommendation</div>
+          <div style="padding:8px 12px;background:rgba(255,255,255,.15);border-radius:8px;cursor:pointer"><i class="bi bi-funnel"></i> Advance Pipeline Item</div>
+          <div style="padding:8px 12px;background:rgba(255,255,255,.15);border-radius:8px;cursor:pointer"><i class="bi bi-file-earmark-arrow-down"></i> Generate Board Packet</div>
+          <div style="padding:8px 12px;background:rgba(255,255,255,.15);border-radius:8px;cursor:pointer"><i class="bi bi-clipboard2-check"></i> Review Compliance Report</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grant Recommendations (span-4) -->
+    <div class="m-card span-4 mod-core" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-send-check"></i> Grant Recommendations</h5>
+        <div class="tagline">Org grants, interfund, search &amp; validation</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-core)">23</div><div class="lbl">This Quarter</div></div>
+          <div class="stat"><div class="val">$182K</div><div class="lbl">Recommended</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:.76rem;color:var(--shell-muted)">
+          <i class="bi bi-building"></i> Org search &middot; <i class="bi bi-arrow-left-right"></i> Interfund &middot; <i class="bi bi-calendar3"></i> Recurring
+        </div>
+      </div>
+    </div>
+
+    <!-- Draft Queue (span-4) -->
+    <div class="m-card span-4 mod-core" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-inbox-fill"></i> Draft Queue</h5>
+        <div class="tagline">Pending drafts, batch submit, edit &amp; delete</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-core)">3</div><div class="lbl">Pending</div></div>
+          <div class="stat"><div class="val">$45K</div><div class="lbl">Total Value</div></div>
+        </div>
+        <ul class="mini-list" style="margin-top:8px">
+          <li><span>Habitat for Humanity</span><span>$15,000</span></li>
+          <li><span>Local Arts Council</span><span>$20,000</span></li>
+          <li><span>Youth STEM Initiative</span><span>$10,000</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Grant & Gift History (span-4) -->
+    <div class="m-card span-4 mod-core" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-clock-history"></i> Grant &amp; Gift History</h5>
+        <div class="tagline">Filter, search, XLSX export</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">847</div><div class="lbl">Grants</div></div>
+          <div class="stat"><div class="val">1,204</div><div class="lbl">Gifts</div></div>
+          <div class="stat">
+            <div class="mini-bars" style="--mod-color:var(--mod-core)">
+              <div class="bar" style="height:60%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:45%"></div>
+              <div class="bar" style="height:80%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:90%"></div>
+            </div>
+            <div class="lbl">Trend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Funding Opportunities (span-4) -->
+    <div class="m-card span-4 mod-core" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-lightbulb"></i> Funding Opportunities</h5>
+        <div class="tagline">Featured programs, opportunity details</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-core)">12</div><div class="lbl">Active</div></div>
+          <div class="stat"><div class="val">3</div><div class="lbl">Featured</div></div>
+        </div>
+        <div style="margin-top:8px;font-size:.76rem"><span class="status-dot green"></span> Environment &middot; <span class="status-dot amber"></span> Education &middot; <span class="status-dot" style="background:var(--mod-core)"></span> Health</div>
+      </div>
+    </div>
+
+    <!-- ════ FINANCE MODULE ════ -->
+
+    <!-- Fund Summary (span-6) -->
+    <div class="m-card span-6 mod-finance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-wallet2"></i> Fund Summary</h5>
+        <div class="tagline">Balance, spendable, distributions, fund-level details</div>
+        <div class="stat-row" style="margin-bottom:12px;">
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">$2,418,600</div><div class="lbl">Balance</div></div>
+          <div class="stat"><div class="val">$1,847,200</div><div class="lbl">Spendable</div></div>
+          <div class="stat"><div class="val">$340,000</div><div class="lbl">Pending</div></div>
+        </div>
+        <ul class="mini-list">
+          <li><span>Scheduled Distributions</span><span style="font-weight:600">4 upcoming</span></li>
+          <li><span>Min Balance Enforced</span><span><span class="status-dot green"></span> Yes</span></li>
+          <li><span>Fund Code</span><span style="font-family:monospace;font-size:.75rem">CF-2024-0847</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Fund Advisor Console (span-6) -->
+    <div class="m-card span-6 mod-finance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-people"></i> Fund Advisor Console</h5>
+        <div class="tagline">Fund selection, multi-advisor delegates, household view</div>
+        <ul class="mini-list">
+          <li><span>Rivera Family Fund</span><span style="font-weight:600;color:var(--mod-finance)">$1.2M</span></li>
+          <li><span>Rivera Education Fund</span><span style="font-weight:600">$680K</span></li>
+          <li><span>Arts &amp; Culture DAF</span><span style="font-weight:600">$538K</span></li>
+        </ul>
+        <div style="margin-top:10px;font-size:.78rem;color:var(--shell-muted)"><i class="bi bi-person-plus"></i> 2 delegate advisors &middot; 1 household linked</div>
+        <div class="badge-row"><span class="pbadge">Community</span><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+    <!-- Donations & Checkout (span-4) -->
+    <div class="m-card span-4 mod-finance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-credit-card-2-front"></i> Donations &amp; Checkout</h5>
+        <div class="tagline">Stripe payments, dedications, receipts</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">$86K</div><div class="lbl">This Year</div></div>
+          <div class="stat"><div class="val">34</div><div class="lbl">Transactions</div></div>
+        </div>
+        <div style="margin-top:8px;font-size:.76rem;color:var(--shell-muted)">
+          <i class="bi bi-stripe"></i> Stripe &middot; <i class="bi bi-gift"></i> Dedications &middot; <i class="bi bi-receipt"></i> Auto-receipt
+        </div>
+      </div>
+    </div>
+
+    <!-- Recurring Giving (span-4) -->
+    <div class="m-card span-4 mod-finance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-arrow-repeat"></i> Recurring Giving</h5>
+        <div class="tagline">Manage subscriptions, retry, pause</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">6</div><div class="lbl">Active</div></div>
+          <div class="stat"><div class="val" style="color:var(--mod-governance)">1</div><div class="lbl">Retry</div></div>
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">$4,200</div><div class="lbl">Monthly</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fund Profile (span-4) -->
+    <div class="m-card span-4 mod-finance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-person-badge"></i> Fund Profile</h5>
+        <div class="tagline">Name, purpose, anonymity, extended profile</div>
+        <ul class="mini-list">
+          <li><span>Formal Name</span><span>Rivera Family Fund</span></li>
+          <li><span>Anonymity</span><span><span class="status-dot green"></span> Off</span></li>
+          <li><span>Giving Profile</span><span style="color:var(--mod-finance)">Edit &rarr;</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Endowment & Portfolio (span-4) -->
+    <div class="m-card span-4 mod-finance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-bar-chart-line"></i> Endowment &amp; Portfolio</h5>
+        <div class="tagline">Investment performance, benchmarks</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">+8.4%</div><div class="lbl">YTD Return</div></div>
+          <div class="stat"><div class="val">+7.1%</div><div class="lbl">Benchmark</div></div>
+        </div>
+        <div class="badge-row"><span class="pbadge">Community</span><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+    <!-- Cash-Flow Forecasting (span-4) -->
+    <div class="m-card span-4 mod-finance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-graph-down-arrow"></i> Cash-Flow Forecasting</h5>
+        <div class="tagline">Budget workspace, overcommitment prevention</div>
+        <div class="sparkline" style="margin:8px 0;--mod-color:var(--mod-finance)">
+          <div class="dot" style="height:12px"></div><div class="dot" style="height:16px"></div><div class="dot" style="height:10px"></div>
+          <div class="dot" style="height:18px"></div><div class="dot" style="height:14px"></div><div class="dot" style="height:8px"></div>
+          <div class="dot" style="height:20px"></div><div class="dot" style="height:15px"></div>
+        </div>
+        <div style="font-size:.76rem;color:var(--shell-muted)"><span class="status-dot green"></span> No overcommitment risk</div>
+        <div class="badge-row"><span class="pbadge">Community</span><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+    <!-- ════ INTELLIGENCE MODULE ════ -->
+
+    <!-- Analytics Workspace (span-8) -->
+    <div class="m-card span-8 mod-intel" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-graph-up-arrow"></i> Analytics Workspace</h5>
+        <div class="tagline">Chart catalog, drill-through, board-ready reports, embedded analytics</div>
+        <div style="display:flex;gap:24px;align-items:flex-end;margin-top:8px;flex-wrap:wrap">
+          <div class="mini-bars" style="height:56px;--mod-color:var(--mod-intel)">
+            <div class="bar" style="height:40%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:85%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:95%"></div>
+            <div class="bar" style="height:60%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:75%"></div>
+            <div class="bar" style="height:55%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:90%"></div>
+          </div>
+          <div class="stat"><div class="val">6</div><div class="lbl">Chart Types</div></div>
+          <div class="stat"><div class="val">14</div><div class="lbl">Saved Views</div></div>
+          <div class="stat">
+            <div class="pct-ring" style="--pct:72%;--mod-color:var(--mod-intel)"><span>72%</span></div>
+            <div class="lbl">Grant Utilization</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fund Statements (span-4) -->
+    <div class="m-card span-4 mod-intel" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-file-earmark-ruled"></i> Fund Statements</h5>
+        <div class="tagline">PDF generation, date range, fiscal year</div>
+        <ul class="mini-list">
+          <li><span>Q4 2025 Statement</span><span><i class="bi bi-download" style="color:var(--mod-intel)"></i></span></li>
+          <li><span>Q3 2025 Statement</span><span><i class="bi bi-download" style="color:var(--mod-intel)"></i></span></li>
+          <li><span>Annual 2024</span><span><i class="bi bi-download" style="color:var(--mod-intel)"></i></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Documents (span-4) -->
+    <div class="m-card span-4 mod-intel" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-folder2-open"></i> Documents</h5>
+        <div class="tagline">Global + fund-specific, SharePoint</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">48</div><div class="lbl">Total Docs</div></div>
+          <div class="stat"><div class="val">12</div><div class="lbl">Fund-Specific</div></div>
+        </div>
+        <div style="margin-top:8px;font-size:.76rem;color:var(--shell-muted)">
+          <i class="bi bi-shield-lock"></i> Permission-gated &middot; <i class="bi bi-cloud-arrow-down"></i> Streaming download
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact & Outcomes (span-4) -->
+    <div class="m-card span-4 mod-intel" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-bullseye"></i> Impact &amp; Outcomes</h5>
+        <div class="tagline">KPI rollups, strategy areas, mission metrics</div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="pct-ring" style="--pct:85%;--mod-color:var(--mod-intel)"><span>85%</span></div>
+            <div class="lbl">Goal Progress</div>
+          </div>
+          <div class="stat"><div class="val">12</div><div class="lbl">Active KPIs</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ GOVERNANCE MODULE (Enhanced, Larger Cards) ════ -->
+
+    <!-- Grant Pipeline (span-8, enhanced funnel) -->
+    <div class="m-card span-8 mod-governance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-funnel-fill"></i> Grant Pipeline</h5>
+        <div class="tagline">LOI intake, applications, reviewer scoring, rubrics &mdash; full funnel view</div>
+        <div class="funnel-stages">
+          <div class="funnel-stage" style="background:rgba(180,83,9,.10)">
+            <div class="funnel-count">8</div>
+            <div class="funnel-label">LOI Received</div>
+            <div class="funnel-value">$620K</div>
+          </div>
+          <div class="funnel-stage" style="background:rgba(180,83,9,.18)">
+            <div class="funnel-count">12</div>
+            <div class="funnel-label">Application</div>
+            <div class="funnel-value">$1.4M</div>
+          </div>
+          <div class="funnel-stage" style="background:rgba(180,83,9,.28)">
+            <div class="funnel-count">6</div>
+            <div class="funnel-label">In Review</div>
+            <div class="funnel-value">$890K</div>
+          </div>
+          <div class="funnel-stage" style="background:rgba(180,83,9,.42)">
+            <div class="funnel-count">4</div>
+            <div class="funnel-label">Approved</div>
+            <div class="funnel-value">$540K</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:4px">
+          <div style="flex:2;height:6px;border-radius:3px;background:var(--mod-governance);opacity:.25"></div>
+          <div style="flex:3;height:6px;border-radius:3px;background:var(--mod-governance);opacity:.45"></div>
+          <div style="flex:2;height:6px;border-radius:3px;background:var(--mod-governance);opacity:.65"></div>
+          <div style="flex:1;height:6px;border-radius:3px;background:var(--mod-governance);opacity:1"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:.72rem;color:var(--shell-muted)">
+          <span>Total Pipeline: $3.45M</span>
+          <span>Conversion Rate: 50%</span>
+          <span>Avg Time-to-Decision: 28 days</span>
+        </div>
+        <div class="badge-row"><span class="pbadge">Private</span><span class="pbadge">Community</span></div>
+      </div>
+    </div>
+
+    <!-- Review & Scoring Engine (span-6, enhanced rubric) -->
+    <div class="m-card span-6 mod-governance" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-card-checklist"></i> Review &amp; Scoring Engine</h5>
+        <div class="tagline">Rubric-based evaluation, multi-reviewer scoring, weighted criteria</div>
+        <div style="margin-top:8px">
+          <div class="rubric-row">
+            <div class="rubric-label">Program Alignment</div>
+            <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:84%"></div></div>
+            <div class="rubric-score">4.2/5</div>
+          </div>
+          <div class="rubric-row">
+            <div class="rubric-label">Financial Health</div>
+            <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:76%"></div></div>
+            <div class="rubric-score">3.8/5</div>
+          </div>
+          <div class="rubric-row">
+            <div class="rubric-label">Impact Potential</div>
+            <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:90%"></div></div>
+            <div class="rubric-score">4.5/5</div>
+          </div>
+          <div class="rubric-row">
+            <div class="rubric-label">Org Capacity</div>
+            <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:72%"></div></div>
+            <div class="rubric-score">3.6/5</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:10px;font-size:.76rem;color:var(--shell-muted)">
+          <span><i class="bi bi-people"></i> 4 active reviewers</span>
+          <span><i class="bi bi-file-earmark-check"></i> 6 pending reviews</span>
+        </div>
+        <div class="badge-row"><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+    <!-- Board Governance (span-6, enhanced vote items) -->
+    <div class="m-card span-6 mod-governance" data-profiles="private community">
+      <div class="m-card-body">
+        <h5><i class="bi bi-shield-check"></i> Board Governance</h5>
+        <div class="tagline">Packet assembly, voting, COI attestation, eSignature</div>
+        <div class="stat-row" style="margin-bottom:10px">
+          <div class="stat"><div class="val" style="color:var(--mod-governance)">3</div><div class="lbl">Pending Votes</div></div>
+          <div class="stat"><div class="val">1</div><div class="lbl">COI Review</div></div>
+          <div class="stat"><div class="val">5</div><div class="lbl">Board Packets</div></div>
+        </div>
+        <div style="font-size:.72rem;font-weight:600;color:var(--shell-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Upcoming Votes</div>
+        <div class="vote-item">
+          <span class="status-dot amber"></span>
+          <span>Q1 Grant Slate ($420K)</span>
+          <span class="vote-deadline imminent">2 days left</span>
+        </div>
+        <div class="vote-item">
+          <span class="status-dot amber"></span>
+          <span>Investment Policy Amendment</span>
+          <span class="vote-deadline soon">5 days left</span>
+        </div>
+        <div class="vote-item">
+          <span class="status-dot green"></span>
+          <span>Annual Budget Approval</span>
+          <span class="vote-deadline ok">12 days left</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--shell-muted);margin-top:8px"><i class="bi bi-pen"></i> eSignature workflow active</div>
+        <div class="badge-row"><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+    <!-- COI Attestation (span-4) -->
+    <div class="m-card span-4 mod-governance" data-profiles="private community">
+      <div class="m-card-body">
+        <h5><i class="bi bi-person-x"></i> COI Attestation</h5>
+        <div class="tagline">Conflict of interest declarations, annual review</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-governance)">1</div><div class="lbl">Pending</div></div>
+          <div class="stat"><div class="val">8</div><div class="lbl">Completed</div></div>
+        </div>
+        <ul class="mini-list" style="margin-top:8px">
+          <li><span>Board Member Chen</span><span><span class="status-dot red"></span> Pending</span></li>
+          <li><span>Board Member Park</span><span><span class="status-dot green"></span> Complete</span></li>
+        </ul>
+        <div class="badge-row"><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+    <!-- Due Diligence (span-4) -->
+    <div class="m-card span-4 mod-governance" data-profiles="private community">
+      <div class="m-card-body">
+        <h5><i class="bi bi-search-heart"></i> Due Diligence</h5>
+        <div class="tagline">Nonprofit profiles, risk assessment, verification</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">142</div><div class="lbl">Profiles</div></div>
+          <div class="stat"><div class="val" style="color:#22c55e">94%</div><div class="lbl">Verified</div></div>
+        </div>
+        <div style="margin-top:8px;font-size:.76rem;color:var(--shell-muted)">
+          <span class="status-dot red"></span> 3 flagged &middot; <span class="status-dot amber"></span> 5 pending review
+        </div>
+        <div class="badge-row"><span class="pbadge">Private</span><span class="pbadge">Community</span></div>
+      </div>
+    </div>
+
+    <!-- Post-Award & Compliance (span-6, enhanced timeline) -->
+    <div class="m-card span-6 mod-governance" data-profiles="private community">
+      <div class="m-card-body">
+        <h5><i class="bi bi-clipboard2-check"></i> Post-Award &amp; Compliance</h5>
+        <div class="tagline">Reporting collection, compliance tracking, milestone monitoring</div>
+        <div class="stat-row" style="margin-bottom:8px">
+          <div class="stat"><div class="val">8</div><div class="lbl">Reports Due</div></div>
+          <div class="stat"><div class="val" style="color:#ef4444">2</div><div class="lbl">Overdue</div></div>
+          <div class="stat"><div class="val" style="color:#22c55e">96%</div><div class="lbl">Compliance</div></div>
+        </div>
+        <div style="font-size:.72rem;font-weight:600;color:var(--shell-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Compliance Calendar</div>
+        <div class="compliance-timeline">
+          <div class="compliance-item overdue">
+            <div style="font-weight:600">Feb 15 &mdash; Youth Alliance interim report</div>
+            <div style="font-size:.68rem;color:#ef4444">14 days overdue</div>
+          </div>
+          <div class="compliance-item overdue">
+            <div style="font-weight:600">Feb 28 &mdash; Green Cities final report</div>
+            <div style="font-size:.68rem;color:#ef4444">1 day overdue</div>
+          </div>
+          <div class="compliance-item">
+            <div style="font-weight:600">Mar 15 &mdash; Arts Council Q1 report</div>
+            <div style="font-size:.68rem;color:var(--shell-muted)">Due in 14 days</div>
+          </div>
+          <div class="compliance-item">
+            <div style="font-weight:600">Mar 31 &mdash; STEM Initiative milestone</div>
+            <div style="font-size:.68rem;color:var(--shell-muted)">Due in 30 days</div>
+          </div>
+        </div>
+        <div class="badge-row"><span class="pbadge">Private</span><span class="pbadge">Community</span></div>
+      </div>
+    </div>
+
+    <!-- Commitment & Payout (span-4) -->
+    <div class="m-card span-4 mod-governance" data-profiles="private community">
+      <div class="m-card-body">
+        <h5><i class="bi bi-calculator"></i> Commitment &amp; Payout</h5>
+        <div class="tagline">Multi-year simulator, payout policy</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">$1.2M</div><div class="lbl">Committed</div></div>
+          <div class="stat"><div class="val">5.2%</div><div class="lbl">Payout Rate</div></div>
+        </div>
+        <div class="badge-row"><span class="pbadge">Private</span><span class="pbadge">Community</span></div>
+      </div>
+    </div>
+
+    <!-- ════ ADMIN & OPS MODULE ════ -->
+
+    <!-- Task Inbox (span-4) -->
+    <div class="m-card span-4 mod-admin" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-list-task"></i> Task Inbox</h5>
+        <div class="tagline">SLAs, escalations, assignments</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-admin)">7</div><div class="lbl">Open Tasks</div></div>
+          <div class="stat"><div class="val" style="color:#ef4444">2</div><div class="lbl">Overdue</div></div>
+        </div>
+        <ul class="mini-list" style="margin-top:8px">
+          <li><span>Review LOI #412</span><span><span class="status-dot red"></span> SLA breach</span></li>
+          <li><span>Approve distribution</span><span><span class="status-dot amber"></span> 4h left</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Messaging Center (span-4) -->
+    <div class="m-card span-4 mod-admin" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-chat-square-text"></i> Messaging Center</h5>
+        <div class="tagline">Secure inbox, replies, announcements</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">4</div><div class="lbl">Unread</div></div>
+          <div class="stat"><div class="val">1</div><div class="lbl">Announcement</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications Engine (span-4) -->
+    <div class="m-card span-4 mod-admin" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-bell-fill"></i> Notifications Engine</h5>
+        <div class="tagline">Rules, in-app + email + SMS channels</div>
+        <ul class="mini-list">
+          <li><span>Grant Approved</span><span><span class="status-dot green"></span> Email + In-App</span></li>
+          <li><span>Payment Failed</span><span><span class="status-dot red"></span> SMS + Email</span></li>
+          <li><span>Report Due</span><span><span class="status-dot amber"></span> In-App</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Commenting & Collaboration (span-4) -->
+    <div class="m-card span-4 mod-admin" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-chat-dots"></i> Commenting &amp; Collaboration</h5>
+        <div class="tagline">@mentions, shared notes on grants</div>
+        <div style="font-size:.8rem;margin-top:6px">
+          <div style="padding:6px 0;border-bottom:1px solid var(--shell-border)"><strong>@sarah</strong> reviewed Rivera Family grant &middot; 2h</div>
+          <div style="padding:6px 0"><strong>@mike</strong> flagged COI on Chen Foundation &middot; 5h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Studio (span-8) -->
+    <div class="m-card span-8 mod-admin" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-gear-wide-connected"></i> Admin Studio</h5>
+        <div class="tagline">Workflow designer, form builder, permissions, branding, tenant settings</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <div style="padding:10px 16px;border-radius:10px;background:rgba(109,40,217,.08);font-size:.8rem;font-weight:500">
+            <i class="bi bi-diagram-3" style="color:var(--mod-admin)"></i> Workflow Designer
+          </div>
+          <div style="padding:10px 16px;border-radius:10px;background:rgba(109,40,217,.08);font-size:.8rem;font-weight:500">
+            <i class="bi bi-ui-checks-grid" style="color:var(--mod-admin)"></i> Form Builder
+          </div>
+          <div style="padding:10px 16px;border-radius:10px;background:rgba(109,40,217,.08);font-size:.8rem;font-weight:500">
+            <i class="bi bi-shield-lock" style="color:var(--mod-admin)"></i> Permissions
+          </div>
+          <div style="padding:10px 16px;border-radius:10px;background:rgba(109,40,217,.08);font-size:.8rem;font-weight:500">
+            <i class="bi bi-palette" style="color:var(--mod-admin)"></i> Branding
+          </div>
+          <div style="padding:10px 16px;border-radius:10px;background:rgba(109,40,217,.08);font-size:.8rem;font-weight:500">
+            <i class="bi bi-sliders" style="color:var(--mod-admin)"></i> Feature Flags
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integration Hub (span-4) -->
+    <div class="m-card span-4 mod-admin" data-profiles="community private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-plug"></i> Integration Hub</h5>
+        <div class="tagline">Webhooks, Stripe, SharePoint, CRM, marketplace</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <span style="padding:4px 10px;border-radius:6px;background:rgba(37,99,235,.1);font-size:.72rem;font-weight:600;color:var(--mod-intel)">Stripe</span>
+          <span style="padding:4px 10px;border-radius:6px;background:rgba(13,148,136,.1);font-size:.72rem;font-weight:600;color:var(--mod-finance)">SharePoint</span>
+          <span style="padding:4px 10px;border-radius:6px;background:rgba(109,40,217,.1);font-size:.72rem;font-weight:600;color:var(--mod-admin)">CRM</span>
+          <span style="padding:4px 10px;border-radius:6px;background:rgba(180,83,9,.1);font-size:.72rem;font-weight:600;color:var(--mod-governance)">Webhooks</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ COMMUNITY-ONLY MODULE ════ -->
+
+    <!-- Fund Opening Wizard (span-4, highlight) -->
+    <div class="m-card span-4 mod-finance highlight" data-profiles="community" style="--mod-color:var(--mod-finance)">
+      <div class="m-card-body">
+        <h5><i class="bi bi-rocket-takeoff"></i> Fund Opening Wizard</h5>
+        <div class="tagline">Digital fund setup, prospect conversion</div>
+        <div style="font-size:.82rem;margin-top:8px">
+          <div style="margin-bottom:4px"><i class="bi bi-check-circle-fill"></i> Identity verification</div>
+          <div style="margin-bottom:4px"><i class="bi bi-check-circle-fill"></i> Fund type selection</div>
+          <div><i class="bi bi-circle"></i> Initial contribution</div>
+        </div>
+        <div class="badge-row"><span class="pbadge">Community</span></div>
+      </div>
+    </div>
+
+    <!-- Opportunity Marketplace (span-4) -->
+    <div class="m-card span-4 mod-core" data-profiles="community">
+      <div class="m-card-body">
+        <h5><i class="bi bi-shop-window"></i> Opportunity Marketplace</h5>
+        <div class="tagline">Personalized discovery, recommendations</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">24</div><div class="lbl">For You</div></div>
+          <div class="stat"><div class="val">8</div><div class="lbl">Trending</div></div>
+        </div>
+        <div class="badge-row"><span class="pbadge">Community</span></div>
+      </div>
+    </div>
+
+    <!-- ════ PRIVATE-ONLY MODULE ════ -->
+
+    <!-- Board Packet Assembly (span-4, highlight) -->
+    <div class="m-card span-4 mod-governance highlight" data-profiles="private" style="--mod-color:var(--mod-governance)">
+      <div class="m-card-body">
+        <h5><i class="bi bi-journal-bookmark-fill"></i> Board Packet Assembly</h5>
+        <div class="tagline">Auto-compile meeting packets, agenda builder</div>
+        <div style="font-size:.82rem;margin-top:8px">
+          <div style="margin-bottom:4px"><i class="bi bi-check-circle-fill"></i> Agenda set (12 items)</div>
+          <div style="margin-bottom:4px"><i class="bi bi-check-circle-fill"></i> Financial summary attached</div>
+          <div style="margin-bottom:4px"><i class="bi bi-circle"></i> Grant slate pending review</div>
+          <div><i class="bi bi-circle"></i> Final compilation</div>
+        </div>
+        <div class="badge-row"><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+    <!-- Reviewer Portal (span-4) -->
+    <div class="m-card span-4 mod-governance" data-profiles="private">
+      <div class="m-card-body">
+        <h5><i class="bi bi-person-check"></i> Reviewer Portal</h5>
+        <div class="tagline">External reviewer access, blind review, scoring</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-governance)">4</div><div class="lbl">Active Reviewers</div></div>
+          <div class="stat"><div class="val">6</div><div class="lbl">Pending Reviews</div></div>
+        </div>
+        <div style="margin-top:8px;font-size:.76rem;color:var(--shell-muted)">
+          <i class="bi bi-eye-slash"></i> Blind review mode &middot; <i class="bi bi-clock"></i> Avg 3.5 days
+        </div>
+        <div class="badge-row"><span class="pbadge">Private</span></div>
+      </div>
+    </div>
+
+  </div><!-- /mosaic -->
+
+  <!-- ── MOBILE COMPANION BANNER ── -->
+  <div style="padding:0 20px 16px">
+    <div class="banner-card" data-profiles="community private">
+      <i class="bi bi-phone" style="font-size:1.5rem"></i>
+      <div><h5>Mobile Companion</h5><p>Push approvals, status notifications, grant actions on the go</p></div>
+      <div style="margin-left:auto;opacity:.7;font-size:.82rem">Coming Soon</div>
+    </div>
+  </div>
+
+  <!-- ═══ THEME WORKBENCH ═══ -->
+  <div class="workbench">
+    <button class="wb-toggle" onclick="document.getElementById('wbPanel').classList.toggle('d-none')">
+      <i class="bi bi-palette2"></i> Theme Workbench
+    </button>
+    <div id="wbPanel" class="wb-panel d-none">
+      <div class="row g-3 mt-1">
+        <div class="col-6 col-md-2"><label>Primary</label><input type="color" id="thPrimary" class="form-control form-control-sm form-control-color w-100"></div>
+        <div class="col-6 col-md-2"><label>Secondary</label><input type="color" id="thSecondary" class="form-control form-control-sm form-control-color w-100"></div>
+        <div class="col-6 col-md-2"><label>Accent</label><input type="color" id="thAccent" class="form-control form-control-sm form-control-color w-100"></div>
+        <div class="col-6 col-md-2"><label>Radius</label><input type="range" id="thRadius" class="form-range" min="0" max="2" step="0.1"></div>
+        <div class="col-6 col-md-2"><label>Preset</label>
+          <select id="thPreset" class="form-select form-select-sm"><option value="">Custom</option><option value="atlas">Atlas</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="mono">Mono</option></select>
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2 align-items-end">
+          <button id="thExport" class="btn btn-sm btn-outline-secondary">Export</button>
+          <button id="thImport" class="btn btn-sm btn-outline-secondary">Import</button>
+        </div>
+        <div class="col-12"><textarea id="thOutput" class="form-control form-control-sm" rows="2" placeholder="JSON theme data"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-content -->
+
+<script src="./assets/atlas-theme.js"></script>
+<script>
+  /* ── Profile Switcher ── */
+  function setProfile(profile) {
+    // Update sidebar profile buttons
+    document.querySelectorAll('.sidebar-profile-btn').forEach(function(b) { b.classList.remove('active'); });
+    var sidebarBtn = document.querySelector('.sidebar-profile-btn[onclick*="' + profile + '"]');
+    if (sidebarBtn) sidebarBtn.classList.add('active');
+
+    // Update labels
+    var labels = { community: 'Community Foundation', 'private': 'Private Foundation' };
+    var el = document.getElementById('profileLabel');
+    if (el) el.textContent = labels[profile] || profile;
+    var heroEl = document.getElementById('heroProfileLabel');
+    if (heroEl) heroEl.textContent = labels[profile] || profile;
+
+    // Toggle card visibility
+    document.querySelectorAll('[data-profiles]').forEach(function(card) {
+      var profiles = card.getAttribute('data-profiles').split(/\s+/);
+      card.classList.toggle('hidden-profile', !profiles.includes(profile));
+    });
+  }
+
+  /* ── Mobile Sidebar ── */
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('mobile-open');
+    document.getElementById('sidebarOverlay').classList.add('active');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('mobile-open');
+    document.getElementById('sidebarOverlay').classList.remove('active');
+  }
+
+  /* ── Theme Workbench ── */
+  AtlasTheme.bindThemeWorkbench({
+    defaults: { primary:'#4f46e5', secondary:'#6c757d', accent:'#0d9488', radius:'1rem', headerBgLight:'#ffffff', footerBgLight:'#f8f9fa', mode:'light' },
+    ids: { primary:'thPrimary', secondary:'thSecondary', accent:'thAccent', radius:'thRadius', modeToggle:'modeToggle', preset:'thPreset', exportBtn:'thExport', importBtn:'thImport', output:'thOutput' },
+    presets: {
+      atlas:{ primary:'#0d6efd', secondary:'#6c757d', accent:'#fd7e14', radius:'1rem' },
+      forest:{ primary:'#2d6a4f', secondary:'#40916c', accent:'#d4a373', radius:'0.75rem' },
+      sunset:{ primary:'#e07a5f', secondary:'#3d405b', accent:'#f2cc8f', radius:'1.2rem' },
+      ocean:{ primary:'#0077b6', secondary:'#023e8a', accent:'#90e0ef', radius:'0.5rem' },
+      mono:{ primary:'#212529', secondary:'#495057', accent:'#adb5bd', radius:'0.25rem' }
+    }
+  });
+</script>
+
+<!-- TENANT FOOTER EMBED (very bottom) -->
+<div class="embed-slot-mosaic" style="margin:0;border-radius:0"><i class="bi bi-code-square"></i> Tenant footer embed slot &mdash; custom HTML/content injected here</div>
+
+</body>
+</html>

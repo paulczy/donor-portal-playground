@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26 — Community Foundation Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    :root {
+      --mod-core: #4f46e5;
+      --mod-finance: #0d9488;
+      --mod-governance: #b45309;
+      --mod-engage: #be123c;
+      --mod-admin: #6d28d9;
+      --mod-intel: #2563eb;
+      --mosaic-gap: 10px;
+      --card-radius: 14px;
+      --sidebar-width: 260px;
+      --sidebar-collapsed: 56px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #f5f3ef;
+      background-image: radial-gradient(circle, #d5d0c8 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh; margin: 0;
+    }
+    html[data-bs-theme="dark"] body {
+      background-color: #0f0f0f;
+      background-image: radial-gradient(circle, #222 1px, transparent 1px);
+    }
+    h1,h2,h3,h4,h5,.brand,.kpi-val,.ribbon-tab,.ribbon-module,.sidebar-brand,.quick-link,.fund-switcher-btn { font-family: "Sora", sans-serif; }
+
+    /* ============================================================
+       TOP BAR
+       ============================================================ */
+    .topbar {
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 20px;
+      background: rgba(245,243,239,.82);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      transition: padding-left .3s ease;
+    }
+    html[data-bs-theme="dark"] .topbar { background: rgba(15,15,15,.85); border-bottom-color: rgba(255,255,255,.06); }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.5px; white-space: nowrap; }
+    .brand span { background: linear-gradient(135deg, var(--tenant-primary), var(--tenant-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .search-box {
+      flex: 1; max-width: 360px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(0,0,0,.04); border: 1.5px solid transparent;
+      font-size: .88rem; color: var(--shell-muted); cursor: pointer; transition: all .2s;
+    }
+    .search-box:hover { border-color: var(--tenant-primary); background: rgba(0,0,0,.02); }
+    html[data-bs-theme="dark"] .search-box { background: rgba(255,255,255,.06); }
+    .user-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 14px 5px 6px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--tenant-primary), var(--tenant-secondary));
+      color: #fff; font-size: .82rem; font-weight: 500; white-space: nowrap;
+    }
+    .user-pill .avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; font-weight: 700; }
+    .topbar-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--shell-border); background: var(--shell-surface);
+      display: grid; place-items: center; cursor: pointer; transition: all .15s;
+      color: var(--shell-muted); font-size: 1.05rem;
+    }
+    .topbar-btn:hover { border-color: var(--tenant-primary); color: var(--tenant-primary); }
+
+    /* ============================================================
+       FUND SWITCHER
+       ============================================================ */
+    .fund-switcher { position: relative; }
+    .fund-switcher-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 10px; font-size: .82rem; font-weight: 600;
+      border: 1.5px solid var(--shell-border); background: var(--shell-surface);
+      cursor: pointer; transition: all .2s; color: var(--bs-body-color); white-space: nowrap;
+    }
+    .fund-switcher-btn:hover { border-color: var(--tenant-primary); }
+    .fund-switcher-btn .fund-balance {
+      font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: color-mix(in srgb, var(--tenant-primary) 12%, transparent);
+      color: var(--tenant-primary);
+    }
+    .fund-switcher-dropdown {
+      display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
+      min-width: 280px; background: var(--shell-surface); border: 1px solid var(--shell-border);
+      border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.12); z-index: 300; padding: 8px;
+    }
+    .fund-switcher-dropdown.open { display: block; }
+    html[data-bs-theme="dark"] .fund-switcher-dropdown { box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+    .fund-search { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--shell-border); background: transparent; font-size: .82rem; color: var(--bs-body-color); margin-bottom: 6px; }
+    .fund-search:focus { outline: none; border-color: var(--tenant-primary); }
+    .fund-option {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: .82rem;
+      transition: background .15s; border: none; background: transparent; width: 100%; text-align: left; color: var(--bs-body-color);
+    }
+    .fund-option:hover { background: color-mix(in srgb, var(--tenant-primary) 8%, transparent); }
+    .fund-option.active { background: color-mix(in srgb, var(--tenant-primary) 12%, transparent); font-weight: 600; }
+    .fund-option .fund-amt { font-family: "Sora", sans-serif; font-weight: 600; font-size: .78rem; color: var(--tenant-primary); }
+
+    /* ============================================================
+       RIBBON NAVIGATION
+       ============================================================ */
+    .ribbon {
+      padding: 0 20px; position: relative;
+      border-bottom: 1px solid var(--shell-border);
+      background: var(--shell-surface);
+      transition: opacity .3s, transform .3s;
+    }
+    .ribbon-tabs {
+      display: flex; gap: 0; overflow-x: auto; position: relative;
+      scrollbar-width: none;
+    }
+    .ribbon-tabs::-webkit-scrollbar { display: none; }
+    .ribbon-tab {
+      padding: 10px 18px 8px; font-size: .78rem; font-weight: 600;
+      border: none; background: transparent; cursor: pointer;
+      color: var(--shell-muted); white-space: nowrap; position: relative;
+      transition: color .2s;
+    }
+    .ribbon-tab:hover { color: var(--bs-body-color); }
+    .ribbon-tab.active { color: var(--bs-body-color); }
+    .ribbon-tab .tab-icon { font-size: .88rem; margin-right: 5px; vertical-align: -1px; }
+    .ribbon-tab .tab-count {
+      display: inline-block; min-width: 18px; height: 18px; line-height: 18px;
+      text-align: center; font-size: .62rem; font-weight: 700; border-radius: 999px;
+      margin-left: 6px; padding: 0 5px;
+    }
+    .ribbon-indicator {
+      position: absolute; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+      background: var(--tenant-primary);
+      transition: left .3s cubic-bezier(.4,0,.2,1), width .3s cubic-bezier(.4,0,.2,1);
+    }
+    .ribbon-tab[data-cat="core"].active       { color: var(--mod-core); }
+    .ribbon-tab[data-cat="finance"].active     { color: var(--mod-finance); }
+    .ribbon-tab[data-cat="governance"].active  { color: var(--mod-governance); }
+    .ribbon-tab[data-cat="intel"].active       { color: var(--mod-intel); }
+    .ribbon-tab[data-cat="admin"].active       { color: var(--mod-admin); }
+    .ribbon-tab[data-cat="core"] .tab-count       { background: rgba(79,70,229,.12); color: var(--mod-core); }
+    .ribbon-tab[data-cat="finance"] .tab-count     { background: rgba(13,148,136,.12); color: var(--mod-finance); }
+    .ribbon-tab[data-cat="governance"] .tab-count  { background: rgba(180,83,9,.12); color: var(--mod-governance); }
+    .ribbon-tab[data-cat="intel"] .tab-count       { background: rgba(37,99,235,.12); color: var(--mod-intel); }
+    .ribbon-tab[data-cat="admin"] .tab-count       { background: rgba(109,40,217,.12); color: var(--mod-admin); }
+
+    /* ============================================================
+       SIDEBAR NAVIGATION
+       ============================================================ */
+    .sidebar-nav {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-width);
+      background: #1a1640; color: #c4c0e0;
+      display: flex; flex-direction: column;
+      z-index: 300;
+      transition: width .3s cubic-bezier(.4,0,.2,1);
+      overflow: hidden;
+    }
+    .sidebar-nav.collapsed { width: var(--sidebar-collapsed); }
+    .sidebar-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      min-height: 58px;
+    }
+    .sidebar-brand {
+      font-size: .95rem; font-weight: 700; letter-spacing: -0.3px;
+      color: #fff; white-space: nowrap; overflow: hidden;
+      transition: opacity .2s;
+    }
+    .sidebar-brand span { color: #a78bfa; }
+    .sidebar-nav.collapsed .sidebar-brand { opacity: 0; width: 0; }
+    .sidebar-collapse-btn {
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06);
+      color: #c4c0e0; cursor: pointer; display: grid; place-items: center;
+      font-size: .88rem; margin-left: auto; transition: all .2s; flex-shrink: 0;
+    }
+    .sidebar-collapse-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .sidebar-body {
+      flex: 1; overflow-y: auto; padding: 6px 0;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.1) transparent;
+    }
+    .sidebar-section-label {
+      font-size: .62rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .8px; color: rgba(255,255,255,.3);
+      padding: 12px 16px 4px; white-space: nowrap; overflow: hidden;
+      font-family: "Sora", sans-serif;
+    }
+    .sidebar-nav.collapsed .sidebar-section-label { text-align: center; padding: 12px 4px 4px; font-size: .5rem; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 16px; font-size: .78rem; color: #c4c0e0;
+      cursor: pointer; transition: all .15s; white-space: nowrap;
+      border: none; background: none; width: 100%; text-align: left;
+    }
+    .sidebar-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .sidebar-link.active { background: rgba(167,139,250,.15); color: #fff; }
+    .sidebar-link i { font-size: 1rem; width: 24px; text-align: center; flex-shrink: 0; }
+    .sidebar-link .link-label { overflow: hidden; transition: opacity .2s; }
+    .sidebar-nav.collapsed .sidebar-link .link-label { opacity: 0; }
+    .sidebar-nav.collapsed .sidebar-link { justify-content: center; padding: 7px 0; }
+    .sidebar-link.cat-core i       { color: #818cf8; }
+    .sidebar-link.cat-finance i    { color: #5eead4; }
+    .sidebar-link.cat-governance i { color: #fbbf24; }
+    .sidebar-link.cat-intel i      { color: #60a5fa; }
+    .sidebar-link.cat-admin i      { color: #c084fc; }
+
+    /* ============================================================
+       NAV TYPE SWITCHING
+       ============================================================ */
+    body.nav-ribbon .sidebar-nav { display: none; }
+    body.nav-ribbon .ribbon { display: block; }
+    body.nav-ribbon .mosaic-wrap { margin-left: 0; transition: margin-left .3s ease; }
+
+    body.nav-sidebar .ribbon { display: none; }
+    body.nav-sidebar .sidebar-nav { display: flex; }
+    body.nav-sidebar .topbar { padding-left: calc(var(--sidebar-width) + 20px); transition: padding-left .3s ease; }
+    body.nav-sidebar .mosaic-wrap { margin-left: var(--sidebar-width); transition: margin-left .3s ease; }
+    body.nav-sidebar .sidebar-nav.collapsed ~ .topbar,
+    body.nav-sidebar.sidebar-collapsed .topbar { padding-left: calc(var(--sidebar-collapsed) + 20px); }
+    body.nav-sidebar.sidebar-collapsed .mosaic-wrap { margin-left: var(--sidebar-collapsed); }
+
+    /* ============================================================
+       MOSAIC GRID
+       ============================================================ */
+    .mosaic-wrap { transition: margin-left .3s ease; }
+    .mosaic {
+      display: grid; grid-template-columns: repeat(12, 1fr);
+      gap: var(--mosaic-gap); padding: 16px 20px 20px;
+    }
+    .m-card {
+      border-radius: var(--card-radius); background: var(--shell-surface);
+      overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      transition: transform .25s cubic-bezier(.4,0,.2,1), box-shadow .25s cubic-bezier(.4,0,.2,1);
+      position: relative;
+      opacity: 0; transform: translateY(16px); animation: cardIn .5s ease forwards;
+    }
+    .m-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+    .m-card::before { content: ''; display: block; height: 5px; background: var(--mod-color, var(--mod-core)); }
+    .m-card-body { padding: 16px 18px 18px; }
+    .m-card h5 { font-family: "Sora", sans-serif; font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+    .m-card .tagline { font-size: .76rem; color: var(--shell-muted); margin-bottom: 12px; }
+    .m-card .stat-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .m-card .stat { text-align: center; }
+    .m-card .stat .val { font-family: "Sora", sans-serif; font-size: 1.15rem; font-weight: 700; line-height: 1; }
+    .m-card .stat .lbl { font-size: .68rem; color: var(--shell-muted); margin-top: 2px; }
+    .m-card .mini-list { list-style: none; padding: 0; margin: 0; font-size: .78rem; }
+    .m-card .mini-list li { padding: 4px 0; border-bottom: 1px solid var(--shell-border); display: flex; justify-content: space-between; }
+    .m-card .mini-list li:last-child { border: none; }
+    html[data-bs-theme="dark"] .m-card { background: #151d24; }
+
+    .mod-core       { --mod-color: var(--mod-core); }
+    .mod-finance    { --mod-color: var(--mod-finance); }
+    .mod-governance { --mod-color: var(--mod-governance); }
+    .mod-engage     { --mod-color: var(--mod-engage); }
+    .mod-admin      { --mod-color: var(--mod-admin); }
+    .mod-intel      { --mod-color: var(--mod-intel); }
+
+    .span-3  { grid-column: span 3; }
+    .span-4  { grid-column: span 4; }
+    .span-6  { grid-column: span 6; }
+    .span-8  { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero-card {
+      border-radius: var(--card-radius); padding: 28px 32px;
+      background: linear-gradient(135deg, var(--tenant-primary), color-mix(in srgb, var(--tenant-secondary) 60%, var(--tenant-primary)));
+      color: #fff; position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(16px); animation: cardIn .5s ease forwards;
+    }
+    .hero-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.12)'/%3E%3C/svg%3E");
+    }
+    .hero-card * { position: relative; z-index: 1; }
+    .hero-card h2 { font-family: "Sora", sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card p { opacity: .85; font-size: .88rem; margin-bottom: 16px; }
+    .kpi-strip { display: flex; gap: 24px; flex-wrap: wrap; }
+    .kpi-item .kpi-val { font-family: "Sora", sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .kpi-item .kpi-lbl { font-size: .72rem; opacity: .7; margin-top: 2px; }
+
+    /* ============================================================
+       QUICK LINKS BAR
+       ============================================================ */
+    .quick-links-bar {
+      grid-column: span 12;
+      display: flex; gap: 8px; flex-wrap: wrap;
+      padding: 0;
+      opacity: 0; transform: translateY(16px); animation: cardIn .5s ease forwards;
+      animation-delay: .06s;
+    }
+    .quick-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px;
+      background: var(--shell-surface); border: 1.5px solid var(--shell-border);
+      font-size: .82rem; font-weight: 600; color: var(--bs-body-color);
+      text-decoration: none; transition: all .2s; cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .quick-link:hover {
+      border-color: var(--tenant-primary); color: var(--tenant-primary);
+      transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.08);
+    }
+    .quick-link i { font-size: 1rem; color: var(--tenant-primary); }
+    html[data-bs-theme="dark"] .quick-link { background: #151d24; }
+
+    /* ============================================================
+       VISUALIZATIONS
+       ============================================================ */
+    .mini-bars { display: flex; align-items: flex-end; gap: 3px; height: 36px; }
+    .mini-bars .bar { width: 8px; border-radius: 3px 3px 0 0; background: var(--mod-color, var(--tenant-primary)); opacity: .7; transition: opacity .2s; }
+    .mini-bars .bar:hover { opacity: 1; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .status-dot.green { background: #22c55e; }
+    .status-dot.amber { background: #f59e0b; }
+
+    /* ============================================================
+       EMBED SLOT
+       ============================================================ */
+    .embed-slot {
+      border: 1.5px dashed color-mix(in srgb, var(--tenant-secondary) 40%, var(--shell-border));
+      border-radius: var(--card-radius); padding: 14px 20px;
+      margin: 0 20px 12px; font-size: .78rem; color: var(--shell-muted);
+      background: color-mix(in srgb, var(--tenant-secondary) 5%, var(--shell-surface));
+    }
+
+    /* ============================================================
+       THEME WORKBENCH
+       ============================================================ */
+    .workbench { padding: 20px; }
+    .wb-toggle {
+      font-size: .78rem; font-weight: 600; cursor: pointer;
+      padding: 6px 16px; border-radius: 999px;
+      border: 1px solid var(--shell-border); background: var(--shell-surface);
+      font-family: "Sora", sans-serif; color: var(--bs-body-color);
+    }
+    .wb-panel { margin-top: 12px; }
+    .wb-panel label { font-size: .75rem; font-weight: 500; }
+
+    /* ============================================================
+       ANIMATIONS
+       ============================================================ */
+    @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+    .m-card:nth-child(1)  { animation-delay: .04s; }
+    .m-card:nth-child(2)  { animation-delay: .08s; }
+    .m-card:nth-child(3)  { animation-delay: .12s; }
+    .m-card:nth-child(4)  { animation-delay: .16s; }
+    .m-card:nth-child(5)  { animation-delay: .20s; }
+    .m-card:nth-child(6)  { animation-delay: .24s; }
+    .m-card:nth-child(7)  { animation-delay: .28s; }
+    .m-card:nth-child(8)  { animation-delay: .32s; }
+    .m-card:nth-child(9)  { animation-delay: .36s; }
+    .m-card:nth-child(10) { animation-delay: .40s; }
+    .m-card:nth-child(n+11) { animation-delay: .44s; }
+    .hero-card { animation-delay: 0s; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 991px) {
+      .span-3, .span-4 { grid-column: span 6; }
+      .span-8 { grid-column: span 12; }
+      .ribbon-tab { padding: 10px 12px 8px; font-size: .74rem; }
+    }
+    @media (max-width: 767px) {
+      body.nav-sidebar .sidebar-nav { display: none !important; }
+      body.nav-sidebar .ribbon { display: block !important; }
+      body.nav-sidebar .topbar { padding-left: 20px !important; }
+      body.nav-sidebar .mosaic-wrap { margin-left: 0 !important; }
+      body.nav-sidebar.sidebar-collapsed .topbar { padding-left: 20px !important; }
+      body.nav-sidebar.sidebar-collapsed .mosaic-wrap { margin-left: 0 !important; }
+
+      .mosaic { grid-template-columns: 1fr; }
+      .span-3,.span-4,.span-6,.span-8,.span-12 { grid-column: span 1; }
+      .topbar { flex-wrap: wrap; gap: 8px; }
+      .search-box { order: 10; max-width: 100%; flex-basis: 100%; }
+      .kpi-strip { gap: 16px; }
+      .kpi-item .kpi-val { font-size: 1.2rem; }
+      .hero-card { padding: 20px; }
+      .hero-card h2 { font-size: 1.2rem; }
+      .ribbon-tabs { gap: 0; }
+      .ribbon-tab { padding: 8px 10px 6px; font-size: .72rem; }
+      .fund-switcher-btn { font-size: .76rem; padding: 4px 8px; }
+      .fund-switcher-btn .fund-balance { display: none; }
+      .quick-link { padding: 8px 14px; font-size: .78rem; }
+    }
+    @media (max-width: 480px) {
+      .mosaic { padding: 0 12px 16px; gap: 8px; }
+      .ribbon-tab .tab-count { display: none; }
+    }
+  </style>
+</head>
+<body class="nav-ribbon">
+
+<!-- TENANT HEADER EMBED (very top) -->
+<div class="embed-slot" style="margin:0;border-radius:0"><i class="bi bi-code-square"></i> Tenant header embed slot &mdash; custom HTML/branding injected here</div>
+
+<!-- ============================================================
+     SIDEBAR NAVIGATION (Vertical Mode)
+     ============================================================ -->
+<nav class="sidebar-nav" id="sidebarNav">
+  <div class="sidebar-header">
+    <div class="sidebar-brand"><span>Atlas</span> Giving OS</div>
+    <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse sidebar"><i class="bi bi-chevron-bar-left"></i></button>
+  </div>
+  <div class="sidebar-body">
+    <div class="sidebar-section-label">Home</div>
+    <button class="sidebar-link cat-core active" data-nav="home" onclick="navTo('home',this)"><i class="bi bi-house-heart"></i><span class="link-label">Home</span></button>
+
+    <div class="sidebar-section-label">My Funds</div>
+    <button class="sidebar-link cat-finance" data-nav="funds" onclick="navTo('funds',this)"><i class="bi bi-wallet2"></i><span class="link-label">Fund Summary</span></button>
+    <button class="sidebar-link cat-finance" data-nav="funds" onclick="navTo('funds',this)"><i class="bi bi-people"></i><span class="link-label">Fund Advisor Console</span></button>
+    <button class="sidebar-link cat-finance" data-nav="funds" onclick="navTo('funds',this)"><i class="bi bi-person-badge"></i><span class="link-label">Fund Profile</span></button>
+    <button class="sidebar-link cat-finance" data-nav="funds" onclick="navTo('funds',this)"><i class="bi bi-rocket-takeoff"></i><span class="link-label">Fund Opening Wizard</span></button>
+
+    <div class="sidebar-section-label">Giving</div>
+    <button class="sidebar-link cat-core" data-nav="giving" onclick="navTo('giving',this)"><i class="bi bi-send-check"></i><span class="link-label">Grant Recommendations</span></button>
+    <button class="sidebar-link cat-core" data-nav="giving" onclick="navTo('giving',this)"><i class="bi bi-inbox-fill"></i><span class="link-label">Draft Queue</span></button>
+    <button class="sidebar-link cat-core" data-nav="giving" onclick="navTo('giving',this)"><i class="bi bi-credit-card-2-front"></i><span class="link-label">Donations & Checkout</span></button>
+    <button class="sidebar-link cat-core" data-nav="giving" onclick="navTo('giving',this)"><i class="bi bi-arrow-repeat"></i><span class="link-label">Recurring Giving</span></button>
+
+    <div class="sidebar-section-label">Discover</div>
+    <button class="sidebar-link cat-engage" data-nav="discover" onclick="navTo('discover',this)"><i class="bi bi-lightbulb"></i><span class="link-label">Funding Opportunities</span></button>
+    <button class="sidebar-link cat-engage" data-nav="discover" onclick="navTo('discover',this)"><i class="bi bi-shop-window"></i><span class="link-label">Opportunity Marketplace</span></button>
+    <button class="sidebar-link cat-engage" data-nav="discover" onclick="navTo('discover',this)"><i class="bi bi-clock-history"></i><span class="link-label">Grant & Gift History</span></button>
+
+    <div class="sidebar-section-label">Reports</div>
+    <button class="sidebar-link cat-intel" data-nav="reports" onclick="navTo('reports',this)"><i class="bi bi-file-earmark-ruled"></i><span class="link-label">Fund Statements</span></button>
+    <button class="sidebar-link cat-intel" data-nav="reports" onclick="navTo('reports',this)"><i class="bi bi-folder2-open"></i><span class="link-label">Documents</span></button>
+    <button class="sidebar-link cat-intel" data-nav="reports" onclick="navTo('reports',this)"><i class="bi bi-graph-up-arrow"></i><span class="link-label">Analytics Workspace</span></button>
+    <button class="sidebar-link cat-intel" data-nav="reports" onclick="navTo('reports',this)"><i class="bi bi-award"></i><span class="link-label">Impact & Outcomes</span></button>
+
+    <div class="sidebar-section-label">Settings</div>
+    <button class="sidebar-link cat-admin" data-nav="settings" onclick="navTo('settings',this)"><i class="bi bi-chat-square-text"></i><span class="link-label">Messaging Center</span></button>
+    <button class="sidebar-link cat-admin" data-nav="settings" onclick="navTo('settings',this)"><i class="bi bi-bell-fill"></i><span class="link-label">Notifications</span></button>
+    <button class="sidebar-link cat-admin" data-nav="settings" onclick="navTo('settings',this)"><i class="bi bi-gear-wide-connected"></i><span class="link-label">Admin Studio</span></button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     TOP BAR
+     ============================================================ -->
+<div class="topbar" id="topbar">
+  <div class="brand"><span>Atlas</span> Giving&nbsp;OS</div>
+
+  <!-- FUND SWITCHER -->
+  <div class="fund-switcher" id="fundSwitcher">
+    <button class="fund-switcher-btn" onclick="toggleFundDropdown()">
+      <i class="bi bi-wallet2"></i>
+      <span id="activeFundName">Smith Family Fund</span>
+      <span class="fund-balance" id="activeFundBalance">$1.2M</span>
+      <i class="bi bi-chevron-down" style="font-size:.7rem;opacity:.6"></i>
+    </button>
+    <div class="fund-switcher-dropdown" id="fundDropdown">
+      <input type="text" class="fund-search" placeholder="Search funds..." oninput="filterFunds(this.value)">
+      <button class="fund-option active" data-fund="Smith Family Fund" data-balance="$1.2M" onclick="selectFund(this)">
+        <span><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-finance)"></i> Smith Family Fund</span>
+        <span class="fund-amt">$1,247,800</span>
+      </button>
+      <button class="fund-option" data-fund="Rivera Education DAF" data-balance="$680K" onclick="selectFund(this)">
+        <span><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-core)"></i> Rivera Education DAF</span>
+        <span class="fund-amt">$680,200</span>
+      </button>
+      <button class="fund-option" data-fund="Arts & Culture Pool" data-balance="$490K" onclick="selectFund(this)">
+        <span><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-governance)"></i> Arts &amp; Culture Pool</span>
+        <span class="fund-amt">$490,600</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-box"><i class="bi bi-search"></i> Search modules, funds&hellip; <kbd style="margin-left:auto;font-size:.68rem;opacity:.5">&#8984;K</kbd></div>
+  <div style="flex:1"></div>
+  <button class="topbar-btn" title="Notifications"><i class="bi bi-bell"></i></button>
+  <button class="topbar-btn" id="modeToggle" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+  <div class="user-pill"><div class="avatar">JR</div> Jordan Rivera</div>
+</div>
+
+<!-- ============================================================
+     RIBBON NAVIGATION
+     ============================================================ -->
+<div class="ribbon" id="ribbon">
+  <div class="ribbon-tabs" id="ribbonTabs">
+    <button class="ribbon-tab active" data-cat="core" data-tab="home" onclick="switchTab(this)">
+      <i class="bi bi-house-heart tab-icon"></i>Home
+    </button>
+    <button class="ribbon-tab" data-cat="finance" data-tab="funds" onclick="switchTab(this)">
+      <i class="bi bi-wallet2 tab-icon"></i>My Funds<span class="tab-count">4</span>
+    </button>
+    <button class="ribbon-tab" data-cat="core" data-tab="giving" onclick="switchTab(this)">
+      <i class="bi bi-gift tab-icon"></i>Giving<span class="tab-count">4</span>
+    </button>
+    <button class="ribbon-tab" data-cat="core" data-tab="discover" onclick="switchTab(this)">
+      <i class="bi bi-compass tab-icon"></i>Discover<span class="tab-count">3</span>
+    </button>
+    <button class="ribbon-tab" data-cat="intel" data-tab="reports" onclick="switchTab(this)">
+      <i class="bi bi-graph-up-arrow tab-icon"></i>Reports<span class="tab-count">4</span>
+    </button>
+    <button class="ribbon-tab" data-cat="admin" data-tab="settings" onclick="switchTab(this)">
+      <i class="bi bi-gear tab-icon"></i>Settings<span class="tab-count">3</span>
+    </button>
+  </div>
+  <div class="ribbon-indicator" id="ribbonIndicator"></div>
+</div>
+
+<!-- ============================================================
+     MOSAIC CONTENT
+     ============================================================ -->
+<div class="mosaic-wrap">
+  <div class="mosaic" id="mosaic">
+
+    <!-- ══════════ HOME VIEW ══════════ -->
+
+    <!-- 1. Welcome Hero -->
+    <div class="hero-card span-12" data-section="home">
+      <h2>Welcome back, Jordan</h2>
+      <p>Your Community Foundation portal &mdash; manage funds, make grants, and discover opportunities.</p>
+      <div class="kpi-strip">
+        <div class="kpi-item"><div class="kpi-val">$2.4M</div><div class="kpi-lbl">Total Balance</div></div>
+        <div class="kpi-item"><div class="kpi-val">$1.8M</div><div class="kpi-lbl">Spendable</div></div>
+        <div class="kpi-item"><div class="kpi-val">$340K</div><div class="kpi-lbl">Pending</div></div>
+        <div class="kpi-item"><div class="kpi-val">42</div><div class="kpi-lbl">Grants Made YTD</div></div>
+      </div>
+    </div>
+
+    <!-- 2. Quick Links Bar -->
+    <div class="quick-links-bar" data-section="home">
+      <a class="quick-link" href="#"><i class="bi bi-gift"></i> Make Grant</a>
+      <a class="quick-link" href="#"><i class="bi bi-cash-stack"></i> Donate to Fund</a>
+      <a class="quick-link" href="#"><i class="bi bi-file-earmark-text"></i> View Statement</a>
+      <a class="quick-link" href="#"><i class="bi bi-folder-plus"></i> Open New Fund</a>
+      <a class="quick-link" href="#"><i class="bi bi-lightbulb"></i> Browse Opportunities</a>
+    </div>
+
+    <!-- 3. Fund Summary -->
+    <div class="m-card span-6 mod-finance" data-section="home">
+      <div class="m-card-body">
+        <h5><i class="bi bi-wallet2"></i> Fund Summary</h5>
+        <div class="tagline">Balance breakdown, distributions, fund code</div>
+        <div class="stat-row" style="margin-bottom:12px;">
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">$1,247,800</div><div class="lbl">Balance</div></div>
+          <div class="stat"><div class="val">$987,400</div><div class="lbl">Spendable</div></div>
+          <div class="stat"><div class="val">$140,000</div><div class="lbl">Pending</div></div>
+        </div>
+        <ul class="mini-list">
+          <li><span>Scheduled Distributions</span><span style="font-weight:600">4 upcoming</span></li>
+          <li><span>Min Balance Enforced</span><span><span class="status-dot green"></span> Yes</span></li>
+          <li><span>Fund Code</span><span style="font-family:monospace;font-size:.75rem">CF-2024-0847</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. Recent Activity -->
+    <div class="m-card span-6 mod-core" data-section="home">
+      <div class="m-card-body">
+        <h5><i class="bi bi-activity"></i> Recent Activity</h5>
+        <div class="tagline">Latest actions across your funds</div>
+        <ul class="mini-list">
+          <li><span><i class="bi bi-check-circle" style="color:#22c55e;margin-right:4px"></i> Grant approved — Habitat for Humanity</span><span style="font-size:.7rem;color:var(--shell-muted)">2h ago</span></li>
+          <li><span><i class="bi bi-file-earmark-arrow-down" style="color:var(--mod-intel);margin-right:4px"></i> Q4 statement ready</span><span style="font-size:.7rem;color:var(--shell-muted)">1d ago</span></li>
+          <li><span><i class="bi bi-cash" style="color:var(--mod-finance);margin-right:4px"></i> Donation received — $5,000</span><span style="font-size:.7rem;color:var(--shell-muted)">2d ago</span></li>
+          <li><span><i class="bi bi-send" style="color:var(--mod-core);margin-right:4px"></i> Grant submitted — Youth STEM</span><span style="font-size:.7rem;color:var(--shell-muted)">3d ago</span></li>
+          <li><span><i class="bi bi-person-plus" style="color:var(--mod-admin);margin-right:4px"></i> Delegate advisor added</span><span style="font-size:.7rem;color:var(--shell-muted)">5d ago</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5. Fund Advisor Console -->
+    <div class="m-card span-4 mod-finance" data-section="home">
+      <div class="m-card-body">
+        <h5><i class="bi bi-people"></i> Fund Advisor Console</h5>
+        <div class="tagline">Your funds, delegates, household</div>
+        <ul class="mini-list">
+          <li><span>Smith Family Fund</span><span style="font-weight:600;color:var(--mod-finance)">$1.2M</span></li>
+          <li><span>Rivera Education DAF</span><span style="font-weight:600">$680K</span></li>
+          <li><span>Arts &amp; Culture Pool</span><span style="font-weight:600">$490K</span></li>
+        </ul>
+        <div style="margin-top:10px;font-size:.78rem;color:var(--shell-muted)"><i class="bi bi-person-plus"></i> 2 delegate advisors &middot; 1 household linked</div>
+      </div>
+    </div>
+
+    <!-- 6. Funding Opportunities -->
+    <div class="m-card span-4 mod-engage" data-section="home" style="--mod-color:var(--mod-engage)">
+      <div class="m-card-body">
+        <h5><i class="bi bi-lightbulb"></i> Funding Opportunities</h5>
+        <div class="tagline">Active programs and featured grants</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-engage)">12</div><div class="lbl">Active</div></div>
+          <div class="stat"><div class="val">3</div><div class="lbl">Featured</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:.76rem"><span class="status-dot green"></span> Environment &middot; <span class="status-dot amber"></span> Education &middot; <span class="status-dot" style="background:var(--mod-core)"></span> Health</div>
+      </div>
+    </div>
+
+    <!-- 7. Grant History -->
+    <div class="m-card span-4 mod-core" data-section="home">
+      <div class="m-card-body">
+        <h5><i class="bi bi-clock-history"></i> Grant History</h5>
+        <div class="tagline">Lifetime giving with trends</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">847</div><div class="lbl">Grants</div></div>
+          <div class="stat"><div class="val">$3.2M</div><div class="lbl">Total Given</div></div>
+          <div class="stat">
+            <div class="mini-bars" style="--mod-color:var(--mod-core)">
+              <div class="bar" style="height:60%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:45%"></div>
+              <div class="bar" style="height:80%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:90%"></div>
+            </div>
+            <div class="lbl">Trend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ MY FUNDS (tab: funds) ══════════ -->
+
+    <div class="m-card span-6 mod-finance" data-section="funds" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-wallet2"></i> Fund Summary</h5>
+        <div class="tagline">Balance, spendable, distributions, fund-level details</div>
+        <div class="stat-row" style="margin-bottom:12px;">
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">$2,418,600</div><div class="lbl">Total Balance</div></div>
+          <div class="stat"><div class="val">$1,847,200</div><div class="lbl">Spendable</div></div>
+          <div class="stat"><div class="val">$340,000</div><div class="lbl">Pending</div></div>
+        </div>
+        <ul class="mini-list">
+          <li><span>Scheduled Distributions</span><span style="font-weight:600">4 upcoming</span></li>
+          <li><span>Min Balance Enforced</span><span><span class="status-dot green"></span> Yes</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-finance" data-section="funds" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-people"></i> Fund Advisor Console</h5>
+        <div class="tagline">Fund selection, multi-advisor delegates, household view</div>
+        <ul class="mini-list">
+          <li><span>Smith Family Fund</span><span style="font-weight:600;color:var(--mod-finance)">$1.2M</span></li>
+          <li><span>Rivera Education DAF</span><span style="font-weight:600">$680K</span></li>
+          <li><span>Arts &amp; Culture Pool</span><span style="font-weight:600">$490K</span></li>
+        </ul>
+        <div style="margin-top:10px;font-size:.78rem;color:var(--shell-muted)"><i class="bi bi-person-plus"></i> 2 delegate advisors &middot; 1 household linked</div>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-finance" data-section="funds" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-person-badge"></i> Fund Profile</h5>
+        <div class="tagline">Manage fund details, beneficiaries, purpose statement</div>
+        <ul class="mini-list">
+          <li><span>Fund Type</span><span style="font-weight:600">Donor Advised</span></li>
+          <li><span>Established</span><span>Jan 2018</span></li>
+          <li><span>Purpose</span><span>Education & Arts</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-finance" data-section="funds" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-rocket-takeoff"></i> Fund Opening Wizard</h5>
+        <div class="tagline">Step-by-step guide to open a new fund</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <span style="padding:6px 12px;border-radius:8px;background:color-mix(in srgb, var(--mod-finance) 10%, transparent);font-size:.78rem;font-weight:500">1. Choose Type</span>
+          <span style="padding:6px 12px;border-radius:8px;background:color-mix(in srgb, var(--mod-finance) 10%, transparent);font-size:.78rem;font-weight:500">2. Set Details</span>
+          <span style="padding:6px 12px;border-radius:8px;background:color-mix(in srgb, var(--mod-finance) 10%, transparent);font-size:.78rem;font-weight:500">3. Fund & Activate</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ GIVING (tab: giving) ══════════ -->
+
+    <div class="m-card span-6 mod-core" data-section="giving" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-send-check"></i> Grant Recommendations</h5>
+        <div class="tagline">Org grants, interfund, search &amp; validation</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-core)">23</div><div class="lbl">This Quarter</div></div>
+          <div class="stat"><div class="val">$182K</div><div class="lbl">Recommended</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:.76rem;color:var(--shell-muted)">
+          <i class="bi bi-building"></i> Org search &middot; <i class="bi bi-arrow-left-right"></i> Interfund &middot; <i class="bi bi-calendar3"></i> Recurring
+        </div>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-core" data-section="giving" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-inbox-fill"></i> Draft Queue</h5>
+        <div class="tagline">Pending drafts, batch submit, edit &amp; delete</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-core)">3</div><div class="lbl">Pending</div></div>
+          <div class="stat"><div class="val">$45K</div><div class="lbl">Total Value</div></div>
+        </div>
+        <ul class="mini-list" style="margin-top:8px">
+          <li><span>Habitat for Humanity</span><span>$15,000</span></li>
+          <li><span>Local Arts Council</span><span>$20,000</span></li>
+          <li><span>Youth STEM Initiative</span><span>$10,000</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-finance" data-section="giving" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-credit-card-2-front"></i> Donations &amp; Checkout</h5>
+        <div class="tagline">Stripe payments, dedications, receipts</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">$86K</div><div class="lbl">This Year</div></div>
+          <div class="stat"><div class="val">34</div><div class="lbl">Transactions</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-finance" data-section="giving" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-arrow-repeat"></i> Recurring Giving</h5>
+        <div class="tagline">Manage subscriptions, retry, pause</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">6</div><div class="lbl">Active</div></div>
+          <div class="stat"><div class="val" style="color:var(--mod-finance)">$4,200</div><div class="lbl">Monthly</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ DISCOVER (tab: discover) ══════════ -->
+
+    <div class="m-card span-6 mod-engage" data-section="discover" style="display:none;--mod-color:var(--mod-engage)">
+      <div class="m-card-body">
+        <h5><i class="bi bi-lightbulb"></i> Funding Opportunities</h5>
+        <div class="tagline">Active programs, featured grants, application deadlines</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-engage)">12</div><div class="lbl">Active</div></div>
+          <div class="stat"><div class="val">3</div><div class="lbl">Featured</div></div>
+          <div class="stat"><div class="val">2</div><div class="lbl">Closing Soon</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-engage" data-section="discover" style="display:none;--mod-color:var(--mod-engage)">
+      <div class="m-card-body">
+        <h5><i class="bi bi-shop-window"></i> Opportunity Marketplace</h5>
+        <div class="tagline">Browse and compare grant programs</div>
+        <ul class="mini-list">
+          <li><span>Environment Fund 2026</span><span style="font-weight:600;color:var(--mod-engage)">Open</span></li>
+          <li><span>Education Innovation Grant</span><span style="font-weight:600;color:var(--mod-engage)">Open</span></li>
+          <li><span>Community Health Initiative</span><span style="font-weight:600;color:var(--mod-governance)">Closing</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m-card span-12 mod-core" data-section="discover" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-clock-history"></i> Grant &amp; Gift History</h5>
+        <div class="tagline">Complete history with filter, search, and XLSX export</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">847</div><div class="lbl">Grants</div></div>
+          <div class="stat"><div class="val">1,204</div><div class="lbl">Gifts</div></div>
+          <div class="stat"><div class="val">$3.2M</div><div class="lbl">Total Given</div></div>
+          <div class="stat">
+            <div class="mini-bars" style="--mod-color:var(--mod-core)">
+              <div class="bar" style="height:60%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:45%"></div>
+              <div class="bar" style="height:80%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:90%"></div>
+            </div>
+            <div class="lbl">12-Month Trend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ REPORTS (tab: reports) ══════════ -->
+
+    <div class="m-card span-6 mod-intel" data-section="reports" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-file-earmark-ruled"></i> Fund Statements</h5>
+        <div class="tagline">PDF generation, date range, fiscal year</div>
+        <ul class="mini-list">
+          <li><span>Q4 2025 Statement</span><span><i class="bi bi-download" style="color:var(--mod-intel)"></i></span></li>
+          <li><span>Q3 2025 Statement</span><span><i class="bi bi-download" style="color:var(--mod-intel)"></i></span></li>
+          <li><span>Annual 2024</span><span><i class="bi bi-download" style="color:var(--mod-intel)"></i></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-intel" data-section="reports" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-folder2-open"></i> Documents</h5>
+        <div class="tagline">Global + fund-specific documents</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">48</div><div class="lbl">Total Docs</div></div>
+          <div class="stat"><div class="val">12</div><div class="lbl">Fund-Specific</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-intel" data-section="reports" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-graph-up-arrow"></i> Analytics Workspace</h5>
+        <div class="tagline">Chart catalog, drill-through, board-ready reports</div>
+        <div style="display:flex;gap:16px;align-items:flex-end;margin-top:8px">
+          <div class="mini-bars" style="height:48px;--mod-color:var(--mod-intel)">
+            <div class="bar" style="height:40%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:85%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:95%"></div>
+          </div>
+          <div class="stat"><div class="val">6</div><div class="lbl">Chart Types</div></div>
+          <div class="stat"><div class="val">14</div><div class="lbl">Saved Views</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-card span-6 mod-intel" data-section="reports" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-award"></i> Impact &amp; Outcomes</h5>
+        <div class="tagline">Track the outcomes of your giving</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val" style="color:var(--mod-intel)">92%</div><div class="lbl">Grant Utilization</div></div>
+          <div class="stat"><div class="val">38</div><div class="lbl">Outcomes Reported</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ SETTINGS (tab: settings) ══════════ -->
+
+    <div class="m-card span-4 mod-admin" data-section="settings" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-chat-square-text"></i> Messaging Center</h5>
+        <div class="tagline">Internal messages and notifications</div>
+        <div class="stat-row">
+          <div class="stat"><div class="val">3</div><div class="lbl">Unread</div></div>
+          <div class="stat"><div class="val">12</div><div class="lbl">Total</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-card span-4 mod-admin" data-section="settings" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-bell-fill"></i> Notifications Engine</h5>
+        <div class="tagline">Configure email, SMS, in-app alerts</div>
+        <ul class="mini-list">
+          <li><span>Grant Status</span><span><span class="status-dot green"></span> On</span></li>
+          <li><span>Statement Ready</span><span><span class="status-dot green"></span> On</span></li>
+          <li><span>Opportunity Alerts</span><span><span class="status-dot amber"></span> Email Only</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m-card span-4 mod-admin" data-section="settings" style="display:none">
+      <div class="m-card-body">
+        <h5><i class="bi bi-gear-wide-connected"></i> Admin Studio</h5>
+        <div class="tagline">System settings and integrations</div>
+        <ul class="mini-list">
+          <li><span>Roles Configured</span><span style="font-weight:600">3</span></li>
+          <li><span>Integrations</span><span style="font-weight:600">2 active</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /mosaic -->
+
+  <!-- THEME WORKBENCH -->
+  <div class="workbench">
+    <button class="wb-toggle" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden"><i class="bi bi-palette"></i> Theme Workbench</button>
+    <div class="wb-panel" hidden>
+      <div class="row g-2 align-items-end">
+        <div class="col-6 col-md-2"><label>Primary</label><input type="color" id="thPrimary" class="form-control form-control-sm form-control-color w-100"></div>
+        <div class="col-6 col-md-2"><label>Secondary</label><input type="color" id="thSecondary" class="form-control form-control-sm form-control-color w-100"></div>
+        <div class="col-6 col-md-2"><label>Accent</label><input type="color" id="thAccent" class="form-control form-control-sm form-control-color w-100"></div>
+        <div class="col-6 col-md-2"><label>Radius</label><input type="range" id="thRadius" class="form-range" min="0" max="2" step="0.1"></div>
+        <div class="col-6 col-md-2"><label>Nav Type</label>
+          <select id="thNavType" class="form-select form-select-sm">
+            <option value="ribbon">Horizontal</option>
+            <option value="sidebar">Vertical</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-2"><label>Preset</label>
+          <select id="thPreset" class="form-select form-select-sm"><option value="">Custom</option><option value="atlas">Atlas</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="mono">Mono</option></select>
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2 align-items-end">
+          <button id="thExport" class="btn btn-sm btn-outline-secondary">Export</button>
+          <button id="thImport" class="btn btn-sm btn-outline-secondary">Import</button>
+        </div>
+        <div class="col-12"><textarea id="thOutput" class="form-control form-control-sm" rows="2" placeholder="JSON theme data"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /mosaic-wrap -->
+
+<!-- TENANT FOOTER EMBED (very bottom) -->
+<div class="embed-slot" style="margin:0;border-radius:0"><i class="bi bi-code-square"></i> Tenant footer embed slot &mdash; custom HTML/content injected here</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/atlas-theme.js"></script>
+<script>
+  /* ================================================================
+     NAV TYPE SWITCHING
+     ================================================================ */
+  function setNavType(mode) {
+    document.body.classList.remove('nav-ribbon', 'nav-sidebar', 'sidebar-collapsed');
+    document.body.classList.add('nav-' + mode);
+    localStorage.setItem('cf-nav-type', mode);
+
+    var sel = document.getElementById('thNavType');
+    if (sel) sel.value = mode;
+
+    if (mode === 'ribbon') {
+      var activeTab = document.querySelector('.ribbon-tab.active');
+      if (activeTab) requestAnimationFrame(function() { positionIndicator(activeTab); });
+    }
+    if (mode === 'sidebar') {
+      var sidebar = document.getElementById('sidebarNav');
+      if (sidebar) sidebar.classList.remove('collapsed');
+    }
+    reAnimateCards();
+  }
+
+  // Restore from localStorage
+  var savedNavType = localStorage.getItem('cf-nav-type') || 'ribbon';
+  setNavType(savedNavType);
+
+  // Wire nav type selector change
+  document.getElementById('thNavType').addEventListener('change', function() {
+    setNavType(this.value);
+  });
+
+  /* ================================================================
+     SIDEBAR COLLAPSE
+     ================================================================ */
+  document.getElementById('sidebarCollapseBtn').addEventListener('click', function() {
+    var sidebar = document.getElementById('sidebarNav');
+    sidebar.classList.toggle('collapsed');
+    document.body.classList.toggle('sidebar-collapsed');
+    var icon = this.querySelector('i');
+    icon.className = sidebar.classList.contains('collapsed') ? 'bi bi-chevron-bar-right' : 'bi bi-chevron-bar-left';
+  });
+
+  /* ================================================================
+     RIBBON INDICATOR
+     ================================================================ */
+  function positionIndicator(tab) {
+    var ind = document.getElementById('ribbonIndicator');
+    if (!tab || !ind) return;
+    ind.style.left = tab.offsetLeft + 'px';
+    ind.style.width = tab.offsetWidth + 'px';
+    ind.style.background = getComputedStyle(tab).color;
+  }
+
+  /* ================================================================
+     TAB / NAV SWITCHING
+     ================================================================ */
+  var currentSection = 'home';
+
+  function switchTab(tab) {
+    document.querySelectorAll('.ribbon-tab').forEach(function(t) { t.classList.remove('active'); });
+    tab.classList.add('active');
+    positionIndicator(tab);
+    var section = tab.getAttribute('data-tab');
+    showSection(section);
+  }
+
+  function navTo(section, link) {
+    document.querySelectorAll('.sidebar-link').forEach(function(l) { l.classList.remove('active'); });
+    if (link) link.classList.add('active');
+    showSection(section);
+    // Sync ribbon tab
+    var ribbonTab = document.querySelector('.ribbon-tab[data-tab="' + section + '"]');
+    if (ribbonTab) {
+      document.querySelectorAll('.ribbon-tab').forEach(function(t) { t.classList.remove('active'); });
+      ribbonTab.classList.add('active');
+      positionIndicator(ribbonTab);
+    }
+  }
+
+  function showSection(section) {
+    currentSection = section;
+    document.querySelectorAll('.mosaic > [data-section]').forEach(function(card) {
+      card.style.display = card.getAttribute('data-section') === section ? '' : 'none';
+    });
+    reAnimateCards();
+  }
+
+  /* ================================================================
+     RE-ANIMATE CARDS
+     ================================================================ */
+  function reAnimateCards() {
+    var visible = document.querySelectorAll('.mosaic > *:not([style*="display: none"])');
+    visible.forEach(function(card, i) {
+      card.style.animation = 'none';
+      card.offsetHeight;
+      card.style.animation = '';
+      card.style.animationDelay = (i * 0.04) + 's';
+    });
+  }
+
+  /* ================================================================
+     FUND SWITCHER
+     ================================================================ */
+  function toggleFundDropdown() {
+    document.getElementById('fundDropdown').classList.toggle('open');
+  }
+
+  function selectFund(option) {
+    document.querySelectorAll('.fund-option').forEach(function(o) { o.classList.remove('active'); });
+    option.classList.add('active');
+    document.getElementById('activeFundName').textContent = option.getAttribute('data-fund');
+    document.getElementById('activeFundBalance').textContent = option.getAttribute('data-balance');
+    document.getElementById('fundDropdown').classList.remove('open');
+  }
+
+  function filterFunds(query) {
+    var q = query.toLowerCase();
+    document.querySelectorAll('.fund-option').forEach(function(o) {
+      o.style.display = o.getAttribute('data-fund').toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+    });
+  }
+
+  // Close fund dropdown on outside click
+  document.addEventListener('click', function(e) {
+    if (!document.getElementById('fundSwitcher').contains(e.target)) {
+      document.getElementById('fundDropdown').classList.remove('open');
+    }
+  });
+
+  /* ================================================================
+     INIT
+     ================================================================ */
+  window.addEventListener('load', function() {
+    var activeTab = document.querySelector('.ribbon-tab.active');
+    if (activeTab) positionIndicator(activeTab);
+  });
+  window.addEventListener('resize', function() {
+    var activeTab = document.querySelector('.ribbon-tab.active');
+    if (activeTab) positionIndicator(activeTab);
+  });
+
+  /* ================================================================
+     THEME WORKBENCH
+     ================================================================ */
+  AtlasTheme.bindThemeWorkbench({
+    defaults: { primary:'#4f46e5', secondary:'#6c757d', accent:'#0d9488', radius:'1rem', headerBgLight:'#ffffff', footerBgLight:'#f8f9fa', mode:'light' },
+    ids: { primary:'thPrimary', secondary:'thSecondary', accent:'thAccent', radius:'thRadius', modeToggle:'modeToggle', preset:'thPreset', exportBtn:'thExport', importBtn:'thImport', output:'thOutput' },
+    presets: {
+      atlas:{ primary:'#0d6efd', secondary:'#6c757d', accent:'#fd7e14', radius:'1rem' },
+      forest:{ primary:'#2d6a4f', secondary:'#40916c', accent:'#d4a373', radius:'0.75rem' },
+      sunset:{ primary:'#e07a5f', secondary:'#3d405b', accent:'#f2cc8f', radius:'1.2rem' },
+      ocean:{ primary:'#0077b6', secondary:'#023e8a', accent:'#90e0ef', radius:'0.5rem' },
+      mono:{ primary:'#212529', secondary:'#495057', accent:'#adb5bd', radius:'0.25rem' }
+    },
+    hook: function(state) {
+      var navEl = document.getElementById('thNavType');
+      if (navEl) setNavType(navEl.value);
+    }
+  });
+</script>
+
+</body>
+</html>

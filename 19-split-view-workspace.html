@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19 — Terminal Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    /* ── BASE OVERRIDES ── */
+    :root {
+      --term-base: #0d1117;
+      --term-surface: #161b22;
+      --term-border: #30363d;
+      --term-green: #39d353;
+      --term-cyan: #58a6ff;
+      --term-dim: #8b949e;
+      --term-orange: #d29922;
+      --term-red: #f85149;
+      --term-purple: #bc8cff;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      margin: 0; overflow: hidden; height: 100vh;
+      display: flex; flex-direction: column;
+      background: var(--bs-body-bg);
+    }
+
+    h1,h2,h3,h4,h5,.brand-display { font-family: "Manrope", sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    .hidden-profile { display: none !important; }
+
+    /* ── COMMAND PALETTE ── */
+    .command-palette {
+      display: flex; align-items: center; gap: .5rem;
+      background: var(--shell-surface);
+      border: 1px solid var(--shell-border);
+      border-radius: .5rem;
+      padding: .35rem .75rem;
+      max-width: 480px; width: 100%;
+      position: relative;
+    }
+    .command-palette input {
+      border: none; background: transparent; outline: none;
+      font-family: "JetBrains Mono", monospace; font-size: .8rem;
+      color: var(--bs-body-color); flex: 1;
+    }
+    .command-palette .cursor-blink {
+      width: 2px; height: 16px; background: var(--term-cyan);
+      animation: cursorBlink 1s step-end infinite;
+      display: inline-block; flex-shrink: 0;
+    }
+    .command-palette:focus-within .cursor-blink { display: none; }
+    .command-palette .kbd-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .65rem; color: var(--term-dim);
+      background: color-mix(in srgb, var(--shell-border) 40%, transparent);
+      padding: .1rem .4rem; border-radius: .2rem; white-space: nowrap;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ── EMBED SLOTS ── */
+    .embed-slot-strip {
+      padding: .5rem 1rem;
+      border: 1px dashed color-mix(in srgb, var(--shell-border) 70%, transparent);
+      background: color-mix(in srgb, var(--shell-surface) 60%, transparent);
+      font-size: .75rem; color: var(--term-dim);
+      flex-shrink: 0;
+    }
+    .embed-slot-strip.top { border-bottom: 1px solid var(--shell-border); border-top: none; border-left: none; border-right: none; }
+    .embed-slot-strip.bottom { border-top: 1px solid var(--shell-border); border-bottom: none; border-left: none; border-right: none; }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      padding: .4rem .75rem;
+      border-bottom: 1px solid var(--shell-border);
+      background: var(--shell-surface);
+      display: flex; align-items: center; gap: .6rem;
+      flex-shrink: 0; flex-wrap: wrap;
+    }
+    .top-bar .brand {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .8rem; font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    .top-bar .brand-accent { color: var(--term-green); }
+
+    /* ── PROFILE SWITCHER ── */
+    .profile-switcher { display: flex; gap: .25rem; }
+    .profile-switcher .btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .65rem; padding: .2rem .5rem;
+      border-radius: .3rem;
+    }
+    .profile-switcher .btn.active {
+      background: var(--term-cyan);
+      color: #fff; border-color: var(--term-cyan);
+    }
+
+    /* ── WORKSPACE ── */
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+
+    /* ── ICON RAIL (52px) ── */
+    .icon-rail {
+      width: 52px; flex-shrink: 0;
+      background: var(--shell-surface);
+      border-right: 1px solid var(--shell-border);
+      display: flex; flex-direction: column; align-items: center;
+      padding: .5rem 0; gap: .15rem;
+      overflow-y: auto;
+    }
+    .rail-btn {
+      width: 40px; height: 40px; border-radius: .4rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; color: var(--term-dim);
+      position: relative; transition: all .15s; border: none; background: transparent;
+    }
+    .rail-btn:hover { background: color-mix(in srgb, var(--term-cyan) 10%, transparent); color: var(--term-cyan); }
+    .rail-btn.active { color: var(--term-cyan); }
+    .rail-btn.active::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
+      border-radius: 0 3px 3px 0;
+    }
+    .rail-btn.active.sec-home::before { background: var(--term-green); }
+    .rail-btn.active.sec-funds::before { background: var(--term-green); }
+    .rail-btn.active.sec-grants::before { background: var(--term-green); }
+    .rail-btn.active.sec-giving::before { background: var(--term-cyan); }
+    .rail-btn.active.sec-intelligence::before { background: var(--term-cyan); }
+    .rail-btn.active.sec-governance::before { background: var(--term-orange); }
+    .rail-btn.active.sec-engage::before { background: var(--term-red); }
+    .rail-btn.active.sec-operations::before { background: var(--term-purple); }
+    .rail-btn.active.sec-admin::before { background: var(--term-purple); }
+    .rail-dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 6px; height: 6px; border-radius: 50%;
+    }
+    .rail-divider { width: 24px; height: 1px; background: var(--shell-border); margin: .3rem 0; }
+    .rail-spacer { flex: 1; }
+    .rail-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--term-cyan), var(--term-green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem; font-weight: 700; color: #fff;
+      cursor: pointer; margin-bottom: .25rem;
+    }
+
+    /* ── LIST PANEL (320px) ── */
+    .list-panel {
+      width: 320px; flex-shrink: 0;
+      border-right: 1px solid var(--shell-border);
+      background: var(--shell-surface);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .list-panel-header {
+      padding: .6rem .75rem;
+      border-bottom: 1px solid var(--shell-border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: .75rem; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .list-panel-body { flex: 1; overflow-y: auto; }
+    .list-section-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .6rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: var(--term-dim);
+      padding: .5rem .75rem .2rem;
+    }
+    .list-module {
+      display: flex; align-items: flex-start; gap: .5rem;
+      padding: .5rem .75rem; cursor: pointer;
+      transition: background .12s; border-left: 3px solid transparent;
+      position: relative;
+    }
+    .list-module:hover { background: color-mix(in srgb, var(--term-cyan) 5%, transparent); }
+    .list-module.active {
+      background: color-mix(in srgb, var(--term-cyan) 10%, transparent);
+      border-left-color: var(--term-cyan);
+    }
+    .list-module .dot-prefix {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 5px;
+    }
+    .dot-core { background: var(--term-green); }
+    .dot-intel { background: var(--term-cyan); }
+    .dot-gov { background: var(--term-orange); }
+    .dot-engage { background: var(--term-red); }
+    .dot-admin { background: var(--term-purple); }
+    .list-module .mod-name {
+      font-size: .78rem; font-weight: 600;
+      line-height: 1.2;
+    }
+    .list-module .mod-sub {
+      font-size: .65rem; color: var(--term-dim);
+      line-height: 1.3;
+    }
+    .list-module .mod-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .6rem; font-weight: 600;
+      background: color-mix(in srgb, var(--term-cyan) 15%, transparent);
+      color: var(--term-cyan); padding: .1rem .35rem;
+      border-radius: .2rem; margin-left: auto; flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── DETAIL PANEL ── */
+    .detail-panel {
+      flex: 1; overflow-y: auto;
+      background: var(--bs-body-bg);
+      display: flex; flex-direction: column;
+    }
+    .detail-view { display: none; flex-direction: column; flex: 1; }
+    .detail-view.active { display: flex; }
+    .detail-content { padding: 1.25rem; flex: 1; }
+
+    /* Terminal-style cards */
+    .term-card {
+      background: var(--shell-surface);
+      border: 1px solid var(--shell-border);
+      border-radius: calc(var(--tenant-radius, .5rem) * 0.8);
+      overflow: hidden;
+    }
+    .term-card.accent-green { border-left: 3px solid var(--term-green); }
+    .term-card.accent-cyan { border-left: 3px solid var(--term-cyan); }
+    .term-card.accent-orange { border-left: 3px solid var(--term-orange); }
+    .term-card.accent-red { border-left: 3px solid var(--term-red); }
+    .term-card.accent-purple { border-left: 3px solid var(--term-purple); }
+    .term-card .card-body { padding: .85rem; }
+    .term-card .card-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em;
+      color: var(--term-dim); margin-bottom: .5rem;
+    }
+
+    /* KPI monospace display */
+    .kpi-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.5rem; font-weight: 700;
+      line-height: 1;
+    }
+    .kpi-label {
+      font-size: .7rem; color: var(--term-dim);
+      margin-top: .15rem;
+    }
+
+    /* Welcome banner */
+    .welcome-banner {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--term-cyan) 10%, var(--shell-surface)), color-mix(in srgb, var(--term-green) 8%, var(--shell-surface)));
+      border: 1px solid var(--shell-border);
+      border-radius: calc(var(--tenant-radius, .5rem) * 0.8);
+      padding: 1rem 1.25rem;
+    }
+    .welcome-banner h2 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1rem; font-weight: 700;
+    }
+    .welcome-banner .greeting-sub {
+      font-size: .8rem; color: var(--term-dim);
+    }
+
+    /* Activity feed */
+    .activity-item {
+      display: flex; gap: .5rem; padding: .4rem 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--shell-border) 50%, transparent);
+      font-size: .78rem;
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-item .act-icon {
+      width: 24px; height: 24px; border-radius: .3rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; flex-shrink: 0;
+    }
+    .activity-item .act-time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .6rem; color: var(--term-dim);
+      white-space: nowrap; margin-left: auto;
+    }
+
+    /* Quick actions */
+    .quick-action {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .5rem .75rem;
+      border: 1px solid var(--shell-border);
+      border-radius: .4rem;
+      background: transparent;
+      font-size: .75rem; font-weight: 500;
+      color: var(--bs-body-color);
+      cursor: pointer; transition: all .15s;
+    }
+    .quick-action:hover {
+      background: color-mix(in srgb, var(--term-cyan) 8%, transparent);
+      border-color: var(--term-cyan);
+    }
+
+    /* Fund detail table */
+    .fund-row {
+      display: flex; justify-content: space-between;
+      padding: .35rem 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--shell-border) 50%, transparent);
+      font-size: .8rem;
+    }
+    .fund-row .lbl { color: var(--term-dim); }
+    .fund-row .val { font-family: "JetBrains Mono", monospace; font-weight: 500; }
+
+    /* Chart bars (mock) */
+    .chart-bar-row {
+      display: flex; align-items: center; gap: .5rem;
+      margin-bottom: .4rem; font-size: .75rem;
+    }
+    .chart-bar-label { width: 80px; text-align: right; color: var(--term-dim); font-size: .7rem; }
+    .chart-bar-track { flex: 1; height: 18px; background: color-mix(in srgb, var(--shell-border) 40%, transparent); border-radius: .2rem; overflow: hidden; }
+    .chart-bar-fill { height: 100%; border-radius: .2rem; transition: width .6s ease; }
+    .chart-bar-val { font-family: "JetBrains Mono", monospace; font-size: .7rem; width: 50px; }
+
+    /* Grant form mock */
+    .form-field-mock {
+      margin-bottom: .75rem;
+    }
+    .form-field-mock label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .7rem; font-weight: 600;
+      color: var(--term-dim); text-transform: uppercase;
+      letter-spacing: .04em; margin-bottom: .25rem; display: block;
+    }
+    .form-field-mock .field-box {
+      border: 1px solid var(--shell-border);
+      border-radius: .3rem;
+      padding: .4rem .6rem; font-size: .8rem;
+      background: color-mix(in srgb, var(--shell-surface) 80%, transparent);
+      color: var(--bs-body-color);
+    }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .25rem .75rem;
+      background: var(--shell-surface);
+      border-top: 1px solid var(--shell-border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: .65rem; color: var(--term-dim);
+      flex-shrink: 0; flex-wrap: wrap;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      display: inline-block;
+    }
+    .status-dot.connected { background: var(--term-green); }
+
+    /* ── THEME WORKBENCH ── */
+    .workbench-collapse {
+      background: var(--shell-surface);
+      border-top: 1px solid var(--shell-border);
+    }
+    .workbench-toggle {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .4rem .75rem; cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+      font-size: .7rem; font-weight: 600;
+      color: var(--term-dim);
+      background: transparent; border: none; width: 100%; text-align: left;
+    }
+    .workbench-toggle:hover { color: var(--term-cyan); }
+    .workbench-body { padding: .75rem; }
+
+    /* ── ANIMATIONS ── */
+    .slide-in { opacity: 0; transform: translateX(-20px); animation: slideInLeft .5s ease forwards; }
+    .slide-in.d1 { animation-delay: .05s; }
+    .slide-in.d2 { animation-delay: .1s; }
+    .slide-in.d3 { animation-delay: .15s; }
+    .slide-in.d4 { animation-delay: .2s; }
+    .slide-in.d5 { animation-delay: .25s; }
+    .slide-in.d6 { animation-delay: .3s; }
+    .slide-in.d7 { animation-delay: .35s; }
+    .slide-in.d8 { animation-delay: .4s; }
+
+    @keyframes slideInLeft {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── MOBILE HAMBURGER ── */
+    .mobile-hamburger {
+      display: none;
+      background: transparent; border: none;
+      font-size: 1.2rem; color: var(--bs-body-color);
+      cursor: pointer; padding: .25rem;
+    }
+    .mobile-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.5); z-index: 999;
+    }
+    .mobile-overlay.open { display: block; }
+    .mobile-sidebar {
+      position: fixed; top: 0; left: -380px; bottom: 0;
+      width: 370px; max-width: 85vw; z-index: 1000;
+      background: var(--shell-surface);
+      border-right: 1px solid var(--shell-border);
+      display: flex; transition: left .3s ease;
+      box-shadow: 4px 0 20px rgba(0,0,0,.2);
+    }
+    .mobile-sidebar.open { left: 0; }
+    .mobile-sidebar .icon-rail { border-right: 1px solid var(--shell-border); }
+    .mobile-sidebar .list-panel { flex: 1; border-right: none; width: auto; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 767.98px) {
+      .mobile-hamburger { display: inline-flex; }
+      .desktop-rail { display: none !important; }
+      .desktop-list { display: none !important; }
+      .status-bar { font-size: .58rem; gap: .5rem; }
+      .detail-content { padding: .75rem; }
+      .kpi-mono { font-size: 1.1rem; }
+      .command-palette { max-width: 100%; }
+    }
+    @media (min-width: 768px) and (max-width: 991.98px) {
+      .list-panel { width: 260px; }
+    }
+    @media (min-width: 768px) {
+      .mobile-overlay, .mobile-sidebar { display: none !important; }
+    }
+
+    /* ── LIGHT MODE ADJUSTMENTS ── */
+    [data-bs-theme="light"] {
+      --term-base: #f6f8fa;
+      --term-surface: #ffffff;
+      --term-border: #d0d7de;
+      --term-dim: #656d76;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TENANT HEADER EMBED SLOT                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="embed-slot-strip top">
+  <i class="bi bi-puzzle me-1"></i>
+  <strong>Tenant Header Slot</strong> &mdash; customer branding injected here
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TOP BAR + COMMAND PALETTE                          -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="top-bar">
+  <button class="mobile-hamburger" id="mobileMenuBtn" aria-label="Open menu">
+    <i class="bi bi-list"></i>
+  </button>
+  <i class="bi bi-hexagon-fill" style="color: var(--term-green); font-size: .9rem;"></i>
+  <span class="brand">Atlas<span class="brand-accent">.</span>GivingOS</span>
+  <span class="portal-muted d-none d-md-inline" style="font-size:.75rem;">|</span>
+  <div class="command-palette d-none d-md-flex">
+    <i class="bi bi-search" style="color: var(--term-dim); font-size: .75rem;"></i>
+    <input type="text" placeholder="Search modules, funds, grants..." id="cmdInput">
+    <span class="cursor-blink"></span>
+    <span class="kbd-tag">Ctrl+K</span>
+  </div>
+  <div class="ms-auto d-flex gap-2 align-items-center flex-wrap">
+    <div class="profile-switcher d-none d-lg-flex">
+      <button class="btn btn-outline-secondary btn-sm active" data-profile="community" onclick="setProfile('community')">Community</button>
+      <button class="btn btn-outline-secondary btn-sm" data-profile="private" onclick="setProfile('private')">Private</button>
+      <button class="btn btn-outline-secondary btn-sm" data-profile="single" onclick="setProfile('single')">Nonprofit</button>
+    </div>
+    <select id="profileSelectMobile" class="form-select form-select-sm d-lg-none" style="max-width:150px;font-size:.72rem;" onchange="setProfile(this.value)">
+      <option value="community">Community Foundation</option>
+      <option value="private">Private Foundation</option>
+      <option value="single">Single-Issue Nonprofit</option>
+    </select>
+    <button id="modeToggle" class="btn btn-sm btn-outline-secondary" title="Toggle light/dark mode"><i class="bi bi-circle-half"></i></button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- MOBILE SIDEBAR (hamburger overlay, <768px)         -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-sidebar" id="mobileSidebar">
+  <div class="icon-rail" id="mobileIconRail"></div>
+  <div class="list-panel" id="mobileListPanel"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- WORKSPACE: Icon Rail + List Panel + Detail Panel   -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="workspace">
+
+  <!-- ── ICON RAIL (desktop) ── -->
+  <div class="icon-rail desktop-rail" id="iconRail">
+    <button class="rail-btn active sec-home" data-section="home" title="Home"><i class="bi bi-house"></i></button>
+    <button class="rail-btn sec-funds" data-section="funds" title="Funds" data-profiles="community private"><i class="bi bi-wallet2"></i></button>
+    <button class="rail-btn sec-grants" data-section="grants" title="Grants"><i class="bi bi-send-check"></i><span class="rail-dot" style="background:var(--term-green);"></span></button>
+    <button class="rail-btn sec-giving" data-section="giving" title="Giving"><i class="bi bi-heart"></i></button>
+    <button class="rail-btn sec-intelligence" data-section="intelligence" title="Intelligence"><i class="bi bi-graph-up"></i></button>
+    <button class="rail-btn sec-governance" data-section="governance" title="Governance" data-profiles="community private"><i class="bi bi-shield-check"></i><span class="rail-dot" style="background:var(--term-orange);"></span></button>
+    <button class="rail-btn sec-engage" data-section="engage" title="Engage" data-profiles="single"><i class="bi bi-megaphone"></i></button>
+    <button class="rail-btn sec-operations" data-section="operations" title="Operations"><i class="bi bi-list-task"></i><span class="rail-dot" style="background:var(--term-red);"></span></button>
+    <button class="rail-btn sec-admin" data-section="admin" title="Admin"><i class="bi bi-gear"></i></button>
+    <div class="rail-spacer"></div>
+    <div class="rail-avatar" title="Sarah K.">SK</div>
+    <button class="rail-btn" title="Settings" onclick="toggleWorkbench()"><i class="bi bi-sliders2"></i></button>
+    <button class="rail-btn" title="Toggle Mode" onclick="document.getElementById('modeToggle').click()"><i class="bi bi-moon"></i></button>
+  </div>
+
+  <!-- ── LIST PANEL (desktop) ── -->
+  <div class="list-panel desktop-list" id="listPanel">
+    <div class="list-panel-header">
+      <span id="listPanelTitle">Home</span>
+      <span style="color:var(--term-dim);">&uarr;&darr;</span>
+    </div>
+    <div class="list-panel-body" id="listPanelBody">
+
+      <!-- HOME -->
+      <div class="list-section" data-section="home">
+        <div class="list-module active" data-detail="dashboard" data-profiles="community private single">
+          <span class="dot-prefix dot-core"></span>
+          <div>
+            <div class="mod-name">Dashboard Home</div>
+            <div class="mod-sub">Overview & quick actions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FUNDS -->
+      <div class="list-section" data-section="funds" style="display:none;">
+        <div class="list-module" data-detail="fund-summary" data-profiles="community private">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Fund Summary</div><div class="mod-sub">$2,418,600 balance</div></div>
+          <span class="mod-badge">$2.4M</span>
+        </div>
+        <div class="list-module" data-detail="fund-advisor" data-profiles="community private">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Fund Advisor Console</div><div class="mod-sub">3 funds, 2 delegates</div></div>
+          <span class="mod-badge">3</span>
+        </div>
+        <div class="list-module" data-detail="fund-profile" data-profiles="community private">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Fund Profile</div><div class="mod-sub">Name, anonymity, edit</div></div>
+        </div>
+        <div class="list-module" data-detail="fund-opening" data-profiles="community">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Fund Opening Wizard</div><div class="mod-sub">3-step wizard</div></div>
+        </div>
+        <div class="list-module" data-detail="endowment" data-profiles="community private">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Endowment & Portfolio</div><div class="mod-sub">+8.4% YTD, +7.1% benchmark</div></div>
+        </div>
+      </div>
+
+      <!-- GRANTS -->
+      <div class="list-section" data-section="grants" style="display:none;">
+        <div class="list-module" data-detail="grant-recommendations" data-profiles="community private single">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Grant Recommendations</div><div class="mod-sub">23 this quarter, $182K</div></div>
+          <span class="mod-badge">23</span>
+        </div>
+        <div class="list-module" data-detail="draft-queue" data-profiles="community private single">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Draft Queue</div><div class="mod-sub">3 pending, $45K</div></div>
+          <span class="mod-badge">3</span>
+        </div>
+        <div class="list-module" data-detail="grant-history" data-profiles="community private single">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Grant & Gift History</div><div class="mod-sub">847 grants, 1,204 gifts</div></div>
+          <span class="mod-badge">847</span>
+        </div>
+        <div class="list-module" data-detail="funding-opportunities" data-profiles="community private single">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Funding Opportunities</div><div class="mod-sub">12 active, 3 featured</div></div>
+          <span class="mod-badge">12</span>
+        </div>
+        <div class="list-module" data-detail="grant-pipeline" data-profiles="community private">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Grant Pipeline</div><div class="mod-sub">LOI(8)/App(12)/Review(6)/Approved(4)</div></div>
+          <span class="mod-badge">30</span>
+        </div>
+        <div class="list-module" data-detail="marketplace" data-profiles="community private single">
+          <span class="dot-prefix dot-core"></span>
+          <div><div class="mod-name">Opportunity Marketplace</div><div class="mod-sub">24 for you, 8 trending</div></div>
+          <span class="mod-badge">24</span>
+        </div>
+      </div>
+
+      <!-- GIVING -->
+      <div class="list-section" data-section="giving" style="display:none;">
+        <div class="list-module" data-detail="donations" data-profiles="community single">
+          <span class="dot-prefix dot-intel"></span>
+          <div><div class="mod-name">Donations & Checkout</div><div class="mod-sub">$86K, 34 transactions</div></div>
+          <span class="mod-badge">34</span>
+        </div>
+        <div class="list-module" data-detail="recurring" data-profiles="community single">
+          <span class="dot-prefix dot-intel"></span>
+          <div><div class="mod-name">Recurring Giving</div><div class="mod-sub">6 active, 1 retry, $4,200/mo</div></div>
+          <span class="mod-badge">6</span>
+        </div>
+        <div class="list-module" data-detail="statements" data-profiles="community private single">
+          <span class="dot-prefix dot-intel"></span>
+          <div><div class="mod-name">Fund Statements</div><div class="mod-sub">3 PDFs available</div></div>
+          <span class="mod-badge">3</span>
+        </div>
+        <div class="list-module" data-detail="documents" data-profiles="community private single">
+          <span class="dot-prefix dot-intel"></span>
+          <div><div class="mod-name">Documents</div><div class="mod-sub">48 docs in library</div></div>
+          <span class="mod-badge">48</span>
+        </div>
+      </div>
+
+      <!-- INTELLIGENCE -->
+      <div class="list-section" data-section="intelligence" style="display:none;">
+        <div class="list-module" data-detail="analytics" data-profiles="community private single">
+          <span class="dot-prefix dot-intel"></span>
+          <div><div class="mod-name">Analytics Workspace</div><div class="mod-sub">6 charts, 14 views, 72%</div></div>
+          <span class="mod-badge">6</span>
+        </div>
+        <div class="list-module" data-detail="impact" data-profiles="community private single">
+          <span class="dot-prefix dot-intel"></span>
+          <div><div class="mod-name">Impact & Outcomes</div><div class="mod-sub">85% goal, 12 KPIs</div></div>
+          <span class="mod-badge">12</span>
+        </div>
+        <div class="list-module" data-detail="cashflow" data-profiles="community private">
+          <span class="dot-prefix dot-intel"></span>
+          <div><div class="mod-name">Cash-Flow Forecasting</div><div class="mod-sub">No risk detected</div></div>
+        </div>
+      </div>
+
+      <!-- GOVERNANCE -->
+      <div class="list-section" data-section="governance" style="display:none;">
+        <div class="list-module" data-detail="board" data-profiles="community private">
+          <span class="dot-prefix dot-gov"></span>
+          <div><div class="mod-name">Board Governance</div><div class="mod-sub">2 votes, 1 COI, 5 packets</div></div>
+          <span class="mod-badge">2</span>
+        </div>
+        <div class="list-module" data-detail="due-diligence" data-profiles="community private">
+          <span class="dot-prefix dot-gov"></span>
+          <div><div class="mod-name">Due Diligence</div><div class="mod-sub">142 profiles, 94% verified</div></div>
+          <span class="mod-badge">142</span>
+        </div>
+        <div class="list-module" data-detail="post-award" data-profiles="community private">
+          <span class="dot-prefix dot-gov"></span>
+          <div><div class="mod-name">Post-Award & Compliance</div><div class="mod-sub">8 reports, 2 overdue</div></div>
+          <span class="mod-badge" style="background:color-mix(in srgb, var(--term-red) 15%, transparent);color:var(--term-red);">2!</span>
+        </div>
+        <div class="list-module" data-detail="commitment" data-profiles="community private">
+          <span class="dot-prefix dot-gov"></span>
+          <div><div class="mod-name">Commitment & Payout</div><div class="mod-sub">$1.2M, 5.2%</div></div>
+        </div>
+      </div>
+
+      <!-- ENGAGE -->
+      <div class="list-section" data-section="engage" style="display:none;">
+        <div class="list-module" data-detail="campaigns" data-profiles="single">
+          <span class="dot-prefix dot-engage"></span>
+          <div><div class="mod-name">Campaign Management</div><div class="mod-sub">3 active, $142K, 284 donors</div></div>
+          <span class="mod-badge">3</span>
+        </div>
+        <div class="list-module" data-detail="events" data-profiles="single">
+          <span class="dot-prefix dot-engage"></span>
+          <div><div class="mod-name">Event Registration</div><div class="mod-sub">5 upcoming, 340 registrations</div></div>
+          <span class="mod-badge">5</span>
+        </div>
+        <div class="list-module" data-detail="volunteers" data-profiles="single">
+          <span class="dot-prefix dot-engage"></span>
+          <div><div class="mod-name">Volunteer Management</div><div class="mod-sub">89 volunteers, 12 shifts</div></div>
+          <span class="mod-badge">89</span>
+        </div>
+        <div class="list-module" data-detail="membership" data-profiles="single">
+          <span class="dot-prefix dot-engage"></span>
+          <div><div class="mod-name">Membership Lifecycle</div><div class="mod-sub">1,240 members, 92% renewal</div></div>
+          <span class="mod-badge">1.2K</span>
+        </div>
+      </div>
+
+      <!-- OPERATIONS -->
+      <div class="list-section" data-section="operations" style="display:none;">
+        <div class="list-module" data-detail="tasks" data-profiles="community private single">
+          <span class="dot-prefix dot-admin"></span>
+          <div><div class="mod-name">Task Inbox</div><div class="mod-sub">7 open, 2 overdue</div></div>
+          <span class="mod-badge" style="background:color-mix(in srgb, var(--term-orange) 15%, transparent);color:var(--term-orange);">7</span>
+        </div>
+        <div class="list-module" data-detail="messaging" data-profiles="community private single">
+          <span class="dot-prefix dot-admin"></span>
+          <div><div class="mod-name">Messaging Center</div><div class="mod-sub">4 unread, 1 announcement</div></div>
+          <span class="mod-badge">4</span>
+        </div>
+        <div class="list-module" data-detail="notifications" data-profiles="community private single">
+          <span class="dot-prefix dot-admin"></span>
+          <div><div class="mod-name">Notifications Engine</div><div class="mod-sub">3 rules active</div></div>
+          <span class="mod-badge">3</span>
+        </div>
+        <div class="list-module" data-detail="commenting" data-profiles="community private single">
+          <span class="dot-prefix dot-admin"></span>
+          <div><div class="mod-name">Commenting & Collaboration</div><div class="mod-sub">Recent @mentions</div></div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="list-section" data-section="admin" style="display:none;">
+        <div class="list-module" data-detail="admin-studio" data-profiles="community private single">
+          <span class="dot-prefix dot-admin"></span>
+          <div><div class="mod-name">Admin Studio</div><div class="mod-sub">5 sub-modules</div></div>
+          <span class="mod-badge">5</span>
+        </div>
+        <div class="list-module" data-detail="integrations" data-profiles="community private single">
+          <span class="dot-prefix dot-admin"></span>
+          <div><div class="mod-name">Integration Hub</div><div class="mod-sub">Stripe / SharePoint / CRM / Webhooks</div></div>
+          <span class="mod-badge">4</span>
+        </div>
+        <div class="list-module" data-detail="mobile" data-profiles="community private single">
+          <span class="dot-prefix dot-admin"></span>
+          <div><div class="mod-name">Mobile Companion</div><div class="mod-sub">Coming soon</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── DETAIL PANEL ── -->
+  <div class="detail-panel" id="detailPanel">
+
+    <!-- ────────────────────────────────── -->
+    <!-- DASHBOARD HOME (DEFAULT)           -->
+    <!-- ────────────────────────────────── -->
+    <div class="detail-view active" id="detail-dashboard">
+      <div class="detail-content">
+        <div class="welcome-banner mb-4 slide-in d1">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h2 class="mb-1"><span style="color:var(--term-green);">$</span> Welcome back, Sarah</h2>
+              <div class="greeting-sub">Community Foundation &mdash; Last login: 2 hours ago</div>
+            </div>
+            <div class="command-palette d-md-none" style="max-width:280px;">
+              <i class="bi bi-search" style="color:var(--term-dim);font-size:.75rem;"></i>
+              <input type="text" placeholder="Search..." style="font-size:.7rem;">
+              <span class="cursor-blink"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3 slide-in d2">
+            <div class="term-card accent-green">
+              <div class="card-body">
+                <div class="card-title">Total Balance</div>
+                <div class="kpi-mono" style="color:var(--term-green);">$2.4M</div>
+                <div class="kpi-label">across all funds</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 slide-in d3">
+            <div class="term-card accent-cyan">
+              <div class="card-body">
+                <div class="card-title">Spendable</div>
+                <div class="kpi-mono" style="color:var(--term-cyan);">$1.8M</div>
+                <div class="kpi-label">available to grant</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 slide-in d4">
+            <div class="term-card accent-orange">
+              <div class="card-body">
+                <div class="card-title">Pending</div>
+                <div class="kpi-mono" style="color:var(--term-orange);">$340K</div>
+                <div class="kpi-label">awaiting review</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 slide-in d5">
+            <div class="term-card accent-purple">
+              <div class="card-body">
+                <div class="card-title">Total Grants</div>
+                <div class="kpi-mono" style="color:var(--term-purple);">847</div>
+                <div class="kpi-label">lifetime disbursements</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity + Quick Actions -->
+        <div class="row g-3">
+          <div class="col-lg-7 slide-in d6">
+            <div class="term-card accent-cyan">
+              <div class="card-body">
+                <div class="card-title">Recent Activity</div>
+                <div class="activity-item">
+                  <div class="act-icon" style="background:color-mix(in srgb, var(--term-green) 15%, transparent);color:var(--term-green);"><i class="bi bi-check-lg"></i></div>
+                  <div><strong>Grant approved</strong> &mdash; $25,000 to United Way<br><span style="font-size:.7rem;color:var(--term-dim);">Johnson Family Fund</span></div>
+                  <span class="act-time">2m ago</span>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon" style="background:color-mix(in srgb, var(--term-cyan) 15%, transparent);color:var(--term-cyan);"><i class="bi bi-plus-lg"></i></div>
+                  <div><strong>New contribution</strong> &mdash; $10,000 received<br><span style="font-size:.7rem;color:var(--term-dim);">Smith Foundation DAF</span></div>
+                  <span class="act-time">1h ago</span>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon" style="background:color-mix(in srgb, var(--term-orange) 15%, transparent);color:var(--term-orange);"><i class="bi bi-pencil"></i></div>
+                  <div><strong>Draft updated</strong> &mdash; Grant recommendation edited<br><span style="font-size:.7rem;color:var(--term-dim);">Community DAF &rarr; Food Bank</span></div>
+                  <span class="act-time">3h ago</span>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon" style="background:color-mix(in srgb, var(--term-purple) 15%, transparent);color:var(--term-purple);"><i class="bi bi-file-earmark"></i></div>
+                  <div><strong>Statement ready</strong> &mdash; Q4 2025 statement generated<br><span style="font-size:.7rem;color:var(--term-dim);">All funds</span></div>
+                  <span class="act-time">1d ago</span>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon" style="background:color-mix(in srgb, var(--term-red) 15%, transparent);color:var(--term-red);"><i class="bi bi-exclamation-triangle"></i></div>
+                  <div><strong>Compliance alert</strong> &mdash; Post-award report overdue<br><span style="font-size:.7rem;color:var(--term-dim);">Green Initiative Fund</span></div>
+                  <span class="act-time">2d ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 slide-in d7">
+            <div class="term-card accent-green">
+              <div class="card-body">
+                <div class="card-title">Quick Actions</div>
+                <div class="d-flex flex-column gap-2">
+                  <button class="quick-action"><i class="bi bi-send-check" style="color:var(--term-green);"></i> New Grant Recommendation</button>
+                  <button class="quick-action"><i class="bi bi-plus-circle" style="color:var(--term-cyan);"></i> Make a Contribution</button>
+                  <button class="quick-action"><i class="bi bi-file-earmark-text" style="color:var(--term-orange);"></i> View Statements</button>
+                  <button class="quick-action"><i class="bi bi-graph-up" style="color:var(--term-purple);"></i> Analytics Dashboard</button>
+                  <button class="quick-action"><i class="bi bi-wallet2" style="color:var(--term-cyan);"></i> Fund Summary</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────── -->
+    <!-- FUND SUMMARY DETAIL                -->
+    <!-- ────────────────────────────────── -->
+    <div class="detail-view" id="detail-fund-summary">
+      <div class="detail-content">
+        <h2 class="mb-1 slide-in d1" style="font-size:1.1rem;"><i class="bi bi-wallet2 me-2" style="color:var(--term-green);"></i>Fund Summary</h2>
+        <p class="slide-in d2" style="font-size:.8rem;color:var(--term-dim);">Consolidated view of all fund balances and distributions.</p>
+
+        <div class="row g-3 mb-4 slide-in d3">
+          <div class="col-md-6">
+            <div class="term-card accent-green">
+              <div class="card-body">
+                <div class="card-title">Balance Overview</div>
+                <div class="fund-row"><span class="lbl">Total Market Value</span><span class="val" style="color:var(--term-green);">$2,418,600</span></div>
+                <div class="fund-row"><span class="lbl">Spendable Balance</span><span class="val" style="color:var(--term-cyan);">$1,812,450</span></div>
+                <div class="fund-row"><span class="lbl">Pending Grants</span><span class="val" style="color:var(--term-orange);">$340,000</span></div>
+                <div class="fund-row"><span class="lbl">Minimum Balance</span><span class="val">$250,000</span></div>
+                <div class="fund-row" style="border:none;"><span class="lbl">YTD Contributions</span><span class="val">$186,200</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="term-card accent-cyan">
+              <div class="card-body">
+                <div class="card-title">Distributions This Year</div>
+                <div class="fund-row"><span class="lbl">Grants Disbursed</span><span class="val">$482,000</span></div>
+                <div class="fund-row"><span class="lbl">Administrative Fees</span><span class="val">$12,093</span></div>
+                <div class="fund-row"><span class="lbl">Investment Fees</span><span class="val">$8,465</span></div>
+                <div class="fund-row" style="border:none;"><span class="lbl">Total Distributions</span><span class="val" style="color:var(--term-cyan);">$502,558</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-in d4">
+          <div class="term-card accent-orange">
+            <div class="card-body">
+              <div class="card-title">Funds Breakdown</div>
+              <table class="table table-sm mb-0" style="font-size:.78rem;">
+                <thead><tr><th class="mono" style="color:var(--term-dim);font-size:.65rem;">FUND NAME</th><th class="mono text-end" style="color:var(--term-dim);font-size:.65rem;">BALANCE</th><th class="mono text-end" style="color:var(--term-dim);font-size:.65rem;">SPENDABLE</th><th class="mono text-end" style="color:var(--term-dim);font-size:.65rem;">STATUS</th></tr></thead>
+                <tbody>
+                  <tr><td>Johnson Family Fund</td><td class="text-end mono">$482,350</td><td class="text-end mono" style="color:var(--term-green);">$341,200</td><td class="text-end"><span class="badge" style="background:color-mix(in srgb, var(--term-green) 15%, transparent);color:var(--term-green);font-size:.6rem;">Active</span></td></tr>
+                  <tr><td>Smith Foundation DAF</td><td class="text-end mono">$1,286,000</td><td class="text-end mono" style="color:var(--term-green);">$964,500</td><td class="text-end"><span class="badge" style="background:color-mix(in srgb, var(--term-green) 15%, transparent);color:var(--term-green);font-size:.6rem;">Active</span></td></tr>
+                  <tr><td>Community DAF</td><td class="text-end mono">$650,250</td><td class="text-end mono" style="color:var(--term-green);">$506,750</td><td class="text-end"><span class="badge" style="background:color-mix(in srgb, var(--term-green) 15%, transparent);color:var(--term-green);font-size:.6rem;">Active</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────── -->
+    <!-- GRANT RECOMMENDATIONS DETAIL       -->
+    <!-- ────────────────────────────────── -->
+    <div class="detail-view" id="detail-grant-recommendations">
+      <div class="detail-content">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3 slide-in d1">
+          <div>
+            <h2 style="font-size:1.1rem;"><i class="bi bi-send-check me-2" style="color:var(--term-green);"></i>Grant Recommendations</h2>
+            <p style="font-size:.8rem;color:var(--term-dim);margin:0;">23 this quarter &mdash; $182,000 total</p>
+          </div>
+          <button class="btn btn-sm" style="background:var(--term-green);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.75rem;"><i class="bi bi-plus-lg me-1"></i>New Recommendation</button>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6 slide-in d2">
+            <div class="term-card accent-green">
+              <div class="card-body">
+                <div class="card-title">New Recommendation</div>
+                <div class="form-field-mock">
+                  <label>From Fund</label>
+                  <div class="field-box">Johnson Family Fund (JFF-2019)</div>
+                </div>
+                <div class="form-field-mock">
+                  <label>Recipient Organization</label>
+                  <div class="field-box">Search or enter EIN...</div>
+                </div>
+                <div class="form-field-mock">
+                  <label>Grant Amount</label>
+                  <div class="field-box mono">$0.00</div>
+                </div>
+                <div class="form-field-mock">
+                  <label>Purpose</label>
+                  <div class="field-box">General Operating Support</div>
+                </div>
+                <div class="form-field-mock">
+                  <label>Advisor Notes</label>
+                  <div class="field-box" style="min-height:60px;color:var(--term-dim);">Optional message...</div>
+                </div>
+                <div class="d-flex gap-2 mt-3">
+                  <button class="btn btn-sm" style="background:var(--term-green);color:#fff;font-size:.75rem;">Submit</button>
+                  <button class="btn btn-sm btn-outline-secondary" style="font-size:.75rem;">Save Draft</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 slide-in d3">
+            <div class="term-card accent-cyan">
+              <div class="card-body">
+                <div class="card-title">Recent Recommendations</div>
+                <div class="fund-row"><span class="lbl">United Way</span><span class="val" style="color:var(--term-green);">$25,000 <span style="font-size:.6rem;color:var(--term-orange);">IN REVIEW</span></span></div>
+                <div class="fund-row"><span class="lbl">Habitat for Humanity</span><span class="val" style="color:var(--term-green);">$50,000 <span style="font-size:.6rem;color:var(--term-green);">APPROVED</span></span></div>
+                <div class="fund-row"><span class="lbl">Regional Food Bank</span><span class="val" style="color:var(--term-green);">$10,000 <span style="font-size:.6rem;color:var(--term-dim);">DRAFT</span></span></div>
+                <div class="fund-row"><span class="lbl">Sierra Club</span><span class="val" style="color:var(--term-green);">$15,000 <span style="font-size:.6rem;color:var(--term-orange);">PENDING</span></span></div>
+                <div class="fund-row" style="border:none;"><span class="lbl">City Symphony</span><span class="val" style="color:var(--term-green);">$8,500 <span style="font-size:.6rem;color:var(--term-green);">APPROVED</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────── -->
+    <!-- ANALYTICS DETAIL                   -->
+    <!-- ────────────────────────────────── -->
+    <div class="detail-view" id="detail-analytics">
+      <div class="detail-content">
+        <h2 class="mb-1 slide-in d1" style="font-size:1.1rem;"><i class="bi bi-graph-up me-2" style="color:var(--term-cyan);"></i>Analytics Workspace</h2>
+        <p class="slide-in d2" style="font-size:.8rem;color:var(--term-dim);">6 charts &mdash; 14 saved views &mdash; 72% data quality score</p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4 slide-in d3">
+            <div class="term-card accent-cyan">
+              <div class="card-body text-center">
+                <div class="card-title">Charts</div>
+                <div class="kpi-mono" style="color:var(--term-cyan);">6</div>
+                <div class="kpi-label">active visualizations</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 slide-in d4">
+            <div class="term-card accent-green">
+              <div class="card-body text-center">
+                <div class="card-title">Saved Views</div>
+                <div class="kpi-mono" style="color:var(--term-green);">14</div>
+                <div class="kpi-label">custom dashboards</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 slide-in d5">
+            <div class="term-card accent-orange">
+              <div class="card-body text-center">
+                <div class="card-title">Data Quality</div>
+                <div class="kpi-mono" style="color:var(--term-orange);">72%</div>
+                <div class="kpi-label">completeness score</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-in d6">
+          <div class="term-card accent-cyan">
+            <div class="card-body">
+              <div class="card-title">Grant Distribution by Category</div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Education</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:82%;background:var(--term-green);"></div></div>
+                <span class="chart-bar-val">$148K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Health</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:65%;background:var(--term-cyan);"></div></div>
+                <span class="chart-bar-val">$117K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Environment</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:48%;background:var(--term-orange);"></div></div>
+                <span class="chart-bar-val">$86K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Arts</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:35%;background:var(--term-purple);"></div></div>
+                <span class="chart-bar-val">$63K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Community</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:28%;background:var(--term-red);"></div></div>
+                <span class="chart-bar-val">$50K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 slide-in d7">
+          <div class="term-card accent-green">
+            <div class="card-body">
+              <div class="card-title">Monthly Giving Trend (2025)</div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Jan</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:40%;background:var(--term-green);"></div></div>
+                <span class="chart-bar-val">$32K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Feb</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:35%;background:var(--term-green);"></div></div>
+                <span class="chart-bar-val">$28K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Mar</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:55%;background:var(--term-green);"></div></div>
+                <span class="chart-bar-val">$44K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Apr</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:62%;background:var(--term-green);"></div></div>
+                <span class="chart-bar-val">$50K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">May</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:48%;background:var(--term-green);"></div></div>
+                <span class="chart-bar-val">$38K</span>
+              </div>
+              <div class="chart-bar-row">
+                <span class="chart-bar-label">Jun</span>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:70%;background:var(--term-green);"></div></div>
+                <span class="chart-bar-val">$56K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────── -->
+    <!-- GENERIC DETAIL FALLBACK            -->
+    <!-- ────────────────────────────────── -->
+    <div class="detail-view" id="detail-generic">
+      <div class="detail-content">
+        <h2 class="mb-1 slide-in d1" style="font-size:1.1rem;" id="genericTitle"><i class="bi bi-app me-2" style="color:var(--term-cyan);"></i>Module</h2>
+        <p class="slide-in d2" style="font-size:.8rem;color:var(--term-dim);" id="genericSub">Select a module from the list to view details.</p>
+        <div class="slide-in d3">
+          <div class="term-card accent-cyan">
+            <div class="card-body" id="genericBody">
+              <div class="card-title">Details</div>
+              <p style="font-size:.8rem;color:var(--term-dim);">Content loading...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- STATUS BAR                                         -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="status-bar">
+  <span id="statusProfile"><i class="bi bi-building me-1"></i>Community Foundation</span>
+  <span class="d-none d-md-inline">|</span>
+  <span class="d-none d-md-inline" id="statusFund"><i class="bi bi-wallet2 me-1"></i>Johnson Family Fund</span>
+  <span class="d-none d-md-inline">|</span>
+  <span><span class="status-dot connected me-1"></span>Connected</span>
+  <span class="d-none d-sm-inline">|</span>
+  <span class="d-none d-sm-inline" id="statusTime">Last sync: just now</span>
+  <span class="ms-auto d-none d-md-inline" style="color:var(--term-dim);">Ctrl+K Command Palette</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TENANT FOOTER EMBED SLOT                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="embed-slot-strip bottom">
+  <i class="bi bi-puzzle me-1"></i>
+  <strong>Tenant Footer Slot</strong> &mdash; customer footer injected here
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- THEME WORKBENCH (Collapsible)                      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="workbench-collapse" id="workbenchCollapse" style="display:none;">
+  <button class="workbench-toggle" onclick="toggleWorkbench()">
+    <i class="bi bi-chevron-down" id="wbChevron"></i> Theme Workbench
+  </button>
+  <div class="workbench-body" id="workbenchBody" style="display:none;">
+    <div class="row g-2">
+      <div class="col-md-2 col-6">
+        <label class="form-label small fw-semibold mono" style="font-size:.65rem;">Preset</label>
+        <select id="thPreset" class="form-select form-select-sm" style="font-size:.72rem;">
+          <option value="atlas">Atlas</option>
+          <option value="forest">Forest</option>
+          <option value="sunset">Sunset</option>
+          <option value="ocean">Ocean</option>
+          <option value="mono">Mono</option>
+        </select>
+      </div>
+      <div class="col-md-2 col-6">
+        <label class="form-label small fw-semibold mono" style="font-size:.65rem;">Primary</label>
+        <input type="color" id="thPrimary" class="form-control form-control-sm form-control-color" value="#58a6ff">
+      </div>
+      <div class="col-md-2 col-6">
+        <label class="form-label small fw-semibold mono" style="font-size:.65rem;">Secondary</label>
+        <input type="color" id="thSecondary" class="form-control form-control-sm form-control-color" value="#8b949e">
+      </div>
+      <div class="col-md-2 col-6">
+        <label class="form-label small fw-semibold mono" style="font-size:.65rem;">Accent</label>
+        <input type="color" id="thAccent" class="form-control form-control-sm form-control-color" value="#39d353">
+      </div>
+      <div class="col-md-2 col-6">
+        <label class="form-label small fw-semibold mono" style="font-size:.65rem;">Radius</label>
+        <input type="range" id="thRadius" class="form-range" min="0" max="2" step="0.1" value="0.5">
+      </div>
+      <div class="col-md-2 col-6 d-flex align-items-end gap-2">
+        <button class="btn btn-sm btn-primary flex-fill" id="thExport" style="font-size:.7rem;">Export</button>
+        <button class="btn btn-sm btn-outline-secondary flex-fill" id="thImport" style="font-size:.7rem;">Import</button>
+      </div>
+    </div>
+    <textarea id="thOutput" class="form-control form-control-sm mt-2" rows="2" style="font-family:'JetBrains Mono',monospace;font-size:.65rem;" placeholder="Theme JSON..."></textarea>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SCRIPTS                                            -->
+<!-- ═══════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/atlas-theme.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  /* ── Profile Switcher ── */
+  let currentProfile = 'community';
+
+  function setProfile(profile) {
+    currentProfile = profile;
+
+    // Update profile buttons (desktop)
+    document.querySelectorAll('.profile-switcher .btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.profile === profile);
+    });
+
+    // Update mobile select
+    var mobileSelect = document.getElementById('profileSelectMobile');
+    if (mobileSelect) mobileSelect.value = profile;
+
+    // Status bar
+    var names = { community: 'Community Foundation', private: 'Private Foundation', single: 'Single-Issue Nonprofit' };
+    document.getElementById('statusProfile').innerHTML = '<i class="bi bi-building me-1"></i>' + names[profile];
+
+    // Show/hide modules based on data-profiles
+    document.querySelectorAll('[data-profiles]').forEach(function(el) {
+      var profiles = el.dataset.profiles.split(' ');
+      if (profiles.includes(profile)) {
+        el.classList.remove('hidden-profile');
+      } else {
+        el.classList.add('hidden-profile');
+      }
+    });
+
+    // Show/hide rail buttons based on data-profiles
+    document.querySelectorAll('.rail-btn[data-profiles]').forEach(function(btn) {
+      var profiles = btn.dataset.profiles.split(' ');
+      if (profiles.includes(profile)) {
+        btn.style.display = '';
+      } else {
+        btn.style.display = 'none';
+      }
+    });
+  }
+
+  window.setProfile = setProfile;
+
+  /* ── Section / Module Navigation ── */
+  var activeSection = 'home';
+  var activeDetail = 'dashboard';
+
+  function setSection(section) {
+    activeSection = section;
+
+    // Update rail
+    document.querySelectorAll('#iconRail .rail-btn[data-section]').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.section === section);
+    });
+
+    // Show/hide list sections
+    document.querySelectorAll('.list-section').forEach(function(sec) {
+      sec.style.display = sec.dataset.section === section ? '' : 'none';
+    });
+
+    // Update list panel title
+    var titles = { home:'Home', funds:'Funds', grants:'Grants', giving:'Giving', intelligence:'Intelligence', governance:'Governance', engage:'Engage', operations:'Operations', admin:'Admin' };
+    document.getElementById('listPanelTitle').textContent = titles[section] || section;
+
+    // Auto-select first visible module in section
+    var firstModule = document.querySelector('.list-section[data-section="' + section + '"] .list-module:not(.hidden-profile)');
+    if (firstModule) {
+      setDetail(firstModule.dataset.detail, firstModule);
+    }
+  }
+
+  function setDetail(detailId, listItem) {
+    activeDetail = detailId;
+
+    // Update list item active state
+    document.querySelectorAll('.list-module').forEach(function(m) { m.classList.remove('active'); });
+    if (listItem) listItem.classList.add('active');
+
+    // Show detail view
+    document.querySelectorAll('.detail-view').forEach(function(v) { v.classList.remove('active'); });
+
+    var detailEl = document.getElementById('detail-' + detailId);
+    if (detailEl) {
+      detailEl.classList.add('active');
+    } else {
+      // Use generic fallback
+      showGenericDetail(detailId, listItem);
+    }
+
+    // Close mobile sidebar if open
+    closeMobileSidebar();
+  }
+
+  /* ── Generic Detail Content ── */
+  var moduleData = {
+    'fund-advisor': { title:'Fund Advisor Console', icon:'bi-people', color:'var(--term-green)', sub:'3 funds, 2 delegates', body:'<div class="fund-row"><span class="lbl">Active Funds</span><span class="val">3</span></div><div class="fund-row"><span class="lbl">Delegates</span><span class="val">2</span></div><div class="fund-row"><span class="lbl">Pending Actions</span><span class="val" style="color:var(--term-orange);">1</span></div>' },
+    'fund-profile': { title:'Fund Profile', icon:'bi-person-badge', color:'var(--term-green)', sub:'Name, anonymity settings, edit', body:'<div class="fund-row"><span class="lbl">Fund Name</span><span class="val">Johnson Family Fund</span></div><div class="fund-row"><span class="lbl">Type</span><span class="val">Donor Advised Fund</span></div><div class="fund-row"><span class="lbl">Anonymity</span><span class="val">No</span></div><div class="fund-row"><span class="lbl">Established</span><span class="val mono">2019-03-15</span></div>' },
+    'fund-opening': { title:'Fund Opening Wizard', icon:'bi-magic', color:'var(--term-green)', sub:'3-step wizard to open a new fund', body:'<div style="display:flex;gap:1rem;margin-bottom:1rem;"><div style="text-align:center;"><div style="width:32px;height:32px;border-radius:50%;background:var(--term-green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;">1</div><div style="font-size:.65rem;margin-top:.2rem;">Type</div></div><div style="text-align:center;"><div style="width:32px;height:32px;border-radius:50%;background:var(--shell-border);color:var(--term-dim);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;">2</div><div style="font-size:.65rem;margin-top:.2rem;">Details</div></div><div style="text-align:center;"><div style="width:32px;height:32px;border-radius:50%;background:var(--shell-border);color:var(--term-dim);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;">3</div><div style="font-size:.65rem;margin-top:.2rem;">Review</div></div></div><p style="font-size:.8rem;color:var(--term-dim);">Select a fund type to get started.</p>' },
+    'endowment': { title:'Endowment & Portfolio', icon:'bi-graph-up-arrow', color:'var(--term-green)', sub:'+8.4% YTD return', body:'<div class="fund-row"><span class="lbl">YTD Return</span><span class="val" style="color:var(--term-green);">+8.4%</span></div><div class="fund-row"><span class="lbl">Benchmark</span><span class="val">+7.1%</span></div><div class="fund-row"><span class="lbl">Asset Allocation</span><span class="val">60/30/10</span></div><div class="fund-row"><span class="lbl">Total AUM</span><span class="val">$2,418,600</span></div>' },
+    'draft-queue': { title:'Draft Queue', icon:'bi-file-earmark-diff', color:'var(--term-orange)', sub:'3 pending drafts, $45K total', body:'<div class="fund-row"><span class="lbl">Regional Food Bank</span><span class="val" style="color:var(--term-orange);">$10,000</span></div><div class="fund-row"><span class="lbl">Boys & Girls Club</span><span class="val" style="color:var(--term-orange);">$12,000</span></div><div class="fund-row"><span class="lbl">Sierra Club</span><span class="val" style="color:var(--term-orange);">$23,000</span></div>' },
+    'grant-history': { title:'Grant & Gift History', icon:'bi-clock-history', color:'var(--term-cyan)', sub:'847 grants, 1,204 gifts', body:'<div class="fund-row"><span class="lbl">Total Grants</span><span class="val">847</span></div><div class="fund-row"><span class="lbl">Total Gifts</span><span class="val">1,204</span></div><div class="fund-row"><span class="lbl">Total Disbursed</span><span class="val" style="color:var(--term-green);">$5.8M</span></div><div class="fund-row"><span class="lbl">Average Grant Size</span><span class="val">$6,852</span></div>' },
+    'funding-opportunities': { title:'Funding Opportunities', icon:'bi-stars', color:'var(--term-cyan)', sub:'12 active, 3 featured', body:'<div class="fund-row"><span class="lbl">Active Opportunities</span><span class="val">12</span></div><div class="fund-row"><span class="lbl">Featured</span><span class="val" style="color:var(--term-cyan);">3</span></div><div class="fund-row"><span class="lbl">Deadline This Month</span><span class="val" style="color:var(--term-orange);">2</span></div>' },
+    'grant-pipeline': { title:'Grant Pipeline', icon:'bi-funnel', color:'var(--term-green)', sub:'LOI(8) / App(12) / Review(6) / Approved(4)', body:'<div class="chart-bar-row"><span class="chart-bar-label">LOI</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:27%;background:var(--term-dim);"></div></div><span class="chart-bar-val">8</span></div><div class="chart-bar-row"><span class="chart-bar-label">Application</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:40%;background:var(--term-cyan);"></div></div><span class="chart-bar-val">12</span></div><div class="chart-bar-row"><span class="chart-bar-label">Review</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:20%;background:var(--term-orange);"></div></div><span class="chart-bar-val">6</span></div><div class="chart-bar-row"><span class="chart-bar-label">Approved</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:13%;background:var(--term-green);"></div></div><span class="chart-bar-val">4</span></div>' },
+    'marketplace': { title:'Opportunity Marketplace', icon:'bi-shop', color:'var(--term-cyan)', sub:'24 for you, 8 trending', body:'<div class="fund-row"><span class="lbl">Recommended</span><span class="val" style="color:var(--term-cyan);">24</span></div><div class="fund-row"><span class="lbl">Trending</span><span class="val" style="color:var(--term-orange);">8</span></div><div class="fund-row"><span class="lbl">New This Week</span><span class="val">5</span></div>' },
+    'donations': { title:'Donations & Checkout', icon:'bi-credit-card', color:'var(--term-cyan)', sub:'$86K, 34 transactions', body:'<div class="fund-row"><span class="lbl">Total Donated</span><span class="val" style="color:var(--term-green);">$86,000</span></div><div class="fund-row"><span class="lbl">Transactions</span><span class="val">34</span></div><div class="fund-row"><span class="lbl">Average Gift</span><span class="val">$2,529</span></div>' },
+    'recurring': { title:'Recurring Giving', icon:'bi-arrow-repeat', color:'var(--term-cyan)', sub:'6 active, $4,200/mo', body:'<div class="fund-row"><span class="lbl">Active Schedules</span><span class="val" style="color:var(--term-green);">6</span></div><div class="fund-row"><span class="lbl">Retry Needed</span><span class="val" style="color:var(--term-red);">1</span></div><div class="fund-row"><span class="lbl">Monthly Total</span><span class="val">$4,200</span></div>' },
+    'statements': { title:'Fund Statements', icon:'bi-file-earmark-text', color:'var(--term-cyan)', sub:'3 PDFs available', body:'<div class="fund-row"><span class="lbl">Q4 2025</span><span class="val" style="color:var(--term-cyan);">PDF</span></div><div class="fund-row"><span class="lbl">Q3 2025</span><span class="val" style="color:var(--term-cyan);">PDF</span></div><div class="fund-row"><span class="lbl">Q2 2025</span><span class="val" style="color:var(--term-cyan);">PDF</span></div>' },
+    'documents': { title:'Documents', icon:'bi-folder2-open', color:'var(--term-cyan)', sub:'48 documents in library', body:'<div class="fund-row"><span class="lbl">Grant Letters</span><span class="val">18</span></div><div class="fund-row"><span class="lbl">Tax Receipts</span><span class="val">12</span></div><div class="fund-row"><span class="lbl">Reports</span><span class="val">10</span></div><div class="fund-row"><span class="lbl">Policies</span><span class="val">8</span></div>' },
+    'impact': { title:'Impact & Outcomes', icon:'bi-bullseye', color:'var(--term-cyan)', sub:'85% goal attainment, 12 KPIs', body:'<div class="fund-row"><span class="lbl">Goal Progress</span><span class="val" style="color:var(--term-green);">85%</span></div><div class="fund-row"><span class="lbl">Active KPIs</span><span class="val">12</span></div><div class="fund-row"><span class="lbl">Reports Submitted</span><span class="val">24</span></div>' },
+    'cashflow': { title:'Cash-Flow Forecasting', icon:'bi-currency-dollar', color:'var(--term-cyan)', sub:'No risk detected', body:'<div class="fund-row"><span class="lbl">Risk Level</span><span class="val" style="color:var(--term-green);">Low</span></div><div class="fund-row"><span class="lbl">Projected Balance (90d)</span><span class="val">$2,280,000</span></div><div class="fund-row"><span class="lbl">Committed Outflows</span><span class="val">$340,000</span></div>' },
+    'board': { title:'Board Governance', icon:'bi-briefcase', color:'var(--term-orange)', sub:'2 votes, 1 COI, 5 packets', body:'<div class="fund-row"><span class="lbl">Pending Votes</span><span class="val" style="color:var(--term-orange);">2</span></div><div class="fund-row"><span class="lbl">COI Disclosures</span><span class="val" style="color:var(--term-red);">1</span></div><div class="fund-row"><span class="lbl">Board Packets</span><span class="val">5</span></div>' },
+    'due-diligence': { title:'Due Diligence', icon:'bi-search', color:'var(--term-orange)', sub:'142 profiles, 94% verified', body:'<div class="fund-row"><span class="lbl">Total Profiles</span><span class="val">142</span></div><div class="fund-row"><span class="lbl">Verified</span><span class="val" style="color:var(--term-green);">94%</span></div><div class="fund-row"><span class="lbl">Pending Review</span><span class="val" style="color:var(--term-orange);">9</span></div>' },
+    'post-award': { title:'Post-Award & Compliance', icon:'bi-clipboard-check', color:'var(--term-orange)', sub:'8 reports, 2 overdue', body:'<div class="fund-row"><span class="lbl">Reports Due</span><span class="val">8</span></div><div class="fund-row"><span class="lbl">Overdue</span><span class="val" style="color:var(--term-red);">2</span></div><div class="fund-row"><span class="lbl">Compliance Rate</span><span class="val" style="color:var(--term-green);">91%</span></div>' },
+    'commitment': { title:'Commitment & Payout', icon:'bi-piggy-bank', color:'var(--term-orange)', sub:'$1.2M committed, 5.2% rate', body:'<div class="fund-row"><span class="lbl">Total Committed</span><span class="val" style="color:var(--term-orange);">$1,200,000</span></div><div class="fund-row"><span class="lbl">Payout Rate</span><span class="val">5.2%</span></div><div class="fund-row"><span class="lbl">Target Rate</span><span class="val">5.0%</span></div>' },
+    'campaigns': { title:'Campaign Management', icon:'bi-megaphone', color:'var(--term-red)', sub:'3 active campaigns, $142K raised', body:'<div class="fund-row"><span class="lbl">Active Campaigns</span><span class="val" style="color:var(--term-red);">3</span></div><div class="fund-row"><span class="lbl">Total Raised</span><span class="val" style="color:var(--term-green);">$142,000</span></div><div class="fund-row"><span class="lbl">Donors</span><span class="val">284</span></div>' },
+    'events': { title:'Event Registration', icon:'bi-calendar-event', color:'var(--term-red)', sub:'5 upcoming, 340 registrations', body:'<div class="fund-row"><span class="lbl">Upcoming Events</span><span class="val" style="color:var(--term-red);">5</span></div><div class="fund-row"><span class="lbl">Registrations</span><span class="val">340</span></div><div class="fund-row"><span class="lbl">Revenue</span><span class="val" style="color:var(--term-green);">$28,500</span></div>' },
+    'volunteers': { title:'Volunteer Management', icon:'bi-people', color:'var(--term-red)', sub:'89 volunteers, 12 shifts', body:'<div class="fund-row"><span class="lbl">Active Volunteers</span><span class="val">89</span></div><div class="fund-row"><span class="lbl">Open Shifts</span><span class="val" style="color:var(--term-orange);">12</span></div><div class="fund-row"><span class="lbl">Hours This Month</span><span class="val">456</span></div>' },
+    'membership': { title:'Membership Lifecycle', icon:'bi-person-check', color:'var(--term-red)', sub:'1,240 members, 92% renewal', body:'<div class="fund-row"><span class="lbl">Total Members</span><span class="val">1,240</span></div><div class="fund-row"><span class="lbl">Renewal Rate</span><span class="val" style="color:var(--term-green);">92%</span></div><div class="fund-row"><span class="lbl">New This Month</span><span class="val">18</span></div>' },
+    'tasks': { title:'Task Inbox', icon:'bi-inbox', color:'var(--term-purple)', sub:'7 open tasks, 2 overdue', body:'<div class="fund-row"><span class="lbl">Open Tasks</span><span class="val" style="color:var(--term-orange);">7</span></div><div class="fund-row"><span class="lbl">Overdue</span><span class="val" style="color:var(--term-red);">2</span></div><div class="fund-row"><span class="lbl">Completed Today</span><span class="val" style="color:var(--term-green);">4</span></div>' },
+    'messaging': { title:'Messaging Center', icon:'bi-chat-dots', color:'var(--term-purple)', sub:'4 unread, 1 announcement', body:'<div class="fund-row"><span class="lbl">Unread Messages</span><span class="val" style="color:var(--term-cyan);">4</span></div><div class="fund-row"><span class="lbl">Announcements</span><span class="val" style="color:var(--term-orange);">1</span></div><div class="fund-row"><span class="lbl">Threads</span><span class="val">12</span></div>' },
+    'notifications': { title:'Notifications Engine', icon:'bi-bell', color:'var(--term-purple)', sub:'3 active rules', body:'<div class="fund-row"><span class="lbl">Active Rules</span><span class="val">3</span></div><div class="fund-row"><span class="lbl">Sent This Week</span><span class="val">47</span></div><div class="fund-row"><span class="lbl">Delivery Rate</span><span class="val" style="color:var(--term-green);">99.2%</span></div>' },
+    'commenting': { title:'Commenting & Collaboration', icon:'bi-chat-square-text', color:'var(--term-purple)', sub:'Recent @mentions', body:'<div class="fund-row"><span class="lbl">Recent @mentions</span><span class="val" style="color:var(--term-cyan);">3</span></div><div class="fund-row"><span class="lbl">Open Threads</span><span class="val">8</span></div><div class="fund-row"><span class="lbl">Resolved</span><span class="val" style="color:var(--term-green);">24</span></div>' },
+    'admin-studio': { title:'Admin Studio', icon:'bi-gear-wide-connected', color:'var(--term-purple)', sub:'5 sub-modules', body:'<div class="fund-row"><span class="lbl">User Management</span><span class="val">Active</span></div><div class="fund-row"><span class="lbl">Role Permissions</span><span class="val">Active</span></div><div class="fund-row"><span class="lbl">Audit Log</span><span class="val">Active</span></div><div class="fund-row"><span class="lbl">System Settings</span><span class="val">Active</span></div><div class="fund-row"><span class="lbl">Data Management</span><span class="val">Active</span></div>' },
+    'integrations': { title:'Integration Hub', icon:'bi-plug', color:'var(--term-purple)', sub:'Stripe / SharePoint / CRM / Webhooks', body:'<div class="fund-row"><span class="lbl">Stripe</span><span class="val" style="color:var(--term-green);">Connected</span></div><div class="fund-row"><span class="lbl">SharePoint</span><span class="val" style="color:var(--term-green);">Connected</span></div><div class="fund-row"><span class="lbl">CRM</span><span class="val" style="color:var(--term-green);">Connected</span></div><div class="fund-row"><span class="lbl">Webhooks</span><span class="val" style="color:var(--term-orange);">2 active</span></div>' },
+    'mobile': { title:'Mobile Companion', icon:'bi-phone', color:'var(--term-purple)', sub:'Coming soon', body:'<p style="font-size:.8rem;color:var(--term-dim);text-align:center;padding:2rem 0;"><i class="bi bi-phone" style="font-size:2rem;display:block;margin-bottom:.5rem;color:var(--term-purple);"></i>Mobile Companion app is under development.<br>Expected launch Q2 2026.</p>' }
+  };
+
+  function showGenericDetail(detailId, listItem) {
+    var data = moduleData[detailId];
+    var genericView = document.getElementById('detail-generic');
+    if (!data) {
+      genericView.classList.add('active');
+      document.getElementById('genericTitle').innerHTML = '<i class="bi bi-app me-2" style="color:var(--term-cyan);"></i>' + (listItem ? listItem.querySelector('.mod-name').textContent : 'Module');
+      document.getElementById('genericSub').textContent = 'Details for this module.';
+      document.getElementById('genericBody').innerHTML = '<div class="card-title">Details</div><p style="font-size:.8rem;color:var(--term-dim);">Module content will appear here.</p>';
+      return;
+    }
+    genericView.classList.add('active');
+    document.getElementById('genericTitle').innerHTML = '<i class="bi ' + data.icon + ' me-2" style="color:' + data.color + ';"></i>' + data.title;
+    document.getElementById('genericSub').textContent = data.sub;
+    document.getElementById('genericBody').innerHTML = '<div class="card-title">' + data.title + '</div>' + data.body;
+  }
+
+  /* ── Rail click handler ── */
+  document.querySelectorAll('#iconRail .rail-btn[data-section]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      setSection(btn.dataset.section);
+    });
+  });
+
+  /* ── List module click handler ── */
+  document.querySelectorAll('.list-module').forEach(function(mod) {
+    mod.addEventListener('click', function() {
+      setDetail(mod.dataset.detail, mod);
+    });
+  });
+
+  /* ── Mobile Menu ── */
+  var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  var mobileOverlay = document.getElementById('mobileOverlay');
+  var mobileSidebar = document.getElementById('mobileSidebar');
+
+  function openMobileSidebar() {
+    // Clone rail and list into mobile sidebar
+    var mobileRail = document.getElementById('mobileIconRail');
+    var mobileList = document.getElementById('mobileListPanel');
+    mobileRail.innerHTML = document.getElementById('iconRail').innerHTML;
+    mobileList.innerHTML = document.getElementById('listPanel').innerHTML;
+
+    // Re-attach event listeners on mobile clones
+    mobileRail.querySelectorAll('.rail-btn[data-section]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        setSection(btn.dataset.section);
+        // Update desktop rail state too
+        document.querySelectorAll('#iconRail .rail-btn[data-section]').forEach(function(b) {
+          b.classList.toggle('active', b.dataset.section === btn.dataset.section);
+        });
+        // Refresh mobile list
+        mobileList.innerHTML = document.getElementById('listPanel').innerHTML;
+        mobileList.querySelectorAll('.list-module').forEach(function(mod) {
+          mod.addEventListener('click', function() { setDetail(mod.dataset.detail, mod); });
+        });
+        // Re-apply profile
+        setProfile(currentProfile);
+      });
+    });
+    mobileList.querySelectorAll('.list-module').forEach(function(mod) {
+      mod.addEventListener('click', function() {
+        // Set active on desktop list too
+        var desktopMod = document.querySelector('#listPanel .list-module[data-detail="' + mod.dataset.detail + '"]');
+        setDetail(mod.dataset.detail, desktopMod);
+      });
+    });
+
+    // Apply profile to mobile elements
+    setProfile(currentProfile);
+
+    mobileSidebar.classList.add('open');
+    mobileOverlay.classList.add('open');
+  }
+
+  function closeMobileSidebar() {
+    mobileSidebar.classList.remove('open');
+    mobileOverlay.classList.remove('open');
+  }
+
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileSidebar);
+  if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileSidebar);
+
+  /* ── Theme Workbench Toggle ── */
+  var wbVisible = false;
+  window.toggleWorkbench = function() {
+    var wb = document.getElementById('workbenchCollapse');
+    var body = document.getElementById('workbenchBody');
+    var chevron = document.getElementById('wbChevron');
+    if (!wbVisible) {
+      wb.style.display = '';
+      body.style.display = '';
+      chevron.className = 'bi bi-chevron-up';
+      wbVisible = true;
+    } else {
+      body.style.display = 'none';
+      wb.style.display = 'none';
+      chevron.className = 'bi bi-chevron-down';
+      wbVisible = false;
+    }
+  };
+
+  /* ── Update status bar timestamp ── */
+  function updateStatusTime() {
+    var now = new Date();
+    var h = now.getHours().toString().padStart(2, '0');
+    var m = now.getMinutes().toString().padStart(2, '0');
+    var s = now.getSeconds().toString().padStart(2, '0');
+    document.getElementById('statusTime').textContent = 'Last sync: ' + h + ':' + m + ':' + s;
+  }
+  setInterval(updateStatusTime, 1000);
+  updateStatusTime();
+
+  /* ── Command palette focus ── */
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      var input = document.getElementById('cmdInput');
+      if (input) input.focus();
+    }
+  });
+
+  /* ── Initialize ── */
+  setProfile('community');
+  setSection('home');
+
+  /* ── Theme Workbench ── */
+  AtlasTheme.bindThemeWorkbench({
+    defaults: { primary:'#58a6ff', secondary:'#8b949e', accent:'#39d353', radius:'0.5rem', headerBgLight:'#ffffff', footerBgLight:'#f6f8fa', mode:'light' },
+    ids: { primary:'thPrimary', secondary:'thSecondary', accent:'thAccent', radius:'thRadius', modeToggle:'modeToggle', preset:'thPreset', exportBtn:'thExport', importBtn:'thImport', output:'thOutput' },
+    presets: {
+      atlas:  { primary:'#0d6efd', secondary:'#6c757d', accent:'#fd7e14', radius:'1rem' },
+      forest: { primary:'#2d6a4f', secondary:'#40916c', accent:'#d4a373', radius:'0.75rem' },
+      sunset: { primary:'#e07a5f', secondary:'#3d405b', accent:'#f2cc8f', radius:'1.2rem' },
+      ocean:  { primary:'#0077b6', secondary:'#023e8a', accent:'#90e0ef', radius:'0.5rem' },
+      mono:   { primary:'#212529', secondary:'#495057', accent:'#adb5bd', radius:'0.25rem' }
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

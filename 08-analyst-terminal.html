@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockup 08 - Analyst Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    body { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+    .title { font-family: VT323, monospace; font-size: 2.2rem; letter-spacing: .05em; text-transform: uppercase; }
+    .term { border: 1px solid var(--shell-border); border-radius: .4rem; background: #0d1218; }
+    .term-head { border-bottom: 1px solid var(--shell-border); padding: .55rem .8rem; }
+    .term-body { padding: .8rem; }
+    .mono-badge { border:1px solid var(--shell-border); border-radius:.2rem; padding:.12rem .3rem; font-size:.72rem; }
+    .table td, .table th { border-color: var(--shell-border); }
+    .table { --bs-table-bg: transparent; }
+    .line { border-bottom:1px dashed var(--shell-border); padding:.32rem 0; }
+  </style>
+</head>
+<body>
+<div class="container-fluid p-3">
+  <div class="term mb-3 motion-rise delay-1">
+    <div class="term-head d-flex justify-content-between align-items-center">
+      <div class="title">Atlas Ops Terminal</div>
+      <div class="d-flex gap-2 align-items-center">
+        <select id="profile" class="form-select form-select-sm" style="max-width:220px;">
+          <option value="community">Community Foundation</option>
+          <option value="private">Private Foundation</option>
+          <option value="single">Single-Issue Nonprofit</option>
+        </select>
+        <button id="modeToggle" class="btn btn-sm btn-outline-secondary">Mode</button>
+      </div>
+    </div>
+    <div class="term-body small" id="statusLine">PROFILE=COMMUNITY | GRANT_PIPE=ONLINE | CRM_SYNC=OK | ACCOUNTING_SYNC=OK</div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-xl-8">
+      <div class="term motion-rise delay-2">
+        <div class="term-head d-flex justify-content-between"><span>QUEUE_MONITOR</span><span class="mono-badge">LIVE</span></div>
+        <div class="term-body">
+          <div class="table-responsive">
+            <table class="table table-sm mb-0 align-middle">
+              <thead><tr><th>Item</th><th>Profile</th><th>State</th><th>SLA</th><th>Owner</th><th>Last Update</th></tr></thead>
+              <tbody>
+                <tr><td>Recommendation #RG-291</td><td>Community</td><td><span class="badge text-bg-warning">Draft</span></td><td>18h</td><td>Advisor</td><td>09:44</td></tr>
+                <tr><td>Proposal #PF-883</td><td>Private</td><td><span class="badge text-bg-info">Board Review</span></td><td>3d</td><td>Program Officer</td><td>09:39</td></tr>
+                <tr><td>Campaign #SI-104</td><td>Single-Issue</td><td><span class="badge text-bg-success">Active</span></td><td>n/a</td><td>Growth Team</td><td>09:31</td></tr>
+                <tr><td>Statement Batch #ST-22</td><td>Community</td><td><span class="badge text-bg-success">Posted</span></td><td>done</td><td>System</td><td>09:30</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="term mt-3 motion-rise delay-3">
+        <div class="term-head">MODULE_VISIBILITY</div>
+        <div class="term-body row g-2 small">
+          <div class="col-md-4 module" data-profiles="community private"><div class="line">+ FUND_SUMMARY</div><div class="line">+ STATEMENTS</div><div class="line">+ INTERFUND_TOOLS</div></div>
+          <div class="col-md-4 module" data-profiles="private"><div class="line">+ BOARD_DOCKET</div><div class="line">+ POLICY_CHECKS</div><div class="line">+ VOTING_PACKET</div></div>
+          <div class="col-md-4 module" data-profiles="single"><div class="line">+ CAMPAIGN_MANAGER</div><div class="line">+ EVENT_OPERATIONS</div><div class="line">+ VOLUNTEER_POOL</div></div>
+          <div class="col-md-4 module" data-profiles="community private single"><div class="line">+ GRANT_PIPELINE</div><div class="line">+ AUDIT_LOG</div><div class="line">+ EXPORT_CENTER</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-4">
+      <div class="term motion-rise delay-4">
+        <div class="term-head">THEME_TOKENS</div>
+        <div class="term-body">
+          <div class="mb-2"><label class="form-label form-label-sm">Preset</label><select id="preset" class="form-select form-select-sm"><option value="matrix">Matrix</option><option value="nightblue">Night Blue</option><option value="ember">Ember</option></select></div>
+          <div class="row g-2"><div class="col-4"><input id="primary" type="color" class="form-control form-control-color"></div><div class="col-4"><input id="secondary" type="color" class="form-control form-control-color"></div><div class="col-4"><input id="accent" type="color" class="form-control form-control-color"></div></div>
+          <input id="radius" class="form-range mt-2" min="0.1" max="0.8" step="0.1" type="range">
+          <hr>
+          <div class="small">Token output maps directly to Bootstrap CSS vars and can be stored per tenant profile.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/atlas-theme.js"></script>
+<script>
+const status={
+  community:'PROFILE=COMMUNITY | GRANT_PIPE=ONLINE | CRM_SYNC=OK | ACCOUNTING_SYNC=OK',
+  private:'PROFILE=PRIVATE | BOARDFLOW=ONLINE | COMPLIANCE=GREEN | AUDIT=OK',
+  single:'PROFILE=SINGLE | CAMPAIGN_ENGINE=ONLINE | RECURRING=UP | EVENTS=READY'
+};
+function setP(p){
+  document.getElementById('statusLine').textContent=status[p];
+  document.querySelectorAll('.module').forEach(m=>m.classList.toggle('d-none',!m.dataset.profiles.split(' ').includes(p)));
+}
+document.getElementById('profile').addEventListener('change',e=>setP(e.target.value));
+AtlasTheme.bindThemeWorkbench({
+  defaults:{primary:'#33d17a',secondary:'#2f9dcf',accent:'#f6d365',radius:'0.3rem',mode:'dark'},
+  presets:{
+    matrix:{primary:'#33d17a',secondary:'#2f9dcf',accent:'#f6d365',radius:'0.3rem'},
+    nightblue:{primary:'#4ea1ff',secondary:'#5d7fa5',accent:'#ffb454',radius:'0.4rem'},
+    ember:{primary:'#ff6b35',secondary:'#6f7a8c',accent:'#ffd166',radius:'0.2rem'}
+  },
+  ids:{preset:'preset',primary:'primary',secondary:'secondary',accent:'accent',radius:'radius',modeToggle:'modeToggle'}
+});
+setP('community');
+</script>
+</body>
+</html>

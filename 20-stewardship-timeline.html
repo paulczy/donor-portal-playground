@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 — Topographic Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    /* ========== TOPOGRAPHIC JOURNEY THEME ========== */
+    :root {
+      --topo-forest: #2d5016;
+      --topo-sage: #6b8f4e;
+      --topo-sand: #e8dcc8;
+      --topo-clay: #b85c38;
+      --topo-cream: #faf5ed;
+      --topo-charcoal: #2c2c2c;
+      --topo-warmwhite: #fefdfb;
+      --topo-deep-forest: #1a2e0d;
+
+      /* Category colors */
+      --cat-grants: #2d5016;
+      --cat-donations: #b85c38;
+      --cat-governance: #6b8f4e;
+      --cat-milestones: #2c2c2c;
+      --cat-documents: #e8dcc8;
+      --cat-engagement: #c46a3a;
+      --cat-impact: #3a6b1e;
+      --cat-compliance: #d4c4a8;
+    }
+
+    html[data-bs-theme="dark"] {
+      --topo-cream: #c8c0b0;
+      --topo-warmwhite: #1a2e0d;
+      --topo-sand: #3a3228;
+      --cat-documents: #7a6f5e;
+      --cat-compliance: #7a6f5e;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 400;
+      color: var(--topo-charcoal);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    html[data-bs-theme="light"] body {
+      background: var(--topo-warmwhite);
+    }
+    html[data-bs-theme="dark"] body {
+      background: var(--topo-deep-forest);
+      color: var(--topo-cream);
+    }
+
+    /* Topographic contour-line background */
+    .topo-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background:
+        repeating-radial-gradient(circle at 20% 30%, transparent 0px, transparent 38px, var(--topo-sage) 39px, transparent 40px),
+        repeating-radial-gradient(circle at 70% 60%, transparent 0px, transparent 52px, var(--topo-sage) 53px, transparent 54px),
+        repeating-radial-gradient(circle at 45% 80%, transparent 0px, transparent 44px, var(--topo-forest) 45px, transparent 46px),
+        repeating-radial-gradient(circle at 80% 15%, transparent 0px, transparent 60px, var(--topo-forest) 61px, transparent 62px),
+        repeating-radial-gradient(circle at 10% 70%, transparent 0px, transparent 34px, var(--topo-clay) 35px, transparent 36px),
+        repeating-radial-gradient(circle at 55% 20%, transparent 0px, transparent 48px, var(--topo-sage) 49px, transparent 50px),
+        repeating-radial-gradient(circle at 30% 55%, transparent 0px, transparent 56px, var(--topo-forest) 57px, transparent 58px);
+    }
+    html[data-bs-theme="dark"] .topo-bg {
+      opacity: 0.04;
+    }
+
+    h1, h2, h3, h4, h5, .brand-display, .topo-heading {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .hidden-profile { display: none !important; }
+
+    /* ========== TOP BAR ========== */
+    .top-bar {
+      background: var(--topo-cream);
+      border-bottom: 1px solid color-mix(in srgb, var(--topo-sand) 70%, var(--topo-forest) 10%);
+      padding: 0.75rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    html[data-bs-theme="dark"] .top-bar {
+      background: color-mix(in srgb, var(--topo-deep-forest) 95%, var(--topo-sage) 5%);
+      border-bottom-color: color-mix(in srgb, var(--topo-sage) 20%, #111);
+    }
+    .top-bar .brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--topo-forest);
+      letter-spacing: -0.01em;
+    }
+    html[data-bs-theme="dark"] .top-bar .brand {
+      color: var(--topo-sage);
+    }
+    .top-bar .search-box {
+      max-width: 280px;
+      background: var(--topo-warmwhite);
+      border: 1px solid var(--topo-sand);
+      border-radius: 2rem;
+      padding: 0.35rem 1rem;
+      font-size: 0.82rem;
+      color: var(--topo-charcoal);
+      transition: border-color 0.2s;
+    }
+    html[data-bs-theme="dark"] .top-bar .search-box {
+      background: color-mix(in srgb, var(--topo-deep-forest) 80%, var(--topo-sage) 5%);
+      border-color: color-mix(in srgb, var(--topo-sage) 25%, #222);
+      color: var(--topo-cream);
+    }
+    .top-bar .search-box:focus {
+      outline: none;
+      border-color: var(--topo-sage);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--topo-sage) 15%, transparent);
+    }
+    .top-bar .icon-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--topo-sand);
+      background: transparent;
+      color: var(--topo-charcoal);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    html[data-bs-theme="dark"] .top-bar .icon-btn {
+      border-color: color-mix(in srgb, var(--topo-sage) 25%, #222);
+      color: var(--topo-cream);
+    }
+    .top-bar .icon-btn:hover {
+      background: color-mix(in srgb, var(--topo-sage) 15%, transparent);
+    }
+    .user-pill {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: color-mix(in srgb, var(--topo-sage) 12%, transparent);
+      border: 1px solid var(--topo-sand);
+      border-radius: 2rem;
+      padding: 0.25rem 0.85rem 0.25rem 0.25rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--topo-charcoal);
+      cursor: pointer;
+    }
+    html[data-bs-theme="dark"] .user-pill {
+      background: color-mix(in srgb, var(--topo-sage) 10%, transparent);
+      border-color: color-mix(in srgb, var(--topo-sage) 25%, #222);
+      color: var(--topo-cream);
+    }
+    .user-pill .avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--topo-forest), var(--topo-sage));
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* ========== PROFILE SWITCHER ========== */
+    .profile-switcher {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+    .profile-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid var(--topo-sand);
+      background: transparent;
+      color: var(--topo-charcoal);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Nunito Sans', sans-serif;
+    }
+    html[data-bs-theme="dark"] .profile-btn {
+      border-color: color-mix(in srgb, var(--topo-sage) 25%, #222);
+      color: var(--topo-cream);
+    }
+    .profile-btn:hover {
+      background: color-mix(in srgb, var(--topo-sage) 12%, transparent);
+    }
+    .profile-btn.active {
+      background: var(--topo-forest);
+      color: #fff;
+      border-color: var(--topo-forest);
+    }
+    html[data-bs-theme="dark"] .profile-btn.active {
+      background: var(--topo-sage);
+      color: var(--topo-deep-forest);
+      border-color: var(--topo-sage);
+    }
+
+    /* ========== EMBED SLOTS ========== */
+    .embed-slot {
+      border-radius: 0.75rem;
+      border: 2px dashed color-mix(in srgb, var(--topo-sand) 80%, var(--topo-forest) 10%);
+      background: color-mix(in srgb, var(--topo-sand) 15%, var(--topo-warmwhite));
+      padding: 0.85rem 1.15rem;
+    }
+    html[data-bs-theme="dark"] .embed-slot {
+      border-color: color-mix(in srgb, var(--topo-sage) 20%, #222);
+      background: color-mix(in srgb, var(--topo-sage) 5%, var(--topo-deep-forest));
+    }
+
+    /* ========== TIMELINE HERO ========== */
+    .timeline-hero {
+      position: relative;
+      padding: 2rem 0 3rem;
+    }
+    .timeline-hero-title {
+      text-align: center;
+      margin-bottom: 0.4rem;
+      font-size: 2rem;
+      color: var(--topo-forest);
+    }
+    html[data-bs-theme="dark"] .timeline-hero-title {
+      color: var(--topo-sage);
+    }
+    .timeline-hero-sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: color-mix(in srgb, var(--topo-charcoal) 60%, var(--topo-sage));
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    html[data-bs-theme="dark"] .timeline-hero-sub {
+      color: color-mix(in srgb, var(--topo-cream) 60%, var(--topo-sage));
+    }
+
+    /* The vertical winding path */
+    .timeline-container {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* SVG winding path line */
+    .timeline-path-svg {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .timeline-path-line {
+      fill: none;
+      stroke: var(--topo-sand);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    html[data-bs-theme="dark"] .timeline-path-line {
+      stroke: color-mix(in srgb, var(--topo-sage) 30%, #222);
+    }
+    .timeline-path-line-accent {
+      fill: none;
+      stroke: var(--topo-sage);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 8 6;
+      opacity: 0.4;
+    }
+
+    /* Timeline item rows */
+    .tl-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .tl-item.tl-left .tl-content {
+      margin-right: auto;
+      padding-right: 3.5rem;
+      text-align: right;
+    }
+    .tl-item.tl-right .tl-content {
+      margin-left: auto;
+      padding-left: 3.5rem;
+      text-align: left;
+    }
+    .tl-content {
+      width: calc(50% - 30px);
+    }
+
+    /* Timeline node (centered dot) */
+    .tl-node {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #fff;
+      z-index: 3;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .tl-node:hover {
+      transform: translateX(-50%) scale(1.12);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    @keyframes nodePulse {
+      0%, 100% { box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
+      50% { box-shadow: 0 3px 20px rgba(45,80,22,0.35); }
+    }
+    .tl-node:hover {
+      animation: nodePulse 1.2s ease-in-out infinite;
+    }
+
+    /* Node category colors */
+    .tl-node.cat-grants { background: var(--cat-grants); }
+    .tl-node.cat-donations { background: var(--cat-donations); }
+    .tl-node.cat-governance { background: var(--cat-governance); }
+    .tl-node.cat-milestones { background: var(--cat-milestones); }
+    .tl-node.cat-documents { background: color-mix(in srgb, var(--topo-sand) 60%, var(--topo-charcoal) 40%); }
+    .tl-node.cat-engagement { background: var(--cat-engagement); }
+    .tl-node.cat-impact { background: var(--cat-impact); }
+    .tl-node.cat-compliance { background: color-mix(in srgb, var(--topo-sand) 50%, var(--topo-charcoal) 50%); }
+
+    /* Timeline event card */
+    .tl-event-card {
+      background: var(--topo-warmwhite);
+      border: 1px solid var(--topo-sand);
+      border-radius: 0.75rem;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 2px 12px color-mix(in srgb, var(--topo-sand) 40%, rgba(0,0,0,0.06));
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    html[data-bs-theme="dark"] .tl-event-card {
+      background: color-mix(in srgb, var(--topo-deep-forest) 90%, var(--topo-sage) 5%);
+      border-color: color-mix(in srgb, var(--topo-sage) 20%, #111);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .tl-event-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px color-mix(in srgb, var(--topo-sand) 50%, rgba(0,0,0,0.1));
+    }
+    html[data-bs-theme="dark"] .tl-event-card:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+    }
+    .tl-event-date {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--topo-sage);
+      margin-bottom: 0.3rem;
+    }
+    .tl-event-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: var(--topo-forest);
+      margin-bottom: 0.25rem;
+    }
+    html[data-bs-theme="dark"] .tl-event-title {
+      color: color-mix(in srgb, var(--topo-cream) 90%, var(--topo-sage));
+    }
+    .tl-event-desc {
+      font-size: 0.82rem;
+      color: color-mix(in srgb, var(--topo-charcoal) 65%, var(--topo-sage));
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+    html[data-bs-theme="dark"] .tl-event-desc {
+      color: color-mix(in srgb, var(--topo-cream) 60%, var(--topo-sage));
+    }
+    .tl-category-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 1rem;
+      color: #fff;
+    }
+    .badge-grants { background: var(--cat-grants); }
+    .badge-donations { background: var(--cat-donations); }
+    .badge-governance { background: var(--cat-governance); }
+    .badge-milestones { background: var(--cat-milestones); }
+    .badge-documents { background: color-mix(in srgb, var(--topo-sand) 55%, var(--topo-charcoal) 45%); }
+    .badge-engagement { background: var(--cat-engagement); }
+    .badge-impact { background: var(--cat-impact); }
+    .badge-compliance { background: color-mix(in srgb, var(--topo-sand) 45%, var(--topo-charcoal) 55%); }
+
+    /* Staggered slide-in animation */
+    .tl-item.tl-left .tl-content {
+      opacity: 0;
+      transform: translateX(-40px);
+      animation: slideInLeft 0.6s ease forwards;
+    }
+    .tl-item.tl-right .tl-content {
+      opacity: 0;
+      transform: translateX(40px);
+      animation: slideInRight 0.6s ease forwards;
+    }
+    @keyframes slideInLeft {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .tl-item:nth-child(1) .tl-content { animation-delay: 0.1s; }
+    .tl-item:nth-child(2) .tl-content { animation-delay: 0.2s; }
+    .tl-item:nth-child(3) .tl-content { animation-delay: 0.3s; }
+    .tl-item:nth-child(4) .tl-content { animation-delay: 0.4s; }
+    .tl-item:nth-child(5) .tl-content { animation-delay: 0.5s; }
+    .tl-item:nth-child(6) .tl-content { animation-delay: 0.6s; }
+    .tl-item:nth-child(7) .tl-content { animation-delay: 0.7s; }
+    .tl-item:nth-child(8) .tl-content { animation-delay: 0.8s; }
+    .tl-item:nth-child(9) .tl-content { animation-delay: 0.9s; }
+    .tl-item:nth-child(10) .tl-content { animation-delay: 1.0s; }
+
+    /* ========== MODULE CARDS GRID ========== */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .module-card {
+      background: var(--topo-warmwhite);
+      border: 1px solid var(--topo-sand);
+      border-radius: 0.75rem;
+      padding: 1rem 1.15rem;
+      border-top: 4px solid var(--topo-sand);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--topo-sand) 30%, rgba(0,0,0,0.04));
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    html[data-bs-theme="dark"] .module-card {
+      background: color-mix(in srgb, var(--topo-deep-forest) 90%, var(--topo-sage) 5%);
+      border-color: color-mix(in srgb, var(--topo-sage) 20%, #111);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--topo-sand) 45%, rgba(0,0,0,0.08));
+    }
+    html[data-bs-theme="dark"] .module-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    }
+
+    /* Card accent borders by category */
+    .module-card.accent-green { border-top-color: var(--topo-forest); }
+    .module-card.accent-clay { border-top-color: var(--topo-clay); }
+    .module-card.accent-forest { border-top-color: color-mix(in srgb, var(--topo-forest) 70%, var(--topo-sage)); }
+    .module-card.accent-sage { border-top-color: var(--topo-sage); }
+    .module-card.accent-clay-red { border-top-color: var(--cat-engagement); }
+    .module-card.accent-charcoal { border-top-color: var(--topo-charcoal); }
+    html[data-bs-theme="dark"] .module-card.accent-charcoal { border-top-color: color-mix(in srgb, var(--topo-cream) 50%, var(--topo-charcoal)); }
+
+    .module-card .mc-icon {
+      width: 38px; height: 38px;
+      border-radius: 0.55rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+    }
+    .accent-green .mc-icon { background: color-mix(in srgb, var(--topo-forest) 12%, transparent); color: var(--topo-forest); }
+    .accent-clay .mc-icon { background: color-mix(in srgb, var(--topo-clay) 12%, transparent); color: var(--topo-clay); }
+    .accent-forest .mc-icon { background: color-mix(in srgb, var(--topo-forest) 10%, var(--topo-sage) 5%); color: color-mix(in srgb, var(--topo-forest) 70%, var(--topo-sage)); }
+    .accent-sage .mc-icon { background: color-mix(in srgb, var(--topo-sage) 14%, transparent); color: var(--topo-sage); }
+    .accent-clay-red .mc-icon { background: color-mix(in srgb, var(--cat-engagement) 12%, transparent); color: var(--cat-engagement); }
+    .accent-charcoal .mc-icon { background: color-mix(in srgb, var(--topo-charcoal) 10%, transparent); color: var(--topo-charcoal); }
+    html[data-bs-theme="dark"] .accent-charcoal .mc-icon { background: color-mix(in srgb, var(--topo-cream) 10%, transparent); color: var(--topo-cream); }
+
+    .module-card .mc-title {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+      color: var(--topo-charcoal);
+    }
+    html[data-bs-theme="dark"] .module-card .mc-title {
+      color: var(--topo-cream);
+    }
+    .module-card .mc-stat {
+      font-size: 0.75rem;
+      color: color-mix(in srgb, var(--topo-charcoal) 55%, var(--topo-sage));
+    }
+    html[data-bs-theme="dark"] .module-card .mc-stat {
+      color: color-mix(in srgb, var(--topo-cream) 55%, var(--topo-sage));
+    }
+
+    /* ========== SECTION HEADERS ========== */
+    .section-header {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--topo-forest);
+      margin-bottom: 0.35rem;
+    }
+    html[data-bs-theme="dark"] .section-header {
+      color: var(--topo-sage);
+    }
+    .section-sub {
+      font-size: 0.82rem;
+      color: color-mix(in srgb, var(--topo-charcoal) 55%, var(--topo-sage));
+      margin-bottom: 1.25rem;
+    }
+    html[data-bs-theme="dark"] .section-sub {
+      color: color-mix(in srgb, var(--topo-cream) 55%, var(--topo-sage));
+    }
+
+    /* ========== THEME WORKBENCH ========== */
+    .workbench-panel {
+      background: var(--topo-cream);
+      border: 1px solid var(--topo-sand);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+    html[data-bs-theme="dark"] .workbench-panel {
+      background: color-mix(in srgb, var(--topo-deep-forest) 90%, var(--topo-sage) 5%);
+      border-color: color-mix(in srgb, var(--topo-sage) 20%, #111);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 991.98px) {
+      .module-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767.98px) {
+      .module-grid { grid-template-columns: 1fr; }
+
+      /* Mobile: all items left-aligned, no alternation */
+      .timeline-path-svg { display: none; }
+
+      .timeline-container {
+        padding-left: 50px;
+      }
+
+      .tl-item {
+        flex-direction: column;
+      }
+      .tl-item.tl-left .tl-content,
+      .tl-item.tl-right .tl-content {
+        width: 100%;
+        text-align: left;
+        padding-right: 0;
+        padding-left: 0;
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .tl-item.tl-left .tl-content {
+        animation-name: slideInRight;
+      }
+
+      .tl-node {
+        left: -25px;
+        transform: none;
+        width: 36px;
+        height: 36px;
+        font-size: 0.85rem;
+      }
+      .tl-node:hover {
+        transform: scale(1.12);
+      }
+
+      /* Mobile path line */
+      .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 18px;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(to bottom, var(--topo-sage), var(--topo-sand), var(--topo-sage));
+        border-radius: 2px;
+        z-index: 0;
+      }
+    }
+
+    /* ========== LEGEND ========== */
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .legend-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: color-mix(in srgb, var(--topo-charcoal) 70%, var(--topo-sage));
+    }
+    html[data-bs-theme="dark"] .legend-chip {
+      color: color-mix(in srgb, var(--topo-cream) 70%, var(--topo-sage));
+    }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    /* ========== MOTION ========== */
+    .motion-rise {
+      transform: translateY(12px);
+      opacity: 0;
+      animation: riseUp 0.6s ease forwards;
+    }
+    @keyframes riseUp {
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.25s; }
+    .delay-5 { animation-delay: 0.32s; }
+    .delay-6 { animation-delay: 0.40s; }
+    .delay-7 { animation-delay: 0.48s; }
+  </style>
+</head>
+<body>
+
+<!-- Topographic contour-line background -->
+<div class="topo-bg"></div>
+
+<div style="position:relative;z-index:1;">
+
+  <!-- === TENANT HEADER EMBED SLOT === -->
+  <div class="container-fluid px-3 px-lg-4 pt-3">
+    <div class="embed-slot mb-0 motion-rise delay-1">
+      <strong>Tenant Header Embed Slot</strong>
+      <div class="small" style="color:var(--topo-sage);opacity:0.7;">Customer website header injected here via iframe or HTML fragment.</div>
+    </div>
+  </div>
+
+  <!-- === TOP BAR === -->
+  <div class="top-bar motion-rise delay-1">
+    <div class="container-fluid px-lg-3">
+      <!-- Main row -->
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <!-- Brand -->
+        <div class="brand">Atlas Giving OS</div>
+
+        <!-- Search -->
+        <input type="text" class="search-box d-none d-md-block" placeholder="Search donors, grants, funds...">
+
+        <!-- Right actions -->
+        <div class="d-flex align-items-center gap-2">
+          <button class="icon-btn" id="modeToggle" title="Toggle light/dark mode"><i class="bi bi-circle-half"></i></button>
+          <button class="icon-btn position-relative" title="Notifications">
+            <i class="bi bi-bell"></i>
+            <span style="position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--topo-clay);border:2px solid var(--topo-cream);"></span>
+          </button>
+          <div class="user-pill">
+            <div class="avatar">JR</div>
+            <span class="d-none d-sm-inline">Jordan Rivera</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile switcher row -->
+      <div class="profile-switcher" id="profileSwitcher">
+        <button class="profile-btn active" data-profile="community" onclick="setProfile('community')">
+          <i class="bi bi-buildings me-1"></i>Community Foundation
+        </button>
+        <button class="profile-btn" data-profile="private" onclick="setProfile('private')">
+          <i class="bi bi-shield-check me-1"></i>Private Foundation
+        </button>
+        <button class="profile-btn" data-profile="single-issue" onclick="setProfile('single-issue')">
+          <i class="bi bi-bullseye me-1"></i>Single-Issue Nonprofit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MAIN CONTENT === -->
+  <div class="container-fluid px-3 px-lg-4 py-3">
+
+    <!-- ============================== -->
+    <!--   TIMELINE HERO SECTION        -->
+    <!-- ============================== -->
+    <div class="timeline-hero motion-rise delay-2">
+      <h1 class="timeline-hero-title">Your Stewardship Journey</h1>
+      <p class="timeline-hero-sub">A living timeline of your philanthropic milestones, decisions, and impact</p>
+
+      <!-- Legend -->
+      <div class="timeline-legend">
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-grants);"></div> Grants</div>
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-donations);"></div> Donations</div>
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-governance);"></div> Governance</div>
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-milestones);"></div> Milestones</div>
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-documents);color:var(--topo-charcoal);"></div> Documents</div>
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-engagement);"></div> Engagement</div>
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-impact);"></div> Impact</div>
+        <div class="legend-chip"><div class="legend-dot" style="background:var(--cat-compliance);"></div> Compliance</div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-container" id="timelineContainer">
+
+        <!-- SVG winding path (desktop only) -->
+        <svg class="timeline-path-svg" preserveAspectRatio="none" id="timelineSvg">
+          <path class="timeline-path-line" id="timelinePath" />
+          <path class="timeline-path-line-accent" id="timelinePathAccent" />
+        </svg>
+
+        <!-- Event 1: Mar 2026 — Governance -->
+        <div class="tl-item tl-left module" data-profiles="private">
+          <div class="tl-node cat-governance"><i class="bi bi-clipboard-check"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Mar 2026</div>
+              <div class="tl-event-title">Quarterly Grant Approval</div>
+              <div class="tl-event-desc">Board approved 4 grants totaling $120K for Q1 distribution across education and environmental programs.</div>
+              <span class="tl-category-badge badge-governance">Governance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 2: Feb 2026 — Documents -->
+        <div class="tl-item tl-right module" data-profiles="community private">
+          <div class="tl-node cat-documents"><i class="bi bi-file-earmark-text"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Feb 2026</div>
+              <div class="tl-event-title">Fund Statement Published</div>
+              <div class="tl-event-desc">Q4 2025 fund statement is finalized and ready for download. Includes performance summary and grant activity.</div>
+              <span class="tl-category-badge badge-documents">Documents</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 3: Feb 2026 — Engagement -->
+        <div class="tl-item tl-left module" data-profiles="single-issue">
+          <div class="tl-node cat-engagement"><i class="bi bi-trophy"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Feb 2026</div>
+              <div class="tl-event-title">Campaign Milestone</div>
+              <div class="tl-event-desc">Spring Gala campaign reached its $142K fundraising goal ahead of schedule. 284 donors contributed.</div>
+              <span class="tl-category-badge badge-engagement">Engagement</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 4: Jan 2026 — Grants -->
+        <div class="tl-item tl-right module" data-profiles="community private single-issue">
+          <div class="tl-node cat-grants"><i class="bi bi-send"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Jan 2026</div>
+              <div class="tl-event-title">Grant Recommendation Submitted</div>
+              <div class="tl-event-desc">$25K grant recommendation to Habitat for Humanity for affordable housing construction in the metro area.</div>
+              <span class="tl-category-badge badge-grants">Grants</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 5: Jan 2026 — Milestone -->
+        <div class="tl-item tl-left module" data-profiles="community">
+          <div class="tl-node cat-milestones"><i class="bi bi-star-fill"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Jan 2026</div>
+              <div class="tl-event-title">New Fund Opened</div>
+              <div class="tl-event-desc">Rivera Education Fund established with initial contribution. Focus on STEM scholarships for underserved youth.</div>
+              <span class="tl-category-badge badge-milestones">Milestone</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 6: Dec 2025 — Impact -->
+        <div class="tl-item tl-right module" data-profiles="private single-issue">
+          <div class="tl-node cat-impact"><i class="bi bi-graph-up-arrow"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Dec 2025</div>
+              <div class="tl-event-title">Annual Impact Report</div>
+              <div class="tl-event-desc">85% of KPI goals achieved across all program areas. Report highlights 14 grantee success stories.</div>
+              <span class="tl-category-badge badge-impact">Impact</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 7: Dec 2025 — Donations -->
+        <div class="tl-item tl-left module" data-profiles="community private single-issue">
+          <div class="tl-node cat-donations"><i class="bi bi-heart-fill"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Dec 2025</div>
+              <div class="tl-event-title">Year-End Donation</div>
+              <div class="tl-event-desc">$50K contribution processed via Stripe. Tax receipt issued and added to document vault.</div>
+              <span class="tl-category-badge badge-donations">Donations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 8: Nov 2025 — Engagement -->
+        <div class="tl-item tl-right module" data-profiles="single-issue">
+          <div class="tl-node cat-engagement"><i class="bi bi-people-fill"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Nov 2025</div>
+              <div class="tl-event-title">Volunteer Drive Complete</div>
+              <div class="tl-event-desc">89 volunteers registered for the holiday season program. 12 team leads assigned to coordinate activities.</div>
+              <span class="tl-category-badge badge-engagement">Engagement</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 9: Oct 2025 — Governance -->
+        <div class="tl-item tl-left module" data-profiles="private">
+          <div class="tl-node cat-governance"><i class="bi bi-envelope-paper"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Oct 2025</div>
+              <div class="tl-event-title">Board Packet Distributed</div>
+              <div class="tl-event-desc">Q3 review packet sent to 7 board members. Includes financial summary, grant pipeline, and compliance status.</div>
+              <span class="tl-category-badge badge-governance">Governance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 10: Sep 2025 — Compliance -->
+        <div class="tl-item tl-right module" data-profiles="private single-issue">
+          <div class="tl-node cat-compliance"><i class="bi bi-shield-check"></i></div>
+          <div class="tl-content">
+            <div class="tl-event-card">
+              <div class="tl-event-date">Sep 2025</div>
+              <div class="tl-event-title">Compliance Report Filed</div>
+              <div class="tl-event-desc">All post-award reports submitted on time. Zero compliance flags. Annual 990-PF preparation on track.</div>
+              <span class="tl-category-badge badge-compliance">Compliance</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /timeline-container -->
+    </div><!-- /timeline-hero -->
+
+    <!-- ============================== -->
+    <!--   MODULE CARDS GRID            -->
+    <!-- ============================== -->
+    <div class="mb-4 motion-rise delay-5">
+      <h2 class="section-header">Portal Modules</h2>
+      <p class="section-sub">Every capability of Atlas Giving OS, organized by function</p>
+    </div>
+
+    <!-- CORE (green accent) -->
+    <h5 class="topo-heading mb-2 motion-rise delay-5" style="font-size:1rem;color:var(--topo-forest);">
+      <i class="bi bi-grid-3x3-gap me-1"></i> Core
+    </h5>
+    <div class="module-grid mb-4 motion-rise delay-5">
+      <div class="module-card accent-green module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-speedometer2"></i></div>
+        <div class="mc-title">Dashboard Home</div>
+        <div class="mc-stat">4 KPIs &middot; Real-time overview</div>
+      </div>
+      <div class="module-card accent-green module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-bank2"></i></div>
+        <div class="mc-title">Fund Summary</div>
+        <div class="mc-stat">$2,418,600 balance &middot; 3 funds</div>
+      </div>
+      <div class="module-card accent-green module" data-profiles="community private">
+        <div class="mc-icon"><i class="bi bi-person-badge"></i></div>
+        <div class="mc-title">Fund Advisor Console</div>
+        <div class="mc-stat">3 funds &middot; 2 delegates</div>
+      </div>
+      <div class="module-card accent-green module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-send-check"></i></div>
+        <div class="mc-title">Grant Recommendations</div>
+        <div class="mc-stat">23 grants &middot; $182K total</div>
+      </div>
+      <div class="module-card accent-green module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-pencil-square"></i></div>
+        <div class="mc-title">Draft Queue</div>
+        <div class="mc-stat">3 pending &middot; $45K value</div>
+      </div>
+      <div class="module-card accent-green module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-clock-history"></i></div>
+        <div class="mc-title">Grant &amp; Gift History</div>
+        <div class="mc-stat">847 grants &middot; 1,204 gifts</div>
+      </div>
+    </div>
+
+    <!-- FINANCE (clay accent) -->
+    <h5 class="topo-heading mb-2 motion-rise delay-5" style="font-size:1rem;color:var(--topo-clay);">
+      <i class="bi bi-cash-coin me-1"></i> Finance
+    </h5>
+    <div class="module-grid mb-4 motion-rise delay-5">
+      <div class="module-card accent-clay module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-credit-card"></i></div>
+        <div class="mc-title">Donations &amp; Checkout</div>
+        <div class="mc-stat">$86K this quarter</div>
+      </div>
+      <div class="module-card accent-clay module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-arrow-repeat"></i></div>
+        <div class="mc-title">Recurring Giving</div>
+        <div class="mc-stat">6 active &middot; $4,200/mo</div>
+      </div>
+      <div class="module-card accent-clay module" data-profiles="community private">
+        <div class="mc-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+        <div class="mc-title">Fund Statements</div>
+        <div class="mc-stat">3 PDFs available</div>
+      </div>
+      <div class="module-card accent-clay module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-folder2-open"></i></div>
+        <div class="mc-title">Documents</div>
+        <div class="mc-stat">48 documents on file</div>
+      </div>
+      <div class="module-card accent-clay module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-person-lines-fill"></i></div>
+        <div class="mc-title">Fund Profile</div>
+        <div class="mc-stat">Edit fund details</div>
+      </div>
+    </div>
+
+    <!-- INTELLIGENCE (forest accent) -->
+    <h5 class="topo-heading mb-2 motion-rise delay-6" style="font-size:1rem;color:color-mix(in srgb, var(--topo-forest) 70%, var(--topo-sage));">
+      <i class="bi bi-lightbulb me-1"></i> Intelligence
+    </h5>
+    <div class="module-grid mb-4 motion-rise delay-6">
+      <div class="module-card accent-forest module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-bar-chart-line"></i></div>
+        <div class="mc-title">Analytics Workspace</div>
+        <div class="mc-stat">6 charts &middot; 72% engagement</div>
+      </div>
+      <div class="module-card accent-forest module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-search-heart"></i></div>
+        <div class="mc-title">Funding Opportunities</div>
+        <div class="mc-stat">12 active opportunities</div>
+      </div>
+      <div class="module-card accent-forest module" data-profiles="private single-issue">
+        <div class="mc-icon"><i class="bi bi-bullseye"></i></div>
+        <div class="mc-title">Impact &amp; Outcomes</div>
+        <div class="mc-stat">85% goal rate &middot; 12 KPIs</div>
+      </div>
+      <div class="module-card accent-forest module" data-profiles="community private">
+        <div class="mc-icon"><i class="bi bi-graph-up"></i></div>
+        <div class="mc-title">Endowment &amp; Portfolio</div>
+        <div class="mc-stat">+8.4% YTD return</div>
+      </div>
+      <div class="module-card accent-forest module" data-profiles="private community">
+        <div class="mc-icon"><i class="bi bi-calendar3-range"></i></div>
+        <div class="mc-title">Cash-Flow Forecasting</div>
+        <div class="mc-stat">No risk flagged</div>
+      </div>
+    </div>
+
+    <!-- GOVERNANCE (sage accent) -->
+    <h5 class="topo-heading mb-2 motion-rise delay-6" style="font-size:1rem;color:var(--topo-sage);">
+      <i class="bi bi-shield-lock me-1"></i> Governance
+    </h5>
+    <div class="module-grid mb-4 motion-rise delay-6">
+      <div class="module-card accent-sage module" data-profiles="private">
+        <div class="mc-icon"><i class="bi bi-clipboard2-check"></i></div>
+        <div class="mc-title">Board Governance</div>
+        <div class="mc-stat">2 votes &middot; COI &middot; eSign</div>
+      </div>
+      <div class="module-card accent-sage module" data-profiles="private community">
+        <div class="mc-icon"><i class="bi bi-funnel"></i></div>
+        <div class="mc-title">Grant Pipeline</div>
+        <div class="mc-stat">Pipeline stage bar</div>
+      </div>
+      <div class="module-card accent-sage module" data-profiles="private community">
+        <div class="mc-icon"><i class="bi bi-search"></i></div>
+        <div class="mc-title">Due Diligence</div>
+        <div class="mc-stat">142 reviews &middot; 94% pass rate</div>
+      </div>
+      <div class="module-card accent-sage module" data-profiles="private single-issue">
+        <div class="mc-icon"><i class="bi bi-patch-check"></i></div>
+        <div class="mc-title">Post-Award &amp; Compliance</div>
+        <div class="mc-stat">8 active &middot; 2 overdue</div>
+      </div>
+      <div class="module-card accent-sage module" data-profiles="private community">
+        <div class="mc-icon"><i class="bi bi-piggy-bank"></i></div>
+        <div class="mc-title">Commitment &amp; Payout</div>
+        <div class="mc-stat">$1.2M committed &middot; 5.2% rate</div>
+      </div>
+    </div>
+
+    <!-- ENGAGEMENT (clay-red accent) -->
+    <h5 class="topo-heading mb-2 motion-rise delay-7" style="font-size:1rem;color:var(--cat-engagement);">
+      <i class="bi bi-megaphone me-1"></i> Engagement
+    </h5>
+    <div class="module-grid mb-4 motion-rise delay-7">
+      <div class="module-card accent-clay-red module" data-profiles="single-issue">
+        <div class="mc-icon"><i class="bi bi-flag"></i></div>
+        <div class="mc-title">Campaign Management</div>
+        <div class="mc-stat">3 campaigns &middot; $142K &middot; 284 donors</div>
+      </div>
+      <div class="module-card accent-clay-red module" data-profiles="single-issue">
+        <div class="mc-icon"><i class="bi bi-calendar-event"></i></div>
+        <div class="mc-title">Event Registration</div>
+        <div class="mc-stat">5 events &middot; 340 registrants</div>
+      </div>
+      <div class="module-card accent-clay-red module" data-profiles="single-issue">
+        <div class="mc-icon"><i class="bi bi-people"></i></div>
+        <div class="mc-title">Volunteer Management</div>
+        <div class="mc-stat">89 volunteers &middot; 12 team leads</div>
+      </div>
+      <div class="module-card accent-clay-red module" data-profiles="single-issue">
+        <div class="mc-icon"><i class="bi bi-person-plus"></i></div>
+        <div class="mc-title">Membership Lifecycle</div>
+        <div class="mc-stat">1,240 members &middot; 92% retention</div>
+      </div>
+    </div>
+
+    <!-- COMMUNITY-SPECIFIC -->
+    <h5 class="topo-heading mb-2 motion-rise delay-7" style="font-size:1rem;color:var(--topo-forest);">
+      <i class="bi bi-buildings me-1"></i> Community-Specific
+    </h5>
+    <div class="module-grid mb-4 motion-rise delay-7">
+      <div class="module-card accent-green module" data-profiles="community">
+        <div class="mc-icon"><i class="bi bi-magic"></i></div>
+        <div class="mc-title">Fund Opening Wizard</div>
+        <div class="mc-stat">3 steps to launch</div>
+      </div>
+      <div class="module-card accent-green module" data-profiles="community">
+        <div class="mc-icon"><i class="bi bi-shop-window"></i></div>
+        <div class="mc-title">Opportunity Marketplace</div>
+        <div class="mc-stat">24 listed &middot; 8 featured</div>
+      </div>
+    </div>
+
+    <!-- OPERATIONS (charcoal accent) -->
+    <h5 class="topo-heading mb-2 motion-rise delay-7" style="font-size:1rem;color:var(--topo-charcoal);">
+      <i class="bi bi-gear-wide-connected me-1"></i> Operations
+    </h5>
+    <div class="module-grid mb-4 motion-rise delay-7">
+      <div class="module-card accent-charcoal module" data-profiles="community private">
+        <div class="mc-icon"><i class="bi bi-inbox"></i></div>
+        <div class="mc-title">Task Inbox</div>
+        <div class="mc-stat">7 tasks &middot; 2 urgent</div>
+      </div>
+      <div class="module-card accent-charcoal module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-chat-dots"></i></div>
+        <div class="mc-title">Messaging Center</div>
+        <div class="mc-stat">4 threads &middot; 1 unread</div>
+      </div>
+      <div class="module-card accent-charcoal module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-bell"></i></div>
+        <div class="mc-title">Notifications Engine</div>
+        <div class="mc-stat">Rules-based alerts</div>
+      </div>
+      <div class="module-card accent-charcoal module" data-profiles="community private">
+        <div class="mc-icon"><i class="bi bi-chat-left-quote"></i></div>
+        <div class="mc-title">Commenting &amp; Collaboration</div>
+        <div class="mc-stat">@mentions &middot; threads</div>
+      </div>
+      <div class="module-card accent-charcoal module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-sliders2-vertical"></i></div>
+        <div class="mc-title">Admin Studio</div>
+        <div class="mc-stat">5 sub-modules</div>
+      </div>
+      <div class="module-card accent-charcoal module" data-profiles="community private single-issue">
+        <div class="mc-icon"><i class="bi bi-plug"></i></div>
+        <div class="mc-title">Integration Hub</div>
+        <div class="mc-stat">4 active integrations</div>
+      </div>
+      <div class="module-card accent-charcoal module" data-profiles="community private">
+        <div class="mc-icon"><i class="bi bi-phone"></i></div>
+        <div class="mc-title">Mobile Companion</div>
+        <div class="mc-stat"><span style="display:inline-block;background:var(--topo-sage);color:#fff;font-size:0.65rem;padding:0.1rem 0.45rem;border-radius:0.3rem;font-weight:700;">COMING SOON</span></div>
+      </div>
+    </div>
+
+    <!-- ============================== -->
+    <!--   THEME WORKBENCH              -->
+    <!-- ============================== -->
+    <div class="mb-4 motion-rise delay-7">
+      <button class="btn btn-sm" style="background:var(--topo-sand);color:var(--topo-charcoal);border:1px solid color-mix(in srgb, var(--topo-sand) 70%, var(--topo-charcoal) 10%);font-weight:600;font-size:0.8rem;" type="button" data-bs-toggle="collapse" data-bs-target="#themeWorkbench" aria-expanded="false">
+        <i class="bi bi-palette me-1"></i> Theme Workbench
+      </button>
+    </div>
+
+    <div class="collapse mb-4" id="themeWorkbench">
+      <div class="workbench-panel">
+        <h5 class="topo-heading mb-3" style="font-size:1.05rem;">Theme Workbench</h5>
+        <p class="small mb-3" style="color:var(--topo-sage);">Adjust colors, radius, and mode. Export or import theme JSON.</p>
+
+        <div class="row g-3">
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label small fw-semibold" for="thPrimary">Primary</label>
+            <input type="color" id="thPrimary" class="form-control form-control-sm form-control-color" value="#2d5016">
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label small fw-semibold" for="thSecondary">Secondary</label>
+            <input type="color" id="thSecondary" class="form-control form-control-sm form-control-color" value="#6b8f4e">
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label small fw-semibold" for="thAccent">Accent</label>
+            <input type="color" id="thAccent" class="form-control form-control-sm form-control-color" value="#b85c38">
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label small fw-semibold" for="thRadius">Radius</label>
+            <input type="range" id="thRadius" class="form-range" min="0" max="2" step="0.05" value="0.75">
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-sm-6 col-md-4">
+            <label class="form-label small fw-semibold" for="thPreset">Preset</label>
+            <select id="thPreset" class="form-select form-select-sm">
+              <option value="atlas">Atlas</option>
+              <option value="forest" selected>Forest</option>
+              <option value="sunset">Sunset</option>
+              <option value="ocean">Ocean</option>
+              <option value="mono">Mono</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-4 d-flex align-items-end gap-2">
+            <button class="btn btn-sm flex-fill" id="thExport" style="background:var(--topo-forest);color:#fff;font-weight:600;">Export</button>
+            <button class="btn btn-sm btn-outline-secondary flex-fill" id="thImport">Import</button>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <textarea id="thOutput" class="form-control form-control-sm" rows="3" style="font-size:0.75rem;font-family:monospace;" placeholder="Theme JSON will appear here..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- === TENANT FOOTER EMBED SLOT === -->
+    <div class="embed-slot mt-3 motion-rise delay-7">
+      <strong>Tenant Footer Embed Slot</strong>
+      <div class="small" style="color:var(--topo-sage);opacity:0.7;">Customer website footer injected here via iframe or HTML fragment.</div>
+    </div>
+
+  </div><!-- /container -->
+</div><!-- /z-index wrapper -->
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Atlas Theme JS -->
+<script src="./assets/atlas-theme.js"></script>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ========================================= */
+  /*  Profile Switcher                         */
+  /* ========================================= */
+  let currentProfile = 'community';
+
+  window.setProfile = function(profile) {
+    currentProfile = profile;
+
+    // Update button states
+    document.querySelectorAll('#profileSwitcher .profile-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.profile === profile);
+    });
+
+    // Show/hide modules
+    document.querySelectorAll('.module').forEach(el => {
+      const profiles = (el.dataset.profiles || '').split(' ');
+      if (profiles.includes(profile)) {
+        el.classList.remove('hidden-profile');
+      } else {
+        el.classList.add('hidden-profile');
+      }
+    });
+  };
+
+  // Initialize
+  setProfile('community');
+
+  /* ========================================= */
+  /*  SVG Winding Path                         */
+  /* ========================================= */
+  function drawTimelinePath() {
+    const container = document.getElementById('timelineContainer');
+    const svg = document.getElementById('timelineSvg');
+    const pathEl = document.getElementById('timelinePath');
+    const pathAccent = document.getElementById('timelinePathAccent');
+
+    if (!container || !svg || !pathEl || window.innerWidth < 768) return;
+
+    const containerHeight = container.scrollHeight;
+    svg.setAttribute('viewBox', '0 0 60 ' + containerHeight);
+    svg.style.height = containerHeight + 'px';
+
+    // Build a winding S-curve path
+    const midX = 30;
+    const amplitude = 14;
+    const segments = 20;
+    const segH = containerHeight / segments;
+    let d = 'M ' + midX + ' 0';
+
+    for (let i = 1; i <= segments; i++) {
+      const y = i * segH;
+      const cx = midX + (i % 2 === 0 ? amplitude : -amplitude);
+      const cy = y - segH / 2;
+      d += ' Q ' + cx + ' ' + cy + ' ' + midX + ' ' + y;
+    }
+
+    pathEl.setAttribute('d', d);
+    pathAccent.setAttribute('d', d);
+  }
+
+  // Draw on load and resize
+  window.addEventListener('load', drawTimelinePath);
+  window.addEventListener('resize', drawTimelinePath);
+
+  // Redraw when profile changes (elements show/hide)
+  const origSetProfile = window.setProfile;
+  window.setProfile = function(profile) {
+    origSetProfile(profile);
+    setTimeout(drawTimelinePath, 50);
+  };
+  // Re-init with community
+  window.setProfile('community');
+
+  /* ========================================= */
+  /*  Theme Workbench                          */
+  /* ========================================= */
+  AtlasTheme.bindThemeWorkbench({
+    defaults: {
+      primary: '#2d5016',
+      secondary: '#6b8f4e',
+      accent: '#b85c38',
+      radius: '0.75rem',
+      headerBgLight: '#faf5ed',
+      footerBgLight: '#e8dcc8',
+      mode: 'light'
+    },
+    ids: {
+      primary: 'thPrimary',
+      secondary: 'thSecondary',
+      accent: 'thAccent',
+      radius: 'thRadius',
+      modeToggle: 'modeToggle',
+      preset: 'thPreset',
+      exportBtn: 'thExport',
+      importBtn: 'thImport',
+      output: 'thOutput'
+    },
+    presets: {
+      atlas: { primary: '#0d6efd', secondary: '#6c757d', accent: '#fd7e14', radius: '1rem' },
+      forest: { primary: '#2d6a4f', secondary: '#40916c', accent: '#d4a373', radius: '0.75rem' },
+      sunset: { primary: '#e07a5f', secondary: '#3d405b', accent: '#f2cc8f', radius: '1.2rem' },
+      ocean: { primary: '#0077b6', secondary: '#023e8a', accent: '#90e0ef', radius: '0.5rem' },
+      mono: { primary: '#212529', secondary: '#495057', accent: '#adb5bd', radius: '0.25rem' }
+    }
+  });
+
+  /* ========================================= */
+  /*  MutationObserver for path redraw         */
+  /* ========================================= */
+  const timelineContainer = document.getElementById('timelineContainer');
+  if (timelineContainer) {
+    const observer = new MutationObserver(() => {
+      setTimeout(drawTimelinePath, 100);
+    });
+    observer.observe(timelineContainer, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  }
+
+})();
+</script>
+
+</body>
+</html>

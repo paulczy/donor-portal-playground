@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockup 10 - Mobile-First Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    body { font-family: Outfit, sans-serif; }
+    .headline { font-family: Fraunces, serif; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .phone-shell { max-width: 420px; margin: 0 auto; border: 1px solid var(--shell-border); border-radius: 1.25rem; overflow: hidden; background: var(--shell-surface); }
+    .top { padding: 1rem; border-bottom: 1px solid var(--shell-border); }
+    .pane { padding: .9rem; padding-bottom: 4.7rem; }
+    .bottom-nav {
+      position: sticky; bottom: 0; background: color-mix(in srgb, var(--shell-surface) 96%, transparent);
+      border-top: 1px solid var(--shell-border); padding: .55rem .25rem;
+    }
+    .nbtn { width: 20%; text-align:center; color: var(--shell-muted); font-size: .75rem; }
+    .nbtn i { display:block; font-size: 1rem; }
+    .nbtn.active { color: var(--tenant-primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="container p-3 p-lg-4">
+  <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+    <select id="profile" class="form-select form-select-sm" style="max-width:220px;">
+      <option value="community">Community Foundation</option>
+      <option value="private">Private Foundation</option>
+      <option value="single">Single-Issue Nonprofit</option>
+    </select>
+    <button id="modeToggle" class="btn btn-sm btn-outline-secondary"><i class="bi bi-circle-half"></i></button>
+    <input id="primary" type="color" class="form-control form-control-color" style="width:48px;">
+    <input id="secondary" type="color" class="form-control form-control-color" style="width:48px;">
+    <input id="accent" type="color" class="form-control form-control-color" style="width:48px;">
+  </div>
+
+  <div class="phone-shell motion-rise delay-1">
+    <div class="top">
+      <div class="small portal-muted">Atlas Mobile</div>
+      <div class="headline">Your Giving Workspace</div>
+      <div class="small portal-muted" id="sub">Community profile active.</div>
+    </div>
+
+    <div class="pane">
+      <div class="row g-2 mb-2">
+        <div class="col-6"><div class="kpi-card"><div class="small portal-muted" id="c1l">Funds</div><div class="h5 mb-0" id="c1v">18</div></div></div>
+        <div class="col-6"><div class="kpi-card"><div class="small portal-muted" id="c2l">Pending</div><div class="h5 mb-0" id="c2v">7</div></div></div>
+      </div>
+
+      <div class="portal-card p-3 mb-2 module" data-profiles="community private">
+        <h6 class="mb-1">Fund & Statement Snapshot</h6>
+        <small class="portal-muted">Quick balance, statements ready, and docs on mobile.</small>
+      </div>
+      <div class="portal-card p-3 mb-2 module" data-profiles="community private single">
+        <h6 class="mb-1">Grant Pipeline</h6>
+        <small class="portal-muted">Draft, review, and submit actions in thumb-friendly cards.</small>
+      </div>
+      <div class="portal-card p-3 mb-2 module" data-profiles="private">
+        <h6 class="mb-1">Board Packet</h6>
+        <small class="portal-muted">Agenda review and vote queue for trustees.</small>
+      </div>
+      <div class="portal-card p-3 mb-2 module" data-profiles="single">
+        <h6 class="mb-1">Campaign + Events</h6>
+        <small class="portal-muted">Donation CTA, volunteer signup, event reminders.</small>
+      </div>
+      <div class="embed-slot small">Header/footer web embed still supported in responsive container contexts.</div>
+    </div>
+
+    <div class="bottom-nav d-flex">
+      <div class="nbtn active"><i class="bi bi-house"></i>Home</div>
+      <div class="nbtn"><i class="bi bi-list-check"></i>Queue</div>
+      <div class="nbtn"><i class="bi bi-plus-circle"></i>New</div>
+      <div class="nbtn"><i class="bi bi-bell"></i>Alerts</div>
+      <div class="nbtn"><i class="bi bi-person"></i>Profile</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/atlas-theme.js"></script>
+<script>
+const cfg={
+  community:{s:'Community profile active.',l:['Funds','Pending'],v:['18','7']},
+  private:{s:'Private profile active.',l:['Proposals','Votes'],v:['23','5']},
+  single:{s:'Single-issue profile active.',l:['Campaigns','Donors'],v:['6','1,280']}
+};
+function apply(p){const c=cfg[p];document.getElementById('sub').textContent=c.s;document.getElementById('c1l').textContent=c.l[0];document.getElementById('c2l').textContent=c.l[1];document.getElementById('c1v').textContent=c.v[0];document.getElementById('c2v').textContent=c.v[1];document.querySelectorAll('.module').forEach(m=>m.classList.toggle('d-none',!m.dataset.profiles.split(' ').includes(p)));}
+document.getElementById('profile').addEventListener('change',e=>apply(e.target.value));
+AtlasTheme.bindThemeWorkbench({
+  defaults:{primary:'#1565c0',secondary:'#455a64',accent:'#ff8f00',radius:'1.2rem',mode:'light'},
+  ids:{primary:'primary',secondary:'secondary',accent:'accent',modeToggle:'modeToggle'}
+});
+apply('community');
+</script>
+</body>
+</html>

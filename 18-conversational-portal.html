@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 — Ink &amp; Paper Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    /* ================================================================
+       INK & PAPER EDITORIAL THEME
+       ================================================================ */
+    :root {
+      --ink-ivory: #faf8f3;
+      --ink-black: #1a1a1a;
+      --ink-sepia: #8b7355;
+      --ink-red: #c0392b;
+      --ink-olive: #5a6340;
+      --ink-parchment: #f0ead6;
+      --ink-rule: #c4b99a;
+      --ink-notepad: #fdf8e8;
+      --ink-notepad-line: rgba(139,115,85,0.15);
+      --ink-card-bg: #fffef9;
+      --ink-shadow: rgba(26,26,26,0.06);
+    }
+
+    html[data-bs-theme="dark"] {
+      --ink-ivory: #1e1e1e;
+      --ink-black: #f0ead6;
+      --ink-sepia: #c4a97d;
+      --ink-red: #e74c3c;
+      --ink-olive: #8fa86a;
+      --ink-parchment: #282828;
+      --ink-rule: #4a4a3a;
+      --ink-notepad: #2a2820;
+      --ink-notepad-line: rgba(196,169,125,0.12);
+      --ink-card-bg: #252525;
+      --ink-shadow: rgba(0,0,0,0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Work Sans", sans-serif;
+      font-weight: 400;
+      color: var(--ink-black);
+      background-color: var(--ink-ivory);
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+      min-height: 100vh;
+      margin: 0;
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .brand-display, .section-header, .story-headline {
+      font-family: "Cormorant Garamond", "Georgia", serif;
+      letter-spacing: 0;
+      color: var(--ink-black);
+    }
+
+    /* ── Drop Cap ── */
+    .drop-cap::first-letter {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.2em;
+      float: left;
+      line-height: 0.8;
+      margin-right: 0.08em;
+      margin-top: 0.05em;
+      font-weight: 700;
+      color: var(--ink-red);
+    }
+
+    /* ── Decorative Rule ── */
+    .editorial-rule {
+      border: none;
+      height: 1px;
+      background: var(--ink-rule);
+      position: relative;
+      margin: 1.5rem 0;
+    }
+    .editorial-rule::after {
+      content: "\25C6";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ink-ivory);
+      padding: 0 0.75rem;
+      color: var(--ink-sepia);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+    }
+    html[data-bs-theme="dark"] .editorial-rule::after {
+      background: var(--ink-ivory);
+    }
+
+    .editorial-rule-sm {
+      border: none;
+      height: 1px;
+      background: var(--ink-rule);
+      position: relative;
+      margin: 0.75rem 0;
+    }
+    .editorial-rule-sm::after {
+      content: "\2022";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ink-card-bg);
+      padding: 0 0.5rem;
+      color: var(--ink-sepia);
+      font-size: 0.55rem;
+    }
+
+    /* ── Top Bar ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 24px;
+      background: rgba(250,248,243,0.92);
+      backdrop-filter: blur(12px) saturate(1.4);
+      border-bottom: 2px solid var(--ink-rule);
+    }
+    html[data-bs-theme="dark"] .topbar {
+      background: rgba(30,30,30,0.92);
+      border-bottom-color: var(--ink-rule);
+    }
+
+    .brand-logo {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      color: var(--ink-black);
+    }
+    .brand-logo .accent { color: var(--ink-red); }
+
+    .topbar-search {
+      flex: 1; max-width: 320px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--ink-rule);
+      border-radius: 2px;
+      background: transparent;
+      font-size: 0.82rem;
+      color: var(--ink-sepia);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .topbar-search:hover { border-color: var(--ink-red); }
+
+    .topbar-btn {
+      width: 34px; height: 34px;
+      border: 1px solid var(--ink-rule);
+      border-radius: 2px;
+      background: transparent;
+      display: grid; place-items: center;
+      cursor: pointer;
+      color: var(--ink-sepia);
+      font-size: 1rem;
+      transition: all 0.15s;
+    }
+    .topbar-btn:hover { border-color: var(--ink-red); color: var(--ink-red); }
+
+    .profile-btn {
+      padding: 4px 14px;
+      border: 1px solid var(--ink-rule);
+      border-radius: 2px;
+      background: transparent;
+      font-family: "Work Sans", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      color: var(--ink-sepia);
+      transition: all 0.2s;
+    }
+    .profile-btn:hover { border-color: var(--ink-red); color: var(--ink-red); }
+    .profile-btn.active {
+      background: var(--ink-black);
+      color: var(--ink-ivory);
+      border-color: var(--ink-black);
+    }
+    html[data-bs-theme="dark"] .profile-btn.active {
+      background: var(--ink-parchment);
+      color: var(--ink-ivory);
+      border-color: var(--ink-parchment);
+    }
+
+    .user-identity {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--ink-sepia);
+      white-space: nowrap;
+    }
+    .user-avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--ink-sepia);
+      color: var(--ink-ivory);
+      display: grid; place-items: center;
+      font-weight: 600; font-size: 0.72rem;
+      font-family: "Cormorant Garamond", serif;
+    }
+
+    /* ── Two-Column Layout ── */
+    .portal-columns {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 0;
+      min-height: calc(100vh - 120px);
+    }
+    .editorial-panel {
+      padding: 24px 28px;
+      border-right: 1px solid var(--ink-rule);
+      overflow-y: auto;
+    }
+    .chat-panel-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 60px);
+      position: sticky;
+      top: 60px;
+    }
+
+    @media (max-width: 991.98px) {
+      .portal-columns {
+        grid-template-columns: 1fr;
+      }
+      .editorial-panel { border-right: none; padding: 16px; }
+      .chat-panel-wrapper {
+        position: fixed;
+        bottom: 0; right: 0;
+        width: 100%;
+        height: 0;
+        z-index: 200;
+        transition: height 0.35s ease;
+        border-top: 2px solid var(--ink-rule);
+        background: var(--ink-notepad);
+      }
+      .chat-panel-wrapper.mobile-open {
+        height: 70vh;
+      }
+    }
+    @media (min-width: 992px) {
+      .chat-fab { display: none !important; }
+    }
+
+    /* ── Chat FAB (mobile) ── */
+    .chat-fab {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--ink-red);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 16px rgba(192,57,43,0.35);
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 210;
+      transition: transform 0.2s;
+    }
+    .chat-fab:hover { transform: scale(1.08); }
+
+    /* ── Section Headers ── */
+    .section-header {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-black);
+      margin-bottom: 0.25rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    .section-header::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 60px; height: 3px;
+      background: var(--ink-red);
+    }
+
+    /* ── Story Cards (Newspaper Style) ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 767.98px) {
+      .story-grid { grid-template-columns: 1fr; }
+    }
+
+    .story-card {
+      background: var(--ink-card-bg);
+      border: 1px solid var(--ink-rule);
+      border-radius: 2px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--ink-sepia);
+      transition: background 0.2s;
+    }
+    .story-card:hover {
+      box-shadow: 0 4px 16px var(--ink-shadow);
+      transform: translateY(-1px);
+    }
+    .story-card:hover::before { background: var(--ink-red); }
+
+    .story-card.urgent::before { background: var(--ink-red); }
+    .story-card.urgent .story-headline { color: var(--ink-red); }
+
+    .story-dateline {
+      font-family: "Work Sans", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-sepia);
+      margin-bottom: 4px;
+    }
+
+    .story-headline {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: var(--ink-black);
+    }
+
+    .story-body {
+      font-size: 0.78rem;
+      color: var(--ink-sepia);
+      line-height: 1.5;
+    }
+    .story-body .stat-val {
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .story-badges {
+      display: flex; gap: 4px; flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .profile-badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1px 6px;
+      border: 1px solid var(--ink-rule);
+      border-radius: 1px;
+      color: var(--ink-sepia);
+      background: transparent;
+    }
+    .profile-badge.community { border-color: var(--ink-olive); color: var(--ink-olive); }
+    .profile-badge.private { border-color: var(--ink-sepia); color: var(--ink-sepia); }
+    .profile-badge.single-issue { border-color: var(--ink-red); color: var(--ink-red); }
+
+    /* ── Chat Panel (Correspondent Notepad) ── */
+    .chat-panel {
+      display: flex; flex-direction: column;
+      flex: 1;
+      background: var(--ink-notepad);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--ink-rule);
+      display: flex; align-items: center; gap: 10px;
+      background: color-mix(in srgb, var(--ink-notepad) 90%, var(--ink-sepia) 10%);
+    }
+    .chat-header .quill-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--ink-sepia);
+      color: var(--ink-ivory);
+      display: grid; place-items: center;
+      font-size: 0.9rem;
+    }
+    .chat-header-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink-black);
+    }
+    .chat-header-sub {
+      font-size: 0.68rem;
+      color: var(--ink-sepia);
+      font-style: italic;
+    }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      /* Ruled lines */
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        var(--ink-notepad-line) 27px,
+        var(--ink-notepad-line) 28px
+      );
+      background-size: 100% 28px;
+      line-height: 1.55;
+    }
+
+    .msg { max-width: 90%; }
+    .msg-user { align-self: flex-end; }
+    .msg-user .bubble {
+      background: var(--ink-black);
+      color: var(--ink-ivory);
+      border-radius: 2px 2px 0 2px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-family: "Work Sans", sans-serif;
+    }
+    .msg-bot { align-self: flex-start; display: flex; gap: 8px; align-items: flex-start; }
+    .msg-bot .bot-icon {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--ink-sepia);
+      color: var(--ink-ivory);
+      display: grid; place-items: center;
+      font-size: 0.6rem;
+    }
+    .msg-bot .bubble {
+      background: color-mix(in srgb, var(--ink-ivory) 70%, var(--ink-parchment) 30%);
+      border: 1px solid var(--ink-rule);
+      border-radius: 0 2px 2px 2px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-family: "Work Sans", sans-serif;
+    }
+    html[data-bs-theme="dark"] .msg-bot .bubble {
+      background: var(--ink-parchment);
+    }
+    .msg-time {
+      font-size: 0.62rem;
+      color: var(--ink-sepia);
+      margin-top: 3px;
+      font-style: italic;
+    }
+
+    .chat-data-card {
+      border: 1px solid var(--ink-rule);
+      border-radius: 2px;
+      background: var(--ink-card-bg);
+      padding: 8px 12px;
+      margin-top: 8px;
+    }
+    html[data-bs-theme="dark"] .chat-data-card { background: var(--ink-ivory); }
+    .chat-data-card .row-item {
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem;
+      padding: 2px 0;
+      border-bottom: 1px dotted var(--ink-notepad-line);
+    }
+    .chat-data-card .row-item:last-child { border-bottom: none; }
+    .chat-data-card .row-item .lbl { color: var(--ink-sepia); }
+
+    .chat-footer {
+      padding: 12px 18px;
+      border-top: 2px solid var(--ink-rule);
+      background: color-mix(in srgb, var(--ink-notepad) 90%, var(--ink-sepia) 10%);
+    }
+    .prompt-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .prompt-chip {
+      border: 1px solid var(--ink-rule);
+      border-radius: 1px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-family: "Work Sans", sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink-sepia);
+      transition: all 0.15s;
+    }
+    .prompt-chip:hover {
+      background: var(--ink-black);
+      color: var(--ink-ivory);
+      border-color: var(--ink-black);
+    }
+
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--ink-rule);
+      border-radius: 2px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-family: "Work Sans", sans-serif;
+      background: transparent;
+      color: var(--ink-black);
+      outline: none;
+    }
+    .chat-input::placeholder { color: var(--ink-sepia); font-style: italic; }
+    .chat-input:focus { border-color: var(--ink-red); }
+    .send-btn {
+      width: 38px; height: 38px;
+      border-radius: 2px;
+      border: 1px solid var(--ink-sepia);
+      background: var(--ink-sepia);
+      color: var(--ink-ivory);
+      display: grid; place-items: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+    .send-btn:hover { background: var(--ink-red); border-color: var(--ink-red); }
+
+    /* ── Embed Slots ── */
+    .embed-slot {
+      border: 1px dashed var(--ink-rule);
+      background: color-mix(in srgb, var(--ink-parchment) 50%, transparent);
+      padding: 12px 18px;
+      border-radius: 2px;
+    }
+
+    /* ── Theme Workbench ── */
+    .workbench-panel {
+      border: 1px solid var(--ink-rule);
+      border-radius: 2px;
+      background: var(--ink-card-bg);
+      padding: 16px 20px;
+      margin-top: 1.5rem;
+    }
+    .workbench-panel summary {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--ink-black);
+      list-style: none;
+    }
+    .workbench-panel summary::-webkit-details-marker { display: none; }
+    .workbench-panel summary::before { content: "\25B6  "; font-size: 0.6rem; color: var(--ink-sepia); }
+    .workbench-panel[open] summary::before { content: "\25BC  "; }
+
+    /* ── Animations ── */
+    .fade-story {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: storyAppear 0.5s ease forwards;
+    }
+    @keyframes storyAppear {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Hidden Profile ── */
+    .hidden-profile { display: none !important; }
+
+    /* ── Utilities ── */
+    .text-sepia { color: var(--ink-sepia) !important; }
+    .text-red { color: var(--ink-red) !important; }
+    .text-olive { color: var(--ink-olive) !important; }
+    .fw-serif { font-family: "Cormorant Garamond", serif; }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     TOP BAR
+     ================================================================ -->
+<div class="topbar">
+  <div class="brand-logo">Atlas <span class="accent">Giving</span> OS</div>
+
+  <div class="topbar-search">
+    <i class="bi bi-search" style="font-size:0.8rem;"></i>
+    <span>Search modules, funds, grants...</span>
+  </div>
+
+  <div style="flex:1;"></div>
+
+  <div class="d-flex gap-2 align-items-center flex-wrap">
+    <button class="profile-btn active" onclick="setProfile('community')">Community</button>
+    <button class="profile-btn" onclick="setProfile('private')">Private</button>
+    <button class="profile-btn" onclick="setProfile('single-issue')">Single-Issue</button>
+  </div>
+
+  <button class="topbar-btn" id="modeToggle" title="Toggle light/dark mode"><i class="bi bi-circle-half"></i></button>
+
+  <div class="user-identity">
+    <div class="user-avatar">JD</div>
+    <span class="d-none d-lg-inline">Jane Donovan</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     EMBED SLOT: HEADER
+     ================================================================ -->
+<div style="padding: 0 24px; margin-top: 12px;">
+  <div class="embed-slot motion-rise delay-1">
+    <strong style="font-family:'Cormorant Garamond',serif;">External Header Embed Slot</strong>
+    <div class="small text-sepia" style="margin-top:2px;">Customer website header injected here.</div>
+  </div>
+</div>
+
+<!-- ================================================================
+     MAIN TWO-COLUMN LAYOUT
+     ================================================================ -->
+<div class="portal-columns">
+
+  <!-- ============================================================
+       LEFT PANEL — EDITORIAL MODULE CARDS
+       ============================================================ -->
+  <div class="editorial-panel">
+
+    <!-- ── MASTHEAD ── -->
+    <div class="text-center mb-3 motion-rise delay-1">
+      <div style="font-size:0.65rem; font-weight:500; text-transform:uppercase; letter-spacing:0.2em; color:var(--ink-sepia);">
+        Volume XXIV &middot; Issue 3 &middot; March 2026
+      </div>
+      <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; margin:4px 0 2px; line-height:1.1;">
+        Your Giving Portfolio at a Glance
+      </h1>
+      <div style="font-size:0.78rem; font-style:italic; color:var(--ink-sepia);">
+        A comprehensive view of funds, grants, and stewardship across your organization.
+      </div>
+    </div>
+
+    <hr class="editorial-rule">
+
+    <!-- ── KPI STRIP ── -->
+    <div class="d-flex flex-wrap gap-3 justify-content-center mb-2 motion-rise delay-2">
+      <div class="text-center px-3">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:700; line-height:1.1; color:var(--ink-red);">$2.4M</div>
+        <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-sepia);">Total Assets</div>
+      </div>
+      <div style="width:1px; background:var(--ink-rule); align-self:stretch;"></div>
+      <div class="text-center px-3">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:700; line-height:1.1;">$1.8M</div>
+        <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-sepia);">Grants Disbursed</div>
+      </div>
+      <div style="width:1px; background:var(--ink-rule); align-self:stretch;"></div>
+      <div class="text-center px-3">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:700; line-height:1.1; color:var(--ink-olive);">$340K</div>
+        <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-sepia);">Donations YTD</div>
+      </div>
+      <div style="width:1px; background:var(--ink-rule); align-self:stretch;"></div>
+      <div class="text-center px-3">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:700; line-height:1.1;">847</div>
+        <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-sepia);">Total Grants</div>
+      </div>
+    </div>
+
+    <hr class="editorial-rule">
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: PORTFOLIO & FUNDS
+         ──────────────────────────────────────────────── -->
+    <div class="section-header motion-rise delay-2">Portfolio &amp; Funds</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 1. Dashboard Home -->
+      <div class="story-card fade-story" style="animation-delay:0.1s" data-profiles="community private single-issue">
+        <div class="story-dateline">Updated today &middot; All profiles</div>
+        <div class="story-headline">Dashboard Home</div>
+        <div class="story-body">
+          <span class="stat-val">$2.4M</span> total assets &middot;
+          <span class="stat-val">$1.8M</span> disbursed &middot;
+          <span class="stat-val">$340K</span> donations YTD &middot;
+          <span class="stat-val">847</span> grants made. At-a-glance KPIs with trend sparklines and alerts.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 2. Fund Summary -->
+      <div class="story-card fade-story" style="animation-delay:0.15s" data-profiles="community private single-issue">
+        <div class="story-dateline">Balance as of Feb 28 &middot; All profiles</div>
+        <div class="story-headline">Fund Summary</div>
+        <div class="story-body">
+          Current balance <span class="stat-val">$2,418,600</span>. Spendable allocation approved. Pending distributions under review for next quarter cycle.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 3. Fund Advisor Console -->
+      <div class="story-card fade-story" style="animation-delay:0.2s" data-profiles="community private">
+        <div class="story-dateline">Advisor access &middot; CF / PF</div>
+        <div class="story-headline">Fund Advisor Console</div>
+        <div class="story-body">
+          <span class="stat-val">3</span> active funds under advisory &middot;
+          <span class="stat-val">2</span> delegates with recommendation authority. Manage advisor roles and permissions.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+        </div>
+      </div>
+
+      <!-- 4. Fund Profile -->
+      <div class="story-card fade-story" style="animation-delay:0.25s" data-profiles="community private single-issue">
+        <div class="story-dateline">Configuration &middot; All profiles</div>
+        <div class="story-headline">Fund Profile</div>
+        <div class="story-body">
+          Fund name, purpose statement, anonymity preferences, and contact details. Edit fund identity and visibility settings.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: GRANTMAKING
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <div class="section-header motion-rise delay-3">Grantmaking</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 5. Grant Recommendations -->
+      <div class="story-card fade-story" style="animation-delay:0.3s" data-profiles="community private single-issue">
+        <div class="story-dateline">Q1 2026 &middot; All profiles</div>
+        <div class="story-headline">Grant Recommendations</div>
+        <div class="story-body">
+          <span class="stat-val">23</span> recommendations this quarter totaling <span class="stat-val">$182K</span>. Submit, track status, and manage approval workflow.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 6. Draft Queue -->
+      <div class="story-card urgent fade-story" style="animation-delay:0.35s" data-profiles="community private single-issue">
+        <div class="story-dateline"><i class="bi bi-exclamation-circle-fill text-red" style="font-size:0.6rem;"></i> Action needed &middot; All profiles</div>
+        <div class="story-headline">Draft Queue</div>
+        <div class="story-body">
+          <span class="stat-val">3</span> pending drafts valued at <span class="stat-val">$45K</span> await your review. Complete and submit before the March 15 deadline.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 7. Grant & Gift History -->
+      <div class="story-card fade-story" style="animation-delay:0.4s" data-profiles="community private single-issue">
+        <div class="story-dateline">Full archive &middot; All profiles</div>
+        <div class="story-headline">Grant &amp; Gift History</div>
+        <div class="story-body">
+          <span class="stat-val">847</span> grants and <span class="stat-val">1,204</span> gifts on record. Filter by date, recipient, fund, or category. Export to CSV.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 8. Funding Opportunities -->
+      <div class="story-card fade-story" style="animation-delay:0.45s" data-profiles="community private single-issue">
+        <div class="story-dateline">Curated &middot; All profiles</div>
+        <div class="story-headline">Funding Opportunities</div>
+        <div class="story-body">
+          <span class="stat-val">12</span> active opportunities, <span class="stat-val">3</span> featured by program staff. Discover aligned nonprofits and causes.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: FINANCE & GIVING
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <div class="section-header motion-rise delay-3">Finance &amp; Giving</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 9. Donations & Checkout -->
+      <div class="story-card fade-story" style="animation-delay:0.5s" data-profiles="community private single-issue">
+        <div class="story-dateline">YTD summary &middot; All profiles</div>
+        <div class="story-headline">Donations &amp; Checkout</div>
+        <div class="story-body">
+          <span class="stat-val">$86K</span> contributed across <span class="stat-val">34</span> transactions. One-time and multi-fund checkout with tax receipt generation.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 10. Recurring Giving -->
+      <div class="story-card fade-story" style="animation-delay:0.55s" data-profiles="community private single-issue">
+        <div class="story-dateline">Monthly &middot; All profiles</div>
+        <div class="story-headline">Recurring Giving</div>
+        <div class="story-body">
+          <span class="stat-val">6</span> active recurring gifts totaling <span class="stat-val">$4,200/mo</span>. Manage schedules, payment methods, and allocation splits.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 11. Fund Statements -->
+      <div class="story-card fade-story" style="animation-delay:0.6s" data-profiles="community private">
+        <div class="story-dateline">Quarterly &middot; CF / PF</div>
+        <div class="story-headline">Fund Statements</div>
+        <div class="story-body">
+          <span class="stat-val">3</span> statements available for download. Quarterly activity, contributions, grants, and investment returns.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+        </div>
+      </div>
+
+      <!-- 12. Documents -->
+      <div class="story-card fade-story" style="animation-delay:0.65s" data-profiles="community private single-issue">
+        <div class="story-dateline">Library &middot; All profiles</div>
+        <div class="story-headline">Documents</div>
+        <div class="story-body">
+          <span class="stat-val">48</span> documents on file. Tax letters, agreements, grant letters, policies, and uploaded attachments.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: INTELLIGENCE & IMPACT
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <div class="section-header motion-rise delay-3">Intelligence &amp; Impact</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 13. Analytics Workspace -->
+      <div class="story-card fade-story" style="animation-delay:0.7s" data-profiles="community private single-issue">
+        <div class="story-dateline">Interactive &middot; All profiles</div>
+        <div class="story-headline">Analytics Workspace</div>
+        <div class="story-body">
+          Charts, pivot tables, and drill-through analysis. Giving trends by geography, sector, and time period.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 14. Impact & Outcomes -->
+      <div class="story-card fade-story" style="animation-delay:0.75s" data-profiles="private single-issue">
+        <div class="story-dateline">Goal tracking &middot; PF / SI</div>
+        <div class="story-headline">Impact &amp; Outcomes</div>
+        <div class="story-body">
+          <span class="stat-val">85%</span> of strategic goals on track across <span class="stat-val">12</span> KPIs. Outcome measurement dashboards with grantee reporting.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 15. Endowment & Portfolio -->
+      <div class="story-card fade-story" style="animation-delay:0.8s" data-profiles="community private">
+        <div class="story-dateline">YTD performance &middot; CF / PF</div>
+        <div class="story-headline">Endowment &amp; Portfolio</div>
+        <div class="story-body">
+          Portfolio return <span class="stat-val">+8.4% YTD</span>. Asset allocation, benchmark comparison, and investment policy compliance.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+        </div>
+      </div>
+
+      <!-- 16. Cash-Flow Forecasting -->
+      <div class="story-card fade-story" style="animation-delay:0.85s" data-profiles="private community">
+        <div class="story-dateline">12-month projection &middot; PF / CF</div>
+        <div class="story-headline">Cash-Flow Forecasting</div>
+        <div class="story-body">
+          Projected inflows and outflows with sparkline visualizations. Scenario modeling for grant payout timing.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge community">CF</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: GOVERNANCE
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <div class="section-header motion-rise delay-4">Governance</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 17. Board Governance -->
+      <div class="story-card fade-story" style="animation-delay:0.9s" data-profiles="private">
+        <div class="story-dateline">Board actions &middot; PF only</div>
+        <div class="story-headline">Board Governance</div>
+        <div class="story-body">
+          <span class="stat-val">2</span> votes pending. Conflict-of-interest disclosures, meeting packets, eSign resolutions, and attendance tracking.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge private">PF</span>
+        </div>
+      </div>
+
+      <!-- 18. Grant Pipeline -->
+      <div class="story-card fade-story" style="animation-delay:0.95s" data-profiles="private community">
+        <div class="story-dateline">Pipeline view &middot; PF / CF</div>
+        <div class="story-headline">Grant Pipeline</div>
+        <div class="story-body">
+          LOI intake, application review, committee scoring, and award decision workflow. Kanban and list views available.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge community">CF</span>
+        </div>
+      </div>
+
+      <!-- 19. Due Diligence -->
+      <div class="story-card fade-story" style="animation-delay:1.0s" data-profiles="private community">
+        <div class="story-dateline">Verification &middot; PF / CF</div>
+        <div class="story-headline">Due Diligence</div>
+        <div class="story-body">
+          <span class="stat-val">142</span> grantee profiles, <span class="stat-val">94%</span> verified. IRS determination, OFAC screening, and financial health indicators.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge community">CF</span>
+        </div>
+      </div>
+
+      <!-- 20. Post-Award & Compliance -->
+      <div class="story-card urgent fade-story" style="animation-delay:1.05s" data-profiles="private single-issue">
+        <div class="story-dateline"><i class="bi bi-exclamation-circle-fill text-red" style="font-size:0.6rem;"></i> Reports due &middot; PF / SI</div>
+        <div class="story-headline">Post-Award &amp; Compliance</div>
+        <div class="story-body">
+          <span class="stat-val">8</span> grantee reports due this month. Progress narratives, financial reports, and outcome documentation.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 21. Commitment & Payout -->
+      <div class="story-card fade-story" style="animation-delay:1.1s" data-profiles="private community">
+        <div class="story-dateline">Annual target &middot; PF / CF</div>
+        <div class="story-headline">Commitment &amp; Payout</div>
+        <div class="story-body">
+          <span class="stat-val">$1.2M</span> committed, <span class="stat-val">5.2%</span> payout rate. Multi-year pledge tracking and IRS minimum distribution monitoring.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge community">CF</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: ENGAGEMENT
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <div class="section-header motion-rise delay-4">Engagement</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 22. Campaign Management -->
+      <div class="story-card fade-story" style="animation-delay:1.15s" data-profiles="single-issue">
+        <div class="story-dateline">Active campaigns &middot; SI only</div>
+        <div class="story-headline">Campaign Management</div>
+        <div class="story-body">
+          <span class="stat-val">3</span> active campaigns, <span class="stat-val">$142K</span> raised from <span class="stat-val">284</span> donors. Goal thermometers, peer-to-peer pages, and real-time dashboards.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 23. Event Registration -->
+      <div class="story-card fade-story" style="animation-delay:1.2s" data-profiles="single-issue">
+        <div class="story-dateline">Upcoming &middot; SI only</div>
+        <div class="story-headline">Event Registration</div>
+        <div class="story-body">
+          <span class="stat-val">5</span> upcoming events with <span class="stat-val">340</span> registrations. Ticketing, check-in, and post-event surveys.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 24. Volunteer Management -->
+      <div class="story-card fade-story" style="animation-delay:1.25s" data-profiles="single-issue">
+        <div class="story-dateline">Active roster &middot; SI only</div>
+        <div class="story-headline">Volunteer Management</div>
+        <div class="story-body">
+          <span class="stat-val">89</span> active volunteers. Shift scheduling, hour logging, skill matching, and recognition tracking.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 25. Membership Lifecycle -->
+      <div class="story-card fade-story" style="animation-delay:1.3s" data-profiles="single-issue">
+        <div class="story-dateline">Membership &middot; SI only</div>
+        <div class="story-headline">Membership Lifecycle</div>
+        <div class="story-body">
+          <span class="stat-val">1,240</span> members across 4 tiers. Renewal automation, upgrade prompts, and lapsed re-engagement workflows.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: COMMUNITY & NEW
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <div class="section-header motion-rise delay-4">Community &amp; New</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 26. Fund Opening Wizard -->
+      <div class="story-card fade-story" style="animation-delay:1.35s" data-profiles="community">
+        <div class="story-dateline">Digital onboarding &middot; CF only</div>
+        <div class="story-headline">Fund Opening Wizard</div>
+        <div class="story-body">
+          Step-by-step digital setup: fund type selection, agreement signing, initial contribution, and advisor designation.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+        </div>
+      </div>
+
+      <!-- 27. Opportunity Marketplace -->
+      <div class="story-card fade-story" style="animation-delay:1.4s" data-profiles="community">
+        <div class="story-dateline">Personalized &middot; CF only</div>
+        <div class="story-headline">Opportunity Marketplace</div>
+        <div class="story-body">
+          <span class="stat-val">24</span> curated opportunities matched to your giving interests. Community needs, project spotlights, and collaborative funds.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         SECTION: OPERATIONS
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <div class="section-header motion-rise delay-5">Operations</div>
+    <div class="story-grid" style="margin-top:14px;">
+
+      <!-- 28. Task Inbox -->
+      <div class="story-card urgent fade-story" style="animation-delay:1.45s" data-profiles="community private">
+        <div class="story-dateline"><i class="bi bi-exclamation-circle-fill text-red" style="font-size:0.6rem;"></i> Overdue &middot; CF / PF</div>
+        <div class="story-headline">Task Inbox</div>
+        <div class="story-body">
+          <span class="stat-val">7</span> open tasks, <span class="stat-val">2</span> overdue. Signature requests, review items, and approval actions.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+        </div>
+      </div>
+
+      <!-- 29. Messaging Center -->
+      <div class="story-card fade-story" style="animation-delay:1.5s" data-profiles="community private single-issue">
+        <div class="story-dateline">Inbox &middot; All profiles</div>
+        <div class="story-headline">Messaging Center</div>
+        <div class="story-body">
+          <span class="stat-val">4</span> unread messages. Secure communication with foundation staff, grantees, and advisors.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 30. Notifications Engine -->
+      <div class="story-card fade-story" style="animation-delay:1.55s" data-profiles="community private single-issue">
+        <div class="story-dateline">Rules &middot; All profiles</div>
+        <div class="story-headline">Notifications Engine</div>
+        <div class="story-body">
+          Configurable alert rules for fund activity, grant status changes, compliance deadlines, and portfolio thresholds.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 31. Commenting & Collaboration -->
+      <div class="story-card fade-story" style="animation-delay:1.6s" data-profiles="community private">
+        <div class="story-dateline">Teamwork &middot; CF / PF</div>
+        <div class="story-headline">Commenting &amp; Collaboration</div>
+        <div class="story-body">
+          @mentions, threaded comments on grants and documents, and activity feeds. Real-time collaboration with co-advisors.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+        </div>
+      </div>
+
+      <!-- 32. Admin Studio -->
+      <div class="story-card fade-story" style="animation-delay:1.65s" data-profiles="community private single-issue">
+        <div class="story-dateline">Settings &middot; All profiles</div>
+        <div class="story-headline">Admin Studio</div>
+        <div class="story-body">
+          <span class="stat-val">5</span> sub-modules: User management, role configuration, branding, workflow builder, and audit log.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 33. Integration Hub -->
+      <div class="story-card fade-story" style="animation-delay:1.7s" data-profiles="community private single-issue">
+        <div class="story-dateline">Connections &middot; All profiles</div>
+        <div class="story-headline">Integration Hub</div>
+        <div class="story-body">
+          <span class="stat-val">4</span> active integrations. Accounting sync, CRM connectors, payment gateways, and API webhooks.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+          <span class="profile-badge single-issue">SI</span>
+        </div>
+      </div>
+
+      <!-- 34. Mobile Companion -->
+      <div class="story-card fade-story" style="animation-delay:1.75s" data-profiles="community private">
+        <div class="story-dateline">Preview &middot; CF / PF</div>
+        <div class="story-headline">Mobile Companion</div>
+        <div class="story-body">
+          <em>Coming soon.</em> Native mobile app for fund balances, quick recommendations, document scanning, and push notifications.
+        </div>
+        <div class="story-badges">
+          <span class="profile-badge community">CF</span>
+          <span class="profile-badge private">PF</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────
+         THEME WORKBENCH
+         ──────────────────────────────────────────────── -->
+    <hr class="editorial-rule">
+    <details class="workbench-panel motion-rise delay-6">
+      <summary>Theme Workbench</summary>
+      <p class="small text-sepia mt-2 mb-3">Adjust visual tokens. Changes apply instantly and can be exported as JSON.</p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <label class="form-label small" style="font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;">Preset</label>
+          <select id="thPreset" class="form-select form-select-sm" style="border-radius:2px; font-size:0.82rem;">
+            <option value="atlas">Atlas</option>
+            <option value="forest">Forest</option>
+            <option value="sunset">Sunset</option>
+            <option value="ocean">Ocean</option>
+            <option value="mono">Mono</option>
+          </select>
+        </div>
+        <div class="col-6">
+          <label class="form-label small" style="font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;">Radius</label>
+          <input type="range" id="thRadius" class="form-range" min="0" max="2" step="0.05" value="0.25">
+        </div>
+      </div>
+
+      <div class="row g-2 mb-2">
+        <div class="col-4">
+          <label class="form-label small" style="font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;">Primary</label>
+          <input type="color" id="thPrimary" class="form-control form-control-sm form-control-color" value="#c0392b">
+        </div>
+        <div class="col-4">
+          <label class="form-label small" style="font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;">Secondary</label>
+          <input type="color" id="thSecondary" class="form-control form-control-sm form-control-color" value="#8b7355">
+        </div>
+        <div class="col-4">
+          <label class="form-label small" style="font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;">Accent</label>
+          <input type="color" id="thAccent" class="form-control form-control-sm form-control-color" value="#5a6340">
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mb-2">
+        <button class="btn btn-sm flex-fill" id="thExport" style="background:var(--ink-sepia); color:var(--ink-ivory); border-radius:2px; font-size:0.78rem; font-weight:500;">Export</button>
+        <button class="btn btn-sm btn-outline-secondary flex-fill" id="thImport" style="border-radius:2px; font-size:0.78rem; font-weight:500;">Import</button>
+      </div>
+      <textarea id="thOutput" class="form-control form-control-sm" rows="3" style="font-size:0.72rem; border-radius:2px; font-family:monospace;" placeholder="Theme JSON..."></textarea>
+    </details>
+
+    <!-- ── FOOTER EMBED SLOT ── -->
+    <div class="embed-slot mt-4 mb-3 motion-rise delay-6">
+      <strong style="font-family:'Cormorant Garamond',serif;">External Footer Embed Slot</strong>
+      <div class="small text-sepia" style="margin-top:2px;">Customer website footer injected here.</div>
+    </div>
+
+  </div><!-- /editorial-panel -->
+
+  <!-- ============================================================
+       RIGHT PANEL — ATLAS CORRESPONDENT (AI CHAT)
+       ============================================================ -->
+  <div class="chat-panel-wrapper">
+    <div class="chat-panel">
+
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="quill-icon"><i class="bi bi-pen"></i></div>
+        <div>
+          <div class="chat-header-title">Atlas Correspondent</div>
+          <div class="chat-header-sub">Your giving intelligence assistant</div>
+        </div>
+      </div>
+
+      <!-- Chat Body -->
+      <div class="chat-body" id="chatBody">
+
+        <!-- Bot greeting -->
+        <div class="msg msg-bot">
+          <div class="bot-icon"><i class="bi bi-pen" style="font-size:0.55rem;"></i></div>
+          <div>
+            <div class="bubble">
+              Good morning, Jane. I am your Atlas Correspondent. I can look up fund balances, check grant statuses, surface upcoming compliance deadlines, and draft recommendations on your behalf. How may I assist you today?
+            </div>
+            <div class="msg-time">Today, 9:00 AM</div>
+          </div>
+        </div>
+
+        <!-- User message 1 -->
+        <div class="msg msg-user">
+          <div>
+            <div class="bubble">What is my current spendable balance?</div>
+            <div class="msg-time text-end">9:04 AM</div>
+          </div>
+        </div>
+
+        <!-- Bot response with data card -->
+        <div class="msg msg-bot">
+          <div class="bot-icon"><i class="bi bi-pen" style="font-size:0.55rem;"></i></div>
+          <div>
+            <div class="bubble">
+              Here is the current status of your <strong>Johnson Family Fund</strong>:
+              <div class="chat-data-card">
+                <div class="row-item"><span class="lbl">Fund Balance</span><span style="font-weight:600;">$2,418,600</span></div>
+                <div class="row-item"><span class="lbl">Spendable</span><span style="font-weight:600; color:var(--ink-olive);">$341,200</span></div>
+                <div class="row-item"><span class="lbl">Pending Grants</span><span style="font-weight:600; color:var(--ink-red);">$45,000</span></div>
+                <div class="row-item"><span class="lbl">YTD Distributions</span><span>$156,000 (8 grants)</span></div>
+              </div>
+              Your spendable balance of <strong>$341,200</strong> is available for new grant recommendations.
+            </div>
+            <div class="msg-time">9:04 AM</div>
+          </div>
+        </div>
+
+        <!-- User message 2 -->
+        <div class="msg msg-user">
+          <div>
+            <div class="bubble">Show me the grant pipeline status.</div>
+            <div class="msg-time text-end">9:08 AM</div>
+          </div>
+        </div>
+
+        <!-- Bot response with pipeline -->
+        <div class="msg msg-bot">
+          <div class="bot-icon"><i class="bi bi-pen" style="font-size:0.55rem;"></i></div>
+          <div>
+            <div class="bubble">
+              Your active grant pipeline has <strong>23 recommendations</strong> this quarter:
+              <div class="chat-data-card">
+                <div class="row-item"><span class="lbl">Draft</span><span style="font-weight:600;">3 ($45K)</span></div>
+                <div class="row-item"><span class="lbl">Under Review</span><span style="font-weight:600;">5 ($62K)</span></div>
+                <div class="row-item"><span class="lbl">Approved</span><span style="font-weight:600; color:var(--ink-olive);">12 ($58K)</span></div>
+                <div class="row-item"><span class="lbl">Disbursed</span><span>3 ($17K)</span></div>
+              </div>
+              Note: 3 drafts in your queue require attention before the March 15 deadline.
+            </div>
+            <div class="msg-time">9:08 AM</div>
+          </div>
+        </div>
+
+        <!-- User message 3 -->
+        <div class="msg msg-user">
+          <div>
+            <div class="bubble">Are there any compliance deadlines coming up?</div>
+            <div class="msg-time text-end">9:12 AM</div>
+          </div>
+        </div>
+
+        <!-- Bot response -->
+        <div class="msg msg-bot">
+          <div class="bot-icon"><i class="bi bi-pen" style="font-size:0.55rem;"></i></div>
+          <div>
+            <div class="bubble">
+              Yes, there are <strong>3 upcoming deadlines</strong> that require attention:
+              <div class="chat-data-card">
+                <div class="row-item"><span class="lbl" style="color:var(--ink-red);">Mar 15</span><span>Draft queue submission cutoff</span></div>
+                <div class="row-item"><span class="lbl" style="color:var(--ink-red);">Mar 31</span><span>Q1 grantee progress reports (8 due)</span></div>
+                <div class="row-item"><span class="lbl">Apr 15</span><span>Annual fund statement review</span></div>
+              </div>
+              Shall I send you calendar reminders for these?
+            </div>
+            <div class="msg-time">9:12 AM</div>
+          </div>
+        </div>
+
+      </div><!-- /chat-body -->
+
+      <!-- Chat Footer -->
+      <div class="chat-footer">
+        <div class="prompt-chips">
+          <span class="prompt-chip">What's my spendable balance?</span>
+          <span class="prompt-chip">Show grant pipeline status</span>
+          <span class="prompt-chip">Upcoming compliance deadlines</span>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" type="text" placeholder="Ask the Correspondent...">
+          <button class="send-btn"><i class="bi bi-send"></i></button>
+        </div>
+      </div>
+
+    </div><!-- /chat-panel -->
+  </div><!-- /chat-panel-wrapper -->
+
+</div><!-- /portal-columns -->
+
+<!-- ── Chat FAB (mobile only) ── -->
+<button class="chat-fab" id="chatFab" title="Open Atlas Correspondent">
+  <i class="bi bi-pen"></i>
+</button>
+
+<!-- ================================================================
+     SCRIPTS
+     ================================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/atlas-theme.js"></script>
+<script>
+(function() {
+
+  /* ── Profile Switcher ── */
+  var currentProfile = 'community';
+
+  function setProfile(profile) {
+    currentProfile = profile;
+    // Toggle active class on buttons
+    document.querySelectorAll('.profile-btn').forEach(function(btn) {
+      var btnProfile = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+      btn.classList.toggle('active', btnProfile === profile);
+    });
+    // Show/hide story cards
+    document.querySelectorAll('.story-card[data-profiles]').forEach(function(card) {
+      var profiles = (card.getAttribute('data-profiles') || '').split(' ');
+      if (profiles.indexOf(profile) !== -1) {
+        card.classList.remove('hidden-profile');
+      } else {
+        card.classList.add('hidden-profile');
+      }
+    });
+  }
+  window.setProfile = setProfile;
+  setProfile('community');
+
+  /* ── Mobile Chat Toggle ── */
+  var chatFab = document.getElementById('chatFab');
+  var chatWrapper = document.querySelector('.chat-panel-wrapper');
+  if (chatFab && chatWrapper) {
+    chatFab.addEventListener('click', function() {
+      chatWrapper.classList.toggle('mobile-open');
+      var icon = chatFab.querySelector('i');
+      if (chatWrapper.classList.contains('mobile-open')) {
+        icon.className = 'bi bi-x-lg';
+      } else {
+        icon.className = 'bi bi-pen';
+      }
+    });
+  }
+
+  /* ── Theme Workbench ── */
+  AtlasTheme.bindThemeWorkbench({
+    defaults: {
+      primary: '#c0392b',
+      secondary: '#8b7355',
+      accent: '#5a6340',
+      radius: '0.25rem',
+      headerBgLight: '#faf8f3',
+      footerBgLight: '#f0ead6',
+      mode: 'light'
+    },
+    ids: {
+      primary: 'thPrimary',
+      secondary: 'thSecondary',
+      accent: 'thAccent',
+      radius: 'thRadius',
+      modeToggle: 'modeToggle',
+      preset: 'thPreset',
+      exportBtn: 'thExport',
+      importBtn: 'thImport',
+      output: 'thOutput'
+    },
+    presets: {
+      atlas:  { primary: '#c0392b', secondary: '#8b7355', accent: '#5a6340', radius: '0.25rem' },
+      forest: { primary: '#2d6a4f', secondary: '#52796f', accent: '#95d5b2', radius: '0.25rem' },
+      sunset: { primary: '#e76f51', secondary: '#264653', accent: '#e9c46a', radius: '0.5rem' },
+      ocean:  { primary: '#023e8a', secondary: '#0077b6', accent: '#00b4d8', radius: '0.25rem' },
+      mono:   { primary: '#212529', secondary: '#6c757d', accent: '#adb5bd', radius: '0.15rem' }
+    }
+  });
+
+  /* ── Scroll chat to bottom ── */
+  var chatBody = document.getElementById('chatBody');
+  if (chatBody) {
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+})();
+</script>
+</body>
+</html>

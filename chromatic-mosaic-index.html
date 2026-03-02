@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chromatic Mosaic — Design Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    :root {
+      --mod-core: #4f46e5;
+      --mod-finance: #0d9488;
+      --mod-governance: #b45309;
+      --mod-engage: #be123c;
+      --mod-admin: #6d28d9;
+      --mod-intel: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #f5f3ef;
+      background-image: radial-gradient(circle, #d5d0c8 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh; margin: 0;
+    }
+    html[data-bs-theme="dark"] body {
+      background-color: #0f0f0f;
+      background-image: radial-gradient(circle, #222 1px, transparent 1px);
+    }
+    h1,h2,h3,h4,h5,.brand { font-family: "Sora", sans-serif; }
+
+    /* Header */
+    .gallery-header {
+      padding: 40px 20px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .gallery-header h1 {
+      font-size: 2.2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--mod-core), var(--mod-intel), var(--mod-finance));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .gallery-header p {
+      color: var(--shell-muted); font-size: .92rem; max-width: 600px; margin: 0 auto;
+    }
+    .back-link {
+      position: absolute; left: 20px; top: 40px;
+      font-size: .82rem; font-weight: 500; color: var(--shell-muted);
+      text-decoration: none; display: flex; align-items: center; gap: 4px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--mod-core); }
+    .mode-btn {
+      position: absolute; right: 20px; top: 40px;
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--shell-border); background: var(--shell-surface);
+      display: grid; place-items: center; cursor: pointer;
+      color: var(--shell-muted); font-size: 1.05rem; transition: all .15s;
+    }
+    .mode-btn:hover { border-color: var(--mod-core); color: var(--mod-core); }
+
+    /* Gallery Grid */
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px; padding: 0 20px 40px; max-width: 1200px; margin: 0 auto;
+    }
+    .gallery-card {
+      border-radius: 16px; background: var(--shell-surface);
+      overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      transition: transform .3s cubic-bezier(.4,0,.2,1), box-shadow .3s;
+      text-decoration: none; color: inherit; display: flex; flex-direction: column;
+      opacity: 0; transform: translateY(20px); animation: cardIn .5s ease forwards;
+    }
+    .gallery-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+    .gallery-card:nth-child(1) { animation-delay: .05s; }
+    .gallery-card:nth-child(2) { animation-delay: .10s; }
+    .gallery-card:nth-child(3) { animation-delay: .15s; }
+    .gallery-card:nth-child(4) { animation-delay: .20s; }
+    .gallery-card:nth-child(5) { animation-delay: .25s; }
+    .gallery-card:nth-child(6) { animation-delay: .30s; }
+    .gallery-card:nth-child(7) { animation-delay: .35s; }
+    .gallery-card:nth-child(8) { animation-delay: .40s; }
+    .gallery-card:nth-child(9) { animation-delay: .45s; }
+
+    /* Section divider */
+    .section-divider {
+      grid-column: 1 / -1; text-align: center; padding: 24px 0 8px;
+      opacity: 0; transform: translateY(20px); animation: cardIn .5s ease forwards;
+    }
+    .section-divider h3 {
+      font-family: "Sora", sans-serif; font-size: .88rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--shell-muted);
+    }
+    .section-divider p { font-size: .82rem; color: var(--shell-muted); margin: 4px 0 0; }
+
+    .card-accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent-from, var(--mod-core)), var(--accent-to, var(--mod-intel)));
+    }
+    .card-body-inner { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+    .card-number {
+      font-family: "Sora", sans-serif; font-size: .68rem; font-weight: 700;
+      color: var(--shell-muted); letter-spacing: .08em; margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: "Sora", sans-serif; font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 6px; line-height: 1.3;
+    }
+    .card-desc { font-size: .82rem; color: var(--shell-muted); margin-bottom: 14px; line-height: 1.5; flex: 1; }
+
+    .card-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+    .meta-tag {
+      font-size: .68rem; font-weight: 600; padding: 3px 10px;
+      border-radius: 999px; font-family: "Sora", sans-serif;
+    }
+    .meta-nav { background: rgba(79,70,229,.1); color: var(--mod-core); }
+    .meta-audience { background: rgba(13,148,136,.1); color: var(--mod-finance); }
+    .meta-feature { background: rgba(180,83,9,.1); color: var(--mod-governance); }
+
+    .card-cta {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .8rem; font-weight: 600; color: var(--mod-core);
+      margin-top: 14px; font-family: "Sora", sans-serif;
+    }
+    .card-cta i { transition: transform .2s; }
+    .gallery-card:hover .card-cta i { transform: translateX(4px); }
+
+    /* Origin card */
+    .origin-card {
+      border-radius: 16px; padding: 24px 28px;
+      background: linear-gradient(135deg, var(--mod-core), color-mix(in srgb, var(--mod-intel) 60%, var(--mod-core)));
+      color: #fff; text-align: center;
+      opacity: 0; transform: translateY(20px); animation: cardIn .5s ease forwards;
+      margin: 0 20px 20px; max-width: 1160px; margin-left: auto; margin-right: auto;
+      position: relative; overflow: hidden;
+    }
+    .origin-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+    }
+    .origin-card * { position: relative; z-index: 1; }
+    .origin-card h3 { font-family: "Sora", sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .origin-card p { font-size: .84rem; opacity: .85; margin: 0; }
+    .origin-card a { color: rgba(255,255,255,.9); text-decoration: underline; font-weight: 600; }
+
+    @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 767px) {
+      .gallery { grid-template-columns: 1fr; padding: 0 12px 24px; }
+      .gallery-header h1 { font-size: 1.5rem; }
+      .back-link { position: static; margin-bottom: 12px; }
+      .mode-btn { position: static; }
+      .gallery-header { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="gallery-header">
+  <a href="./index.html" class="back-link"><i class="bi bi-arrow-left"></i> All Mockups</a>
+  <button class="mode-btn" id="modeToggle" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+  <h1>Chromatic Mosaic Gallery</h1>
+  <p>Eight variations of the Chromatic Mosaic design system &mdash; navigation explorations and profile-specific portals for different user audiences.</p>
+</div>
+
+<div class="origin-card">
+  <h3>Based on Mockup #17 — Chromatic Mosaic Portal</h3>
+  <p>The original design featuring Sora + DM Sans typography, color-coded module cards, dot-grid background, and 12-column CSS Grid mosaic. <a href="./17-card-mosaic-portal.html">View Original &rarr;</a></p>
+</div>
+
+<div class="gallery">
+
+  <!-- Section: Navigation Explorations -->
+  <div class="section-divider" style="animation-delay:.02s">
+    <h3>Navigation Explorations</h3>
+    <p>Five layout patterns testing horizontal, vertical, and switchable navigation.</p>
+  </div>
+
+  <!-- 21 -->
+  <a href="./21-ribbon-nav-mosaic.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-core);--accent-to:var(--mod-finance)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 21</div>
+      <div class="card-title">Ribbon Nav Mosaic</div>
+      <div class="card-desc">Two-level horizontal navigation with animated sliding tab indicator and category-filtered module pills. Designed for first-time users who want all options visible at once.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-layout-text-window"></i> Horizontal</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-person"></i> Beginner</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-funnel"></i> Category Filter</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+  <!-- 22 -->
+  <a href="./22-sidebar-command-mosaic.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-admin);--accent-to:var(--mod-core)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 22</div>
+      <div class="card-title">Sidebar Command Mosaic</div>
+      <div class="card-desc">Collapsible vertical sidebar (260px to 56px icon rail) with grouped navigation sections, badge counts, and command palette. Built for daily operators who need quick access.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-layout-sidebar"></i> Vertical</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-lightning"></i> Power User</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-command"></i> Cmd+K</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+  <!-- 23 -->
+  <a href="./23-switchable-layout-mosaic.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-intel);--accent-to:var(--mod-finance)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 23</div>
+      <div class="card-title">Switchable Layout Mosaic</div>
+      <div class="card-desc">Toggle between horizontal ribbon and vertical sidebar via a layout control. User preference persists in localStorage. The best of both worlds in a single interface.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-arrow-left-right"></i> Switchable</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-people"></i> Universal</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-gear"></i> Configurable</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+  <!-- 24 -->
+  <a href="./24-staff-operations-hub.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-governance);--accent-to:var(--mod-admin)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 24</div>
+      <div class="card-title">Staff Operations Hub</div>
+      <div class="card-desc">Staff-focused view with always-expanded sidebar, attention-lane priority cards, enhanced governance modules, and operational KPI hero. Built for program officers running the foundation day-to-day.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-layout-sidebar"></i> Vertical</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-briefcase"></i> Staff</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-exclamation-triangle"></i> Priority Lane</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+  <!-- 25 -->
+  <a href="./25-board-governance-portal.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-governance);--accent-to:var(--mod-finance)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 25</div>
+      <div class="card-title">Board Governance Portal</div>
+      <div class="card-desc">Curated board-member view with simplified 5-tab navigation, meeting agenda, voting dashboard with tally bars, and larger typography for tablet readability. Only ~15 modules for focused governance.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-layout-text-window"></i> Horizontal</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-bank2"></i> Board</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-hand-thumbs-up"></i> Voting</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+  <!-- Section: Profile-Specific Portals -->
+  <div class="section-divider" style="animation-delay:.32s">
+    <h3>Profile-Specific Portals</h3>
+    <p>Curated home pages with 5-8 cards, fund switcher, quick links, and self-guiding UI.</p>
+  </div>
+
+  <!-- 26 -->
+  <a href="./26-community-foundation-portal.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-core);--accent-to:var(--mod-finance)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 26</div>
+      <div class="card-title">Community Foundation Portal</div>
+      <div class="card-desc">Donor self-service portal with prominent fund switcher, quick links bar, and curated home page. Fund advisors manage multiple funds, make grants, and browse opportunities.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-wallet2"></i> Fund Switcher</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-person-heart"></i> Donors</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-lightning"></i> Quick Links</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+  <!-- 27 -->
+  <a href="./27-private-foundation-portal.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-governance);--accent-to:var(--mod-admin)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 27</div>
+      <div class="card-title">Private Foundation Portal</div>
+      <div class="card-desc">Staff operations hub with grant pipeline, task inbox, board governance summary, and financial overview. Built for program officers managing foundation operations day-to-day.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-layout-sidebar"></i> Sidebar Default</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-briefcase"></i> Staff</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-funnel"></i> Pipeline</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+  <!-- 28 -->
+  <a href="./28-board-reporting-portal.html" class="gallery-card">
+    <div class="card-accent" style="--accent-from:var(--mod-governance);--accent-to:var(--mod-intel)"></div>
+    <div class="card-body-inner">
+      <div class="card-number">MOCKUP 28</div>
+      <div class="card-title">Board Members Portal</div>
+      <div class="card-desc">Governance-focused portal with voting dashboard, meeting agenda, board packets, and resolution tracking. Five-tab navigation designed for trustees who attend meetings and cast votes.</div>
+      <div class="card-meta">
+        <span class="meta-tag meta-nav"><i class="bi bi-layout-text-window"></i> 5-Tab Ribbon</span>
+        <span class="meta-tag meta-audience"><i class="bi bi-bank2"></i> Trustees</span>
+        <span class="meta-tag meta-feature"><i class="bi bi-hand-thumbs-up"></i> Voting</span>
+      </div>
+      <div class="card-cta">Open Mockup <i class="bi bi-arrow-right"></i></div>
+    </div>
+  </a>
+
+</div>
+
+<script src="./assets/atlas-theme.js"></script>
+<script>
+  document.getElementById('modeToggle').addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-bs-theme');
+    AtlasTheme.applyMode(current === 'dark' ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>

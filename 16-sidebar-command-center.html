@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 — Art Deco Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/atlas-theme.css" rel="stylesheet">
+  <style>
+    :root {
+      --deco-navy: #0a1628;
+      --deco-gold: #c9a84c;
+      --deco-cream: #f5f0e8;
+      --deco-warm-gray: #8a8578;
+      --deco-dark-surface: #12203a;
+      --deco-gold-dim: rgba(201,168,76,0.15);
+      --deco-gold-glow: rgba(201,168,76,0.25);
+      --deco-border: rgba(201,168,76,0.2);
+    }
+
+    body {
+      font-family: "Raleway", sans-serif;
+      font-weight: 400;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--deco-cream);
+      color: var(--deco-navy);
+    }
+
+    [data-bs-theme="dark"] body,
+    [data-bs-theme="dark"] {
+      --deco-cream: #0a1628;
+      background: var(--deco-navy);
+      color: var(--deco-cream);
+    }
+
+    h1, h2, h3, h4, h5, .brand-display, .deco-heading {
+      font-family: "Poiret One", cursive;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .hidden-profile { display: none !important; }
+
+    /* ============================================================
+       DIAGONAL CROSSHATCH PATTERN (for dark surfaces)
+       ============================================================ */
+    .crosshatch-bg {
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(201,168,76,0.03) 10px,
+          rgba(201,168,76,0.03) 11px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 10px,
+          rgba(201,168,76,0.03) 10px,
+          rgba(201,168,76,0.03) 11px
+        );
+    }
+
+    /* ============================================================
+       GOLD GEOMETRIC DIVIDERS
+       ============================================================ */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1rem 0;
+      color: var(--deco-gold);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--deco-gold), transparent);
+    }
+    .gold-divider .diamond {
+      width: 6px; height: 6px;
+      background: var(--deco-gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       ART DECO CORNER ACCENTS ON CARDS
+       ============================================================ */
+    .deco-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .deco-card::before,
+    .deco-card::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--deco-gold);
+      border-style: solid;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .deco-card::before {
+      top: 0; left: 0;
+      border-width: 2px 0 0 2px;
+    }
+    .deco-card::after {
+      bottom: 0; right: 0;
+      border-width: 0 2px 2px 0;
+    }
+
+    /* ============================================================
+       SIDEBAR
+       ============================================================ */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: 260px; z-index: 100;
+      background: var(--deco-navy);
+      border-right: 2px solid var(--deco-gold);
+      display: flex; flex-direction: column;
+      transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    [data-bs-theme="light"] .sidebar {
+      background: var(--deco-navy);
+      color: var(--deco-cream);
+    }
+    [data-bs-theme="dark"] .sidebar {
+      background: #080e1c;
+    }
+
+    .sidebar.collapsed { width: 56px; }
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .sidebar-section-title,
+    .sidebar.collapsed .sidebar-header .brand-text,
+    .sidebar.collapsed .sidebar-user-name,
+    .sidebar.collapsed .cmd-text,
+    .sidebar.collapsed .cmd-kbd,
+    .sidebar.collapsed .nav-badge { display: none; }
+    .sidebar.collapsed .cmd-palette { justify-content: center; padding: 0.5rem; }
+    .sidebar.collapsed .sidebar-user { justify-content: center; }
+    .sidebar.collapsed .sidebar-header { justify-content: center; }
+
+    .sidebar-header {
+      padding: 1rem 1rem 0.75rem;
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .sidebar-header .brand-icon {
+      width: 28px; height: 28px;
+      background: var(--deco-gold);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-header .brand-icon i { color: var(--deco-navy); font-size: 0.75rem; }
+    .sidebar-header .brand-text {
+      font-family: "Poiret One", cursive;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--deco-gold);
+    }
+
+    .cmd-palette {
+      margin: 0.6rem 0.75rem;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 0.4rem;
+      background: rgba(201,168,76,0.05);
+      display: flex; align-items: center; gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--deco-warm-gray);
+      transition: border-color 0.2s;
+    }
+    .cmd-palette:hover { border-color: var(--deco-gold); }
+    .cmd-text { flex: 1; }
+    .cmd-kbd {
+      font-size: 0.65rem;
+      background: rgba(201,168,76,0.15);
+      border-radius: 0.2rem;
+      padding: 0.1rem 0.3rem;
+      color: var(--deco-gold);
+    }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 0.5rem 0; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 2px; }
+
+    .sidebar-section-title {
+      font-family: "Raleway", sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--deco-gold);
+      padding: 0.85rem 1rem 0.3rem;
+      opacity: 0.7;
+    }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.4rem 1rem;
+      margin: 0.05rem 0.5rem;
+      border-radius: 0;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.7);
+      transition: all 0.15s;
+      font-weight: 400;
+    }
+    .sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 0.55rem;
+      margin: 0.05rem 0.2rem;
+      border-left: none;
+    }
+    .nav-item:hover {
+      background: rgba(201,168,76,0.08);
+      color: var(--deco-cream);
+    }
+    .nav-item.active {
+      border-left-color: var(--deco-gold);
+      background: rgba(201,168,76,0.12);
+      color: var(--deco-gold);
+      font-weight: 600;
+    }
+    .sidebar.collapsed .nav-item.active {
+      border-left: none;
+      background: rgba(201,168,76,0.15);
+    }
+    .nav-item i {
+      font-size: 1rem;
+      width: 1.2rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .nav-badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      background: var(--deco-gold);
+      color: var(--deco-navy);
+      border-radius: 99px;
+      padding: 0.1rem 0.4rem;
+      margin-left: auto;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(201,168,76,0.25);
+      padding: 0.5rem;
+    }
+    .sidebar-user {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.8rem;
+    }
+    .sidebar-avatar {
+      width: 2rem; height: 2rem;
+      flex-shrink: 0;
+      background: var(--deco-gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--deco-navy);
+      font-weight: 700;
+      font-size: 0.7rem;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+    .sidebar-user-name { color: var(--deco-cream); }
+    .sidebar-user-name .role { font-size: 0.68rem; color: var(--deco-warm-gray); }
+
+    .collapse-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; padding: 0.3rem;
+      border: none; background: transparent;
+      color: var(--deco-warm-gray);
+      cursor: pointer; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .collapse-btn:hover { color: var(--deco-gold); }
+
+    /* ============================================================
+       MAIN CONTENT
+       ============================================================ */
+    .main {
+      margin-left: 260px;
+      transition: margin-left 0.3s cubic-bezier(0.4,0,0.2,1);
+      min-height: 100vh;
+    }
+    .sidebar.collapsed ~ .main { margin-left: 56px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      padding: 0.65rem 1.5rem;
+      background: rgba(245,240,232,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--deco-gold);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    [data-bs-theme="dark"] .topbar {
+      background: rgba(10,22,40,0.9);
+      border-bottom-color: var(--deco-gold);
+    }
+
+    .topbar .page-title {
+      font-family: "Poiret One", cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      margin: 0;
+      color: var(--deco-navy);
+    }
+    [data-bs-theme="dark"] .topbar .page-title { color: var(--deco-gold); }
+
+    .profile-switcher .btn {
+      font-family: "Raleway", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--deco-border);
+      background: transparent;
+      color: var(--deco-warm-gray);
+      padding: 0.3rem 0.65rem;
+      transition: all 0.2s;
+    }
+    .profile-switcher .btn:hover {
+      border-color: var(--deco-gold);
+      color: var(--deco-gold);
+    }
+    .profile-switcher .btn.active {
+      background: var(--deco-gold);
+      border-color: var(--deco-gold);
+      color: var(--deco-navy);
+    }
+
+    .mode-toggle-btn {
+      border: 1px solid var(--deco-border);
+      background: transparent;
+      color: var(--deco-warm-gray);
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 0.25rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .mode-toggle-btn:hover {
+      border-color: var(--deco-gold);
+      color: var(--deco-gold);
+    }
+
+    .content-area { padding: 1.25rem 1.5rem 2rem; }
+
+    /* ============================================================
+       EMBED SLOTS
+       ============================================================ */
+    .embed-slot {
+      border: 2px dashed var(--deco-border);
+      border-radius: 0.25rem;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      color: var(--deco-warm-gray);
+      font-size: 0.8rem;
+      background: rgba(201,168,76,0.03);
+    }
+
+    /* ============================================================
+       MODULE CARDS
+       ============================================================ */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .mod-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--deco-border);
+      border-top: 3px solid var(--deco-gold);
+      border-radius: 0.25rem;
+      background: #fff;
+      padding: 1.1rem 1.1rem 0.9rem;
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+      opacity: 0;
+      animation: cardEntrance 0.5s ease forwards;
+    }
+    [data-bs-theme="dark"] .mod-card {
+      background: var(--deco-dark-surface);
+      border-color: rgba(201,168,76,0.2);
+    }
+    .mod-card:hover {
+      box-shadow: 0 8px 28px rgba(201,168,76,0.15);
+      transform: translateY(-3px);
+    }
+
+    /* Art deco corner accents */
+    .mod-card::before,
+    .mod-card::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--deco-gold);
+      border-style: solid;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .mod-card::before {
+      top: 4px; left: 4px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+    .mod-card::after {
+      bottom: 4px; right: 4px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    .mod-icon {
+      width: 2.2rem; height: 2.2rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--deco-gold-dim);
+      color: var(--deco-gold);
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);
+    }
+    .mod-card h6 {
+      font-family: "Poiret One", cursive;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+      letter-spacing: 0.03em;
+      color: var(--deco-navy);
+    }
+    [data-bs-theme="dark"] .mod-card h6 { color: var(--deco-gold); }
+    .mod-card .desc {
+      font-size: 0.75rem;
+      color: var(--deco-warm-gray);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .mod-card .stats {
+      margin-top: 0.55rem;
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .mod-card .stat-pill {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--deco-gold);
+      background: var(--deco-gold-dim);
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.15rem;
+      letter-spacing: 0.02em;
+    }
+    .mod-card .profile-badges {
+      margin-top: 0.5rem;
+      display: flex; gap: 0.25rem;
+    }
+    .profile-badge {
+      font-size: 0.55rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.1rem 0.35rem;
+      border: 1px solid var(--deco-border);
+      border-radius: 0.15rem;
+      color: var(--deco-warm-gray);
+    }
+
+    /* Staggered entrance animation */
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mod-card:nth-child(1)  { animation-delay: 0.05s; }
+    .mod-card:nth-child(2)  { animation-delay: 0.1s; }
+    .mod-card:nth-child(3)  { animation-delay: 0.15s; }
+    .mod-card:nth-child(4)  { animation-delay: 0.2s; }
+    .mod-card:nth-child(5)  { animation-delay: 0.25s; }
+    .mod-card:nth-child(6)  { animation-delay: 0.3s; }
+    .mod-card:nth-child(7)  { animation-delay: 0.35s; }
+    .mod-card:nth-child(8)  { animation-delay: 0.4s; }
+    .mod-card:nth-child(9)  { animation-delay: 0.45s; }
+    .mod-card:nth-child(10) { animation-delay: 0.5s; }
+    .mod-card:nth-child(11) { animation-delay: 0.55s; }
+    .mod-card:nth-child(12) { animation-delay: 0.6s; }
+    .mod-card:nth-child(13) { animation-delay: 0.65s; }
+    .mod-card:nth-child(14) { animation-delay: 0.7s; }
+    .mod-card:nth-child(15) { animation-delay: 0.75s; }
+    .mod-card:nth-child(16) { animation-delay: 0.8s; }
+    .mod-card:nth-child(17) { animation-delay: 0.85s; }
+    .mod-card:nth-child(18) { animation-delay: 0.9s; }
+    .mod-card:nth-child(19) { animation-delay: 0.95s; }
+    .mod-card:nth-child(20) { animation-delay: 1.0s; }
+    .mod-card:nth-child(21) { animation-delay: 1.05s; }
+    .mod-card:nth-child(22) { animation-delay: 1.1s; }
+    .mod-card:nth-child(23) { animation-delay: 1.15s; }
+    .mod-card:nth-child(24) { animation-delay: 1.2s; }
+    .mod-card:nth-child(25) { animation-delay: 1.25s; }
+    .mod-card:nth-child(26) { animation-delay: 1.3s; }
+    .mod-card:nth-child(27) { animation-delay: 1.35s; }
+    .mod-card:nth-child(28) { animation-delay: 1.4s; }
+    .mod-card:nth-child(29) { animation-delay: 1.45s; }
+    .mod-card:nth-child(30) { animation-delay: 1.5s; }
+    .mod-card:nth-child(31) { animation-delay: 1.55s; }
+    .mod-card:nth-child(32) { animation-delay: 1.6s; }
+    .mod-card:nth-child(33) { animation-delay: 1.65s; }
+    .mod-card:nth-child(34) { animation-delay: 1.7s; }
+
+    /* ============================================================
+       COMMAND PALETTE MODAL
+       ============================================================ */
+    .cmd-modal-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(10,22,40,0.6);
+      backdrop-filter: blur(4px);
+      display: none; align-items: flex-start; justify-content: center;
+      padding-top: 15vh;
+    }
+    .cmd-modal-overlay.open { display: flex; }
+    .cmd-modal {
+      width: 520px; max-width: 90vw;
+      background: #fff;
+      border: 2px solid var(--deco-gold);
+      border-radius: 0.4rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    [data-bs-theme="dark"] .cmd-modal {
+      background: var(--deco-dark-surface);
+    }
+    .cmd-modal-input {
+      width: 100%; border: none; outline: none;
+      padding: 0.85rem 1.1rem;
+      font-family: "Raleway", sans-serif;
+      font-size: 0.9rem;
+      background: transparent;
+      color: var(--deco-navy);
+      border-bottom: 1px solid var(--deco-border);
+    }
+    [data-bs-theme="dark"] .cmd-modal-input { color: var(--deco-cream); }
+    .cmd-modal-input::placeholder { color: var(--deco-warm-gray); }
+    .cmd-modal-results {
+      max-height: 320px; overflow-y: auto;
+      padding: 0.5rem;
+    }
+    .cmd-result-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--deco-warm-gray);
+      transition: background 0.12s;
+    }
+    .cmd-result-item:hover, .cmd-result-item.selected {
+      background: var(--deco-gold-dim);
+      color: var(--deco-navy);
+    }
+    [data-bs-theme="dark"] .cmd-result-item:hover,
+    [data-bs-theme="dark"] .cmd-result-item.selected {
+      color: var(--deco-gold);
+    }
+    .cmd-result-item i { width: 1.2rem; text-align: center; color: var(--deco-gold); }
+
+    /* ============================================================
+       THEME WORKBENCH
+       ============================================================ */
+    .workbench-section {
+      border: 1px solid var(--deco-border);
+      border-top: 3px solid var(--deco-gold);
+      border-radius: 0.25rem;
+      background: #fff;
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    [data-bs-theme="dark"] .workbench-section {
+      background: var(--deco-dark-surface);
+    }
+    .workbench-section .wb-title {
+      font-family: "Poiret One", cursive;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      color: var(--deco-gold);
+    }
+    .workbench-section label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--deco-warm-gray);
+    }
+    .workbench-section .form-control,
+    .workbench-section .form-select {
+      font-size: 0.8rem;
+      border-color: var(--deco-border);
+    }
+    .workbench-section .form-control:focus,
+    .workbench-section .form-select:focus {
+      border-color: var(--deco-gold);
+      box-shadow: 0 0 0 2px var(--deco-gold-dim);
+    }
+    .workbench-section .btn-sm {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    .mobile-hamburger { display: none; }
+
+    @media (max-width: 991.98px) {
+      .sidebar { left: -260px; }
+      .sidebar.mobile-open { left: 0; }
+      .sidebar.collapsed { left: -56px; }
+      .sidebar.collapsed.mobile-open { left: 0; }
+      .main { margin-left: 0 !important; }
+      .mobile-hamburger { display: flex; }
+      .mobile-overlay {
+        position: fixed; inset: 0; z-index: 90;
+        background: rgba(10,22,40,0.5); display: none;
+      }
+      .mobile-overlay.show { display: block; }
+      .module-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 767.98px) {
+      .module-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 0.5rem 0.75rem; flex-wrap: wrap; }
+      .content-area { padding: 1rem 0.75rem; }
+      .profile-switcher { order: 10; width: 100%; }
+      .profile-switcher .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- Command Palette Modal -->
+<div class="cmd-modal-overlay" id="cmdOverlay">
+  <div class="cmd-modal">
+    <input type="text" class="cmd-modal-input" id="cmdInput" placeholder="Search modules, funds, grantees..." autocomplete="off">
+    <div class="cmd-modal-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<aside class="sidebar crosshatch-bg" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand-icon"><i class="bi bi-gem"></i></div>
+    <span class="brand-text">Atlas Giving OS</span>
+  </div>
+
+  <div class="cmd-palette" id="cmdPaletteBtn" title="Search everything (Cmd+K)">
+    <i class="bi bi-search"></i>
+    <span class="cmd-text">Search...</span>
+    <span class="cmd-kbd nav-label">&#8984;K</span>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav">
+    <!-- CORE -->
+    <div class="sidebar-section-title">Core</div>
+    <div class="nav-item active" data-nav="dashboard"><i class="bi bi-grid-1x2"></i><span class="nav-label">Dashboard</span></div>
+    <div class="nav-item" data-nav="fund-summary"><i class="bi bi-bank2"></i><span class="nav-label">Fund Summary</span></div>
+    <div class="nav-item" data-nav="grant-rec"><i class="bi bi-hand-thumbs-up"></i><span class="nav-label">Grant Recommendations</span></div>
+    <div class="nav-item" data-nav="draft-queue"><i class="bi bi-pencil-square"></i><span class="nav-label">Draft Queue</span><span class="nav-badge nav-label">3</span></div>
+    <div class="nav-item" data-nav="history"><i class="bi bi-clock-history"></i><span class="nav-label">Grant &amp; Gift History</span></div>
+
+    <!-- FINANCE -->
+    <div class="sidebar-section-title">Finance</div>
+    <div class="nav-item" data-nav="donations"><i class="bi bi-cash-stack"></i><span class="nav-label">Donations &amp; Checkout</span></div>
+    <div class="nav-item" data-nav="recurring"><i class="bi bi-arrow-repeat"></i><span class="nav-label">Recurring Giving</span></div>
+    <div class="nav-item" data-nav="statements"><i class="bi bi-file-earmark-text"></i><span class="nav-label">Fund Statements</span></div>
+    <div class="nav-item" data-nav="documents"><i class="bi bi-folder2-open"></i><span class="nav-label">Documents</span></div>
+    <div class="nav-item" data-nav="fund-profile"><i class="bi bi-person-badge"></i><span class="nav-label">Fund Profile</span></div>
+
+    <!-- INTELLIGENCE -->
+    <div class="sidebar-section-title">Intelligence</div>
+    <div class="nav-item" data-nav="analytics"><i class="bi bi-bar-chart-line"></i><span class="nav-label">Analytics Workspace</span></div>
+    <div class="nav-item" data-nav="opportunities"><i class="bi bi-lightbulb"></i><span class="nav-label">Funding Opportunities</span></div>
+    <div class="nav-item" data-nav="impact"><i class="bi bi-bullseye"></i><span class="nav-label">Impact &amp; Outcomes</span></div>
+    <div class="nav-item" data-nav="endowment"><i class="bi bi-graph-up-arrow"></i><span class="nav-label">Endowment &amp; Portfolio</span></div>
+
+    <!-- GOVERNANCE -->
+    <div class="sidebar-section-title sidebar-governance" data-profiles="private community">Governance</div>
+    <div class="nav-item sidebar-governance" data-profiles="private community" data-nav="board"><i class="bi bi-briefcase"></i><span class="nav-label">Board Governance</span></div>
+    <div class="nav-item sidebar-governance" data-profiles="private community" data-nav="pipeline"><i class="bi bi-funnel"></i><span class="nav-label">Grant Pipeline</span></div>
+    <div class="nav-item sidebar-governance" data-profiles="private community" data-nav="due-diligence"><i class="bi bi-shield-check"></i><span class="nav-label">Due Diligence</span></div>
+    <div class="nav-item sidebar-governance" data-profiles="private community" data-nav="post-award"><i class="bi bi-clipboard2-check"></i><span class="nav-label">Post-Award &amp; Compliance</span></div>
+    <div class="nav-item sidebar-governance" data-profiles="private community" data-nav="commitment"><i class="bi bi-cash-coin"></i><span class="nav-label">Commitment &amp; Payout</span></div>
+    <div class="nav-item sidebar-governance" data-profiles="private community" data-nav="cashflow"><i class="bi bi-activity"></i><span class="nav-label">Cash-Flow Forecasting</span></div>
+
+    <!-- ENGAGE -->
+    <div class="sidebar-section-title sidebar-engage" data-profiles="single-issue">Engage</div>
+    <div class="nav-item sidebar-engage" data-profiles="single-issue" data-nav="campaigns"><i class="bi bi-megaphone"></i><span class="nav-label">Campaigns</span></div>
+    <div class="nav-item sidebar-engage" data-profiles="single-issue" data-nav="events"><i class="bi bi-calendar-event"></i><span class="nav-label">Events</span></div>
+    <div class="nav-item sidebar-engage" data-profiles="single-issue" data-nav="volunteers"><i class="bi bi-people"></i><span class="nav-label">Volunteers</span></div>
+    <div class="nav-item sidebar-engage" data-profiles="single-issue" data-nav="membership"><i class="bi bi-person-vcard"></i><span class="nav-label">Membership</span></div>
+
+    <!-- OPERATIONS -->
+    <div class="sidebar-section-title">Operations</div>
+    <div class="nav-item" data-nav="tasks"><i class="bi bi-inbox"></i><span class="nav-label">Task Inbox</span></div>
+    <div class="nav-item" data-nav="messaging"><i class="bi bi-chat-dots"></i><span class="nav-label">Messaging Center</span></div>
+    <div class="nav-item" data-nav="notifications"><i class="bi bi-bell"></i><span class="nav-label">Notifications</span></div>
+    <div class="nav-item" data-nav="collab"><i class="bi bi-chat-square-text"></i><span class="nav-label">Commenting &amp; Collaboration</span></div>
+
+    <!-- ADMIN -->
+    <div class="sidebar-section-title">Admin</div>
+    <div class="nav-item" data-nav="admin"><i class="bi bi-sliders2"></i><span class="nav-label">Admin Studio</span></div>
+    <div class="nav-item" data-nav="integrations"><i class="bi bi-plug"></i><span class="nav-label">Integration Hub</span></div>
+    <div class="nav-item" data-nav="mobile"><i class="bi bi-phone"></i><span class="nav-label">Mobile Companion</span></div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">JD</div>
+      <div class="sidebar-user-name">
+        <div style="font-weight:600;font-size:0.8rem;">Jane Doe</div>
+        <div class="role">Fund Advisor</div>
+      </div>
+    </div>
+    <button class="collapse-btn mt-1" id="collapseBtn" title="Toggle sidebar">
+      <i class="bi bi-chevron-bar-left" id="collapseIcon"></i>
+    </button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<div class="main" id="mainContent">
+
+  <!-- Tenant Header Embed Slot -->
+  <div class="embed-slot mx-3 mt-3">
+    <i class="bi bi-code-square me-1"></i>
+    <strong>Tenant Header Embed Slot</strong>
+    <div class="small mt-1" style="color:var(--deco-warm-gray);">Customer website header/navigation injected here.</div>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <button class="btn btn-sm mobile-hamburger" id="hamburgerBtn" style="border:1px solid var(--deco-border);color:var(--deco-warm-gray);">
+      <i class="bi bi-list"></i>
+    </button>
+    <h1 class="page-title me-auto">Atlas Giving OS</h1>
+
+    <!-- Profile Switcher -->
+    <div class="profile-switcher btn-group" role="group">
+      <button type="button" class="btn active" data-profile="community">Community</button>
+      <button type="button" class="btn" data-profile="private">Private</button>
+      <button type="button" class="btn" data-profile="single-issue">Single-Issue</button>
+    </div>
+
+    <!-- Light/Dark Toggle -->
+    <button id="modeToggle" class="mode-toggle-btn" title="Toggle light/dark mode">
+      <i class="bi bi-moon-stars"></i>
+    </button>
+  </div>
+
+  <div class="content-area">
+
+    <!-- ============================================================
+         DASHBOARD HOME (KPI Bar)
+         ============================================================ -->
+    <div class="mod-card deco-card" data-profiles="community private single-issue" style="border-top:3px solid var(--deco-gold);margin-bottom:1rem;animation-delay:0s;">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <div class="mod-icon"><i class="bi bi-grid-1x2"></i></div>
+        <div>
+          <h6 class="mb-0" style="font-size:1.05rem;">Welcome back, Jane</h6>
+          <p class="desc mb-0">Your giving portfolio at a glance</p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div style="font-size:0.68rem;color:var(--deco-warm-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">Total Balance</div>
+          <div style="font-family:'Poiret One',cursive;font-size:1.5rem;color:var(--deco-gold);">$2.4M</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div style="font-size:0.68rem;color:var(--deco-warm-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">Spendable</div>
+          <div style="font-family:'Poiret One',cursive;font-size:1.5rem;">$1.8M</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div style="font-size:0.68rem;color:var(--deco-warm-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">Pending</div>
+          <div style="font-family:'Poiret One',cursive;font-size:1.5rem;">$340K</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div style="font-size:0.68rem;color:var(--deco-warm-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">Lifetime Grants</div>
+          <div style="font-family:'Poiret One',cursive;font-size:1.5rem;">847</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold Divider -->
+    <div class="gold-divider"><div class="diamond"></div> Module Cards <div class="diamond"></div></div>
+
+    <!-- ============================================================
+         MODULE GRID
+         ============================================================ -->
+    <div class="module-grid" id="moduleGrid">
+
+      <!-- 2. Fund Summary -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-bank2"></i></div>
+        <h6>Fund Summary</h6>
+        <p class="desc">Comprehensive view of fund balances, spendable amounts, and distribution history.</p>
+        <div class="stats">
+          <span class="stat-pill">$2,418,600 Balance</span>
+          <span class="stat-pill">$1.8M Spendable</span>
+          <span class="stat-pill">$340K Pending</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 3. Fund Advisor Console -->
+      <div class="mod-card" data-profiles="community private">
+        <div class="mod-icon"><i class="bi bi-person-workspace"></i></div>
+        <h6>Fund Advisor Console</h6>
+        <p class="desc">Multi-fund selector, balance snapshots, delegate management, and fund-level alerts.</p>
+        <div class="stats">
+          <span class="stat-pill">3 Funds</span>
+          <span class="stat-pill">2 Delegates</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span></div>
+      </div>
+
+      <!-- 4. Grant Recommendations -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-hand-thumbs-up"></i></div>
+        <h6>Grant Recommendations</h6>
+        <p class="desc">Submit, track, and manage grant recommendations with status trail and attachments.</p>
+        <div class="stats">
+          <span class="stat-pill">23 This Quarter</span>
+          <span class="stat-pill">$182K Recommended</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 5. Draft Queue -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-pencil-square"></i></div>
+        <h6>Draft Queue</h6>
+        <p class="desc">In-progress recommendations awaiting review or completion before submission.</p>
+        <div class="stats">
+          <span class="stat-pill">3 Pending</span>
+          <span class="stat-pill">$45K Value</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 6. Grant & Gift History -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-clock-history"></i></div>
+        <h6>Grant &amp; Gift History</h6>
+        <p class="desc">Complete historical record of all grants and gifts with search, filters, and mini chart.</p>
+        <div class="stats">
+          <span class="stat-pill">847 Grants</span>
+          <span class="stat-pill">1,204 Gifts</span>
+          <span class="stat-pill">
+            <svg width="48" height="14" viewBox="0 0 48 14" style="vertical-align:middle;">
+              <rect x="0" y="8" width="6" height="6" fill="currentColor" opacity="0.4"/>
+              <rect x="8" y="4" width="6" height="10" fill="currentColor" opacity="0.5"/>
+              <rect x="16" y="6" width="6" height="8" fill="currentColor" opacity="0.6"/>
+              <rect x="24" y="2" width="6" height="12" fill="currentColor" opacity="0.7"/>
+              <rect x="32" y="5" width="6" height="9" fill="currentColor" opacity="0.8"/>
+              <rect x="40" y="0" width="6" height="14" fill="currentColor"/>
+            </svg>
+          </span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 7. Fund Statements -->
+      <div class="mod-card" data-profiles="community private">
+        <div class="mod-icon"><i class="bi bi-file-earmark-text"></i></div>
+        <h6>Fund Statements</h6>
+        <p class="desc">Download quarterly and annual fund statements with PDF generation and XLSX export.</p>
+        <div class="stats">
+          <span class="stat-pill">3 Downloadable</span>
+          <span class="stat-pill">Q4 2025 Ready</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span></div>
+      </div>
+
+      <!-- 8. Documents -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-folder2-open"></i></div>
+        <h6>Documents</h6>
+        <p class="desc">Centralized document vault for agreements, tax letters, and compliance records.</p>
+        <div class="stats">
+          <span class="stat-pill">48 Total</span>
+          <span class="stat-pill">12 Fund-Specific</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 9. Funding Opportunities -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-lightbulb"></i></div>
+        <h6>Funding Opportunities</h6>
+        <p class="desc">Curated opportunities matched to your giving interests and fund focus areas.</p>
+        <div class="stats">
+          <span class="stat-pill">12 Active</span>
+          <span class="stat-pill">3 Featured</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 10. Analytics Workspace -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-bar-chart-line"></i></div>
+        <h6>Analytics Workspace</h6>
+        <p class="desc">Interactive dashboards with multiple chart types, saved views, and exportable reports.</p>
+        <div class="stats">
+          <span class="stat-pill">6 Chart Types</span>
+          <span class="stat-pill">14 Saved Views</span>
+          <span class="stat-pill">
+            <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:middle;">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="27.1 37.7" stroke-dashoffset="0" transform="rotate(-90 8 8)"/>
+            </svg>
+            72%
+          </span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 11. Donations & Checkout -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-cash-stack"></i></div>
+        <h6>Donations &amp; Checkout</h6>
+        <p class="desc">One-time and recurring donation checkout with payment processing and receipts.</p>
+        <div class="stats">
+          <span class="stat-pill">$86K This Year</span>
+          <span class="stat-pill">34 Transactions</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 12. Recurring Giving -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-arrow-repeat"></i></div>
+        <h6>Recurring Giving</h6>
+        <p class="desc">Manage scheduled recurring donations with retry logic and payment method updates.</p>
+        <div class="stats">
+          <span class="stat-pill">6 Active</span>
+          <span class="stat-pill">1 Retry</span>
+          <span class="stat-pill">$4,200/mo</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 13. Fund Profile -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-person-badge"></i></div>
+        <h6>Fund Profile</h6>
+        <p class="desc">Manage fund name, purpose statement, anonymity settings, and advisor preferences.</p>
+        <div class="stats">
+          <span class="stat-pill">Name Set</span>
+          <span class="stat-pill">Anonymity: Off</span>
+          <span class="stat-pill"><i class="bi bi-pencil"></i> Edit</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 14. Board Governance -->
+      <div class="mod-card" data-profiles="private">
+        <div class="mod-icon"><i class="bi bi-briefcase"></i></div>
+        <h6>Board Governance</h6>
+        <p class="desc">Meeting packets, board votes, conflict-of-interest reviews, and eSignature workflows.</p>
+        <div class="stats">
+          <span class="stat-pill">2 Pending Votes</span>
+          <span class="stat-pill">1 COI Review</span>
+          <span class="stat-pill">5 Packets</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Private</span></div>
+      </div>
+
+      <!-- 15. Grant Pipeline -->
+      <div class="mod-card" data-profiles="private community">
+        <div class="mod-icon"><i class="bi bi-funnel"></i></div>
+        <h6>Grant Pipeline</h6>
+        <p class="desc">Visual pipeline from LOI through application, review, and approval stages.</p>
+        <div class="stats" style="flex-direction:column;gap:0.3rem;">
+          <div style="display:flex;gap:2px;width:100%;height:8px;border-radius:2px;overflow:hidden;">
+            <div style="flex:2;background:var(--deco-gold);opacity:0.4;" title="LOI"></div>
+            <div style="flex:3;background:var(--deco-gold);opacity:0.6;" title="Application"></div>
+            <div style="flex:2;background:var(--deco-gold);opacity:0.8;" title="Review"></div>
+            <div style="flex:1;background:var(--deco-gold);" title="Approved"></div>
+          </div>
+          <div style="display:flex;gap:0.4rem;">
+            <span class="stat-pill">LOI</span>
+            <span class="stat-pill">Application</span>
+            <span class="stat-pill">Review</span>
+            <span class="stat-pill">Approved</span>
+          </div>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Private</span><span class="profile-badge">Community</span></div>
+      </div>
+
+      <!-- 16. Post-Award & Compliance -->
+      <div class="mod-card" data-profiles="private single-issue">
+        <div class="mod-icon"><i class="bi bi-clipboard2-check"></i></div>
+        <h6>Post-Award &amp; Compliance</h6>
+        <p class="desc">Track grantee reporting deadlines, compliance checklists, and expenditure verification.</p>
+        <div class="stats">
+          <span class="stat-pill">8 Reports Due</span>
+          <span class="stat-pill" style="background:rgba(220,53,69,0.15);color:#dc3545;">2 Overdue</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 17. Due Diligence -->
+      <div class="mod-card" data-profiles="private community">
+        <div class="mod-icon"><i class="bi bi-shield-check"></i></div>
+        <h6>Due Diligence</h6>
+        <p class="desc">Automated grantee vetting, IRS status verification, and risk scoring profiles.</p>
+        <div class="stats">
+          <span class="stat-pill">142 Profiles</span>
+          <span class="stat-pill">94% Verified</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Private</span><span class="profile-badge">Community</span></div>
+      </div>
+
+      <!-- 18. Commitment & Payout -->
+      <div class="mod-card" data-profiles="private community">
+        <div class="mod-icon"><i class="bi bi-cash-coin"></i></div>
+        <h6>Commitment &amp; Payout</h6>
+        <p class="desc">Multi-year pledge tracking, payout rate monitoring, and distribution scheduling.</p>
+        <div class="stats">
+          <span class="stat-pill">$1.2M Committed</span>
+          <span class="stat-pill">5.2% Payout Rate</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Private</span><span class="profile-badge">Community</span></div>
+      </div>
+
+      <!-- 19. Cash-Flow Forecasting -->
+      <div class="mod-card" data-profiles="private community">
+        <div class="mod-icon"><i class="bi bi-activity"></i></div>
+        <h6>Cash-Flow Forecasting</h6>
+        <p class="desc">Projected inflows and outflows with scenario modeling and risk indicators.</p>
+        <div class="stats">
+          <span class="stat-pill">
+            <svg width="60" height="14" viewBox="0 0 60 14" style="vertical-align:middle;">
+              <polyline points="0,12 10,8 20,10 30,4 40,6 50,2 60,5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Sparkline
+          </span>
+          <span class="stat-pill" style="background:rgba(25,135,84,0.15);color:#198754;">No Risk</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Private</span><span class="profile-badge">Community</span></div>
+      </div>
+
+      <!-- 20. Endowment & Portfolio -->
+      <div class="mod-card" data-profiles="community private">
+        <div class="mod-icon"><i class="bi bi-graph-up-arrow"></i></div>
+        <h6>Endowment &amp; Portfolio</h6>
+        <p class="desc">Investment performance tracking, benchmark comparisons, and asset allocation views.</p>
+        <div class="stats">
+          <span class="stat-pill">+8.4% YTD</span>
+          <span class="stat-pill">+7.1% Benchmark</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span></div>
+      </div>
+
+      <!-- 21. Impact & Outcomes -->
+      <div class="mod-card" data-profiles="private single-issue">
+        <div class="mod-icon"><i class="bi bi-bullseye"></i></div>
+        <h6>Impact &amp; Outcomes</h6>
+        <p class="desc">Goal progress tracking, KPI dashboards, and outcome measurement frameworks.</p>
+        <div class="stats">
+          <span class="stat-pill">
+            <svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:middle;">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="32.0 37.7" stroke-dashoffset="0" transform="rotate(-90 8 8)"/>
+            </svg>
+            85% Goal Progress
+          </span>
+          <span class="stat-pill">12 KPIs</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 22. Fund Opening Wizard -->
+      <div class="mod-card" data-profiles="community">
+        <div class="mod-icon"><i class="bi bi-magic"></i></div>
+        <h6>Fund Opening Wizard</h6>
+        <p class="desc">Guided 3-step process to establish a new fund with document generation.</p>
+        <div class="stats">
+          <span class="stat-pill"><i class="bi bi-check-circle"></i> Step 1</span>
+          <span class="stat-pill"><i class="bi bi-check-circle"></i> Step 2</span>
+          <span class="stat-pill"><i class="bi bi-circle"></i> Step 3</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span></div>
+      </div>
+
+      <!-- 23. Opportunity Marketplace -->
+      <div class="mod-card" data-profiles="community">
+        <div class="mod-icon"><i class="bi bi-shop-window"></i></div>
+        <h6>Opportunity Marketplace</h6>
+        <p class="desc">Browse curated giving opportunities personalized to your interests and fund focus.</p>
+        <div class="stats">
+          <span class="stat-pill">24 For You</span>
+          <span class="stat-pill">8 Trending</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span></div>
+      </div>
+
+      <!-- 24. Campaign Management -->
+      <div class="mod-card" data-profiles="single-issue">
+        <div class="mod-icon"><i class="bi bi-megaphone"></i></div>
+        <h6>Campaign Management</h6>
+        <p class="desc">Create and manage fundraising campaigns with donor tracking and thermometer goals.</p>
+        <div class="stats">
+          <span class="stat-pill">3 Active</span>
+          <span class="stat-pill">$142K Raised</span>
+          <span class="stat-pill">284 Donors</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 25. Event Registration -->
+      <div class="mod-card" data-profiles="single-issue">
+        <div class="mod-icon"><i class="bi bi-calendar-event"></i></div>
+        <h6>Event Registration</h6>
+        <p class="desc">Upcoming event listings, ticket management, and attendee registration tracking.</p>
+        <div class="stats">
+          <span class="stat-pill">5 Upcoming</span>
+          <span class="stat-pill">340 Registrations</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 26. Volunteer Management -->
+      <div class="mod-card" data-profiles="single-issue">
+        <div class="mod-icon"><i class="bi bi-people"></i></div>
+        <h6>Volunteer Management</h6>
+        <p class="desc">Shift scheduling, volunteer profiles, hour tracking, and coordination tools.</p>
+        <div class="stats">
+          <span class="stat-pill">89 Volunteers</span>
+          <span class="stat-pill">12 Open Shifts</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 27. Membership Lifecycle -->
+      <div class="mod-card" data-profiles="single-issue">
+        <div class="mod-icon"><i class="bi bi-person-vcard"></i></div>
+        <h6>Membership Lifecycle</h6>
+        <p class="desc">Member onboarding, renewal tracking, tier management, and lapsed member outreach.</p>
+        <div class="stats">
+          <span class="stat-pill">1,240 Members</span>
+          <span class="stat-pill">92% Renewal</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 28. Task Inbox -->
+      <div class="mod-card" data-profiles="community private">
+        <div class="mod-icon"><i class="bi bi-inbox"></i></div>
+        <h6>Task Inbox</h6>
+        <p class="desc">Centralized task management with priority sorting, deadlines, and assignment tracking.</p>
+        <div class="stats">
+          <span class="stat-pill">7 Open</span>
+          <span class="stat-pill" style="background:rgba(220,53,69,0.15);color:#dc3545;">2 Overdue</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span></div>
+      </div>
+
+      <!-- 29. Messaging Center -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-chat-dots"></i></div>
+        <h6>Messaging Center</h6>
+        <p class="desc">Secure messaging with foundation staff, announcements, and conversation threads.</p>
+        <div class="stats">
+          <span class="stat-pill">4 Unread</span>
+          <span class="stat-pill">1 Announcement</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 30. Notifications Engine -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-bell"></i></div>
+        <h6>Notifications Engine</h6>
+        <p class="desc">Configurable notification rules for grants, deadlines, and portfolio changes.</p>
+        <div class="stats">
+          <span class="stat-pill">3 Notification Rules</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 31. Commenting & Collaboration -->
+      <div class="mod-card" data-profiles="community private">
+        <div class="mod-icon"><i class="bi bi-chat-square-text"></i></div>
+        <h6>Commenting &amp; Collaboration</h6>
+        <p class="desc">Threaded comments, @mentions, and collaborative notes on grants and documents.</p>
+        <div class="stats">
+          <span class="stat-pill">Recent @mentions</span>
+          <span class="stat-pill">3 Threads Active</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span></div>
+      </div>
+
+      <!-- 32. Admin Studio -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-sliders2"></i></div>
+        <h6>Admin Studio</h6>
+        <p class="desc">Comprehensive administration hub for platform configuration and management.</p>
+        <div class="stats">
+          <span class="stat-pill">Workflow Designer</span>
+          <span class="stat-pill">Form Builder</span>
+          <span class="stat-pill">Permissions</span>
+        </div>
+        <div style="display:flex;gap:0.3rem;margin-top:0.3rem;">
+          <span class="stat-pill">Branding</span>
+          <span class="stat-pill">Feature Flags</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 33. Integration Hub -->
+      <div class="mod-card" data-profiles="community private single-issue">
+        <div class="mod-icon"><i class="bi bi-plug"></i></div>
+        <h6>Integration Hub</h6>
+        <p class="desc">Connect external systems and configure API integrations and webhook endpoints.</p>
+        <div class="stats">
+          <span class="stat-pill">Stripe</span>
+          <span class="stat-pill">SharePoint</span>
+          <span class="stat-pill">CRM</span>
+          <span class="stat-pill">Webhooks</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span><span class="profile-badge">Single-Issue</span></div>
+      </div>
+
+      <!-- 34. Mobile Companion -->
+      <div class="mod-card" data-profiles="community private">
+        <div class="mod-icon"><i class="bi bi-phone"></i></div>
+        <h6>Mobile Companion</h6>
+        <p class="desc">Native mobile experience for on-the-go fund management and grant approvals.</p>
+        <div class="stats">
+          <span class="stat-pill" style="background:rgba(13,110,253,0.12);color:#0d6efd;">Coming Soon</span>
+        </div>
+        <div class="profile-badges"><span class="profile-badge">Community</span><span class="profile-badge">Private</span></div>
+      </div>
+
+    </div><!-- /module-grid -->
+
+    <!-- ============================================================
+         THEME WORKBENCH
+         ============================================================ -->
+    <div class="gold-divider"><div class="diamond"></div> Theme Workbench <div class="diamond"></div></div>
+
+    <div class="workbench-section" id="themeWorkbench">
+      <div class="d-flex align-items-center justify-content-between mb-1">
+        <h5 class="wb-title mb-0">Theme Workbench</h5>
+        <button class="btn btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#workbenchBody" aria-expanded="false" style="color:var(--deco-gold);border:1px solid var(--deco-border);">
+          <i class="bi bi-chevron-down"></i>
+        </button>
+      </div>
+      <p style="font-size:0.72rem;color:var(--deco-warm-gray);margin-bottom:0;">Token-driven theming. Changes apply live via CSS custom properties.</p>
+
+      <div class="collapse" id="workbenchBody">
+        <div class="row g-3 mt-2">
+          <div class="col-md-4 col-6">
+            <label class="form-label">Preset</label>
+            <select id="thPreset" class="form-select form-select-sm">
+              <option value="atlas">Atlas Default</option>
+              <option value="forest">Forest</option>
+              <option value="sunset">Sunset</option>
+              <option value="ocean">Ocean Deep</option>
+              <option value="mono">Monochrome</option>
+            </select>
+          </div>
+          <div class="col-md-2 col-6">
+            <label class="form-label">Primary</label>
+            <input type="color" id="thPrimary" class="form-control form-control-sm form-control-color" value="#c9a84c">
+          </div>
+          <div class="col-md-2 col-6">
+            <label class="form-label">Secondary</label>
+            <input type="color" id="thSecondary" class="form-control form-control-sm form-control-color" value="#8a8578">
+          </div>
+          <div class="col-md-2 col-6">
+            <label class="form-label">Accent</label>
+            <input type="color" id="thAccent" class="form-control form-control-sm form-control-color" value="#0a1628">
+          </div>
+          <div class="col-md-2 col-6">
+            <label class="form-label">Radius <span style="font-family:monospace;font-size:0.7rem;" id="thRadiusVal">0.5rem</span></label>
+            <input type="range" id="thRadius" class="form-range" min="0" max="2" step="0.1" value="0.5">
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-sm flex-fill" id="thExport" style="background:var(--deco-gold);color:var(--deco-navy);font-weight:600;">Export JSON</button>
+          <button class="btn btn-sm btn-outline-secondary flex-fill" id="thImport">Import</button>
+        </div>
+        <textarea id="thOutput" class="form-control form-control-sm mt-2" rows="3" placeholder="Theme JSON..." style="font-family:monospace;font-size:0.72rem;"></textarea>
+      </div>
+    </div>
+
+    <!-- Tenant Footer Embed Slot -->
+    <div class="embed-slot mt-4">
+      <i class="bi bi-code-square me-1"></i>
+      <strong>Tenant Footer Embed Slot</strong>
+      <div class="small mt-1" style="color:var(--deco-warm-gray);">Customer website footer injected here.</div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /main -->
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/atlas-theme.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  /* ----------------------------------------------------------
+     Profile Switcher
+     ---------------------------------------------------------- */
+  let currentProfile = 'community';
+
+  function setProfile(profile) {
+    currentProfile = profile;
+
+    // Update button states
+    document.querySelectorAll('.profile-switcher .btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.profile === profile);
+    });
+
+    // Show/hide cards in module grid
+    document.querySelectorAll('#moduleGrid .mod-card[data-profiles]').forEach(card => {
+      const allowed = (card.dataset.profiles || '').split(' ');
+      card.classList.toggle('hidden-profile', !allowed.includes(profile));
+    });
+
+    // Show/hide dashboard KPI card
+    document.querySelectorAll('.content-area > .mod-card[data-profiles]').forEach(card => {
+      const allowed = (card.dataset.profiles || '').split(' ');
+      card.classList.toggle('hidden-profile', !allowed.includes(profile));
+    });
+
+    // Show/hide sidebar governance and engage sections
+    document.querySelectorAll('.sidebar-governance').forEach(el => {
+      const allowed = (el.dataset.profiles || '').split(' ');
+      el.classList.toggle('hidden-profile', !allowed.includes(profile));
+    });
+    document.querySelectorAll('.sidebar-engage').forEach(el => {
+      const allowed = (el.dataset.profiles || '').split(' ');
+      el.classList.toggle('hidden-profile', !allowed.includes(profile));
+    });
+  }
+
+  document.querySelectorAll('.profile-switcher .btn').forEach(btn => {
+    btn.addEventListener('click', () => setProfile(btn.dataset.profile));
+  });
+
+  setProfile('community');
+
+  /* ----------------------------------------------------------
+     Light / Dark Mode Toggle
+     ---------------------------------------------------------- */
+  const modeToggle = document.getElementById('modeToggle');
+  modeToggle.addEventListener('click', () => {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-bs-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-bs-theme', next);
+    modeToggle.querySelector('i').className = next === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+  });
+
+  /* ----------------------------------------------------------
+     Sidebar Collapse
+     ---------------------------------------------------------- */
+  const sidebar = document.getElementById('sidebar');
+  const collapseBtn = document.getElementById('collapseBtn');
+  const collapseIcon = document.getElementById('collapseIcon');
+
+  collapseBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+    collapseIcon.className = sidebar.classList.contains('collapsed')
+      ? 'bi bi-chevron-bar-right'
+      : 'bi bi-chevron-bar-left';
+  });
+
+  /* ----------------------------------------------------------
+     Mobile Hamburger
+     ---------------------------------------------------------- */
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+
+  hamburgerBtn.addEventListener('click', () => {
+    sidebar.classList.add('mobile-open');
+    mobileOverlay.classList.add('show');
+  });
+  mobileOverlay.addEventListener('click', () => {
+    sidebar.classList.remove('mobile-open');
+    mobileOverlay.classList.remove('show');
+  });
+
+  /* ----------------------------------------------------------
+     Command Palette (Cmd+K)
+     ---------------------------------------------------------- */
+  const cmdOverlay = document.getElementById('cmdOverlay');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdResults = document.getElementById('cmdResults');
+  const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
+
+  const allModules = [
+    { name: 'Dashboard Home', icon: 'bi-grid-1x2' },
+    { name: 'Fund Summary', icon: 'bi-bank2' },
+    { name: 'Fund Advisor Console', icon: 'bi-person-workspace' },
+    { name: 'Grant Recommendations', icon: 'bi-hand-thumbs-up' },
+    { name: 'Draft Queue', icon: 'bi-pencil-square' },
+    { name: 'Grant & Gift History', icon: 'bi-clock-history' },
+    { name: 'Fund Statements', icon: 'bi-file-earmark-text' },
+    { name: 'Documents', icon: 'bi-folder2-open' },
+    { name: 'Funding Opportunities', icon: 'bi-lightbulb' },
+    { name: 'Analytics Workspace', icon: 'bi-bar-chart-line' },
+    { name: 'Donations & Checkout', icon: 'bi-cash-stack' },
+    { name: 'Recurring Giving', icon: 'bi-arrow-repeat' },
+    { name: 'Fund Profile', icon: 'bi-person-badge' },
+    { name: 'Board Governance', icon: 'bi-briefcase' },
+    { name: 'Grant Pipeline', icon: 'bi-funnel' },
+    { name: 'Post-Award & Compliance', icon: 'bi-clipboard2-check' },
+    { name: 'Due Diligence', icon: 'bi-shield-check' },
+    { name: 'Commitment & Payout', icon: 'bi-cash-coin' },
+    { name: 'Cash-Flow Forecasting', icon: 'bi-activity' },
+    { name: 'Endowment & Portfolio', icon: 'bi-graph-up-arrow' },
+    { name: 'Impact & Outcomes', icon: 'bi-bullseye' },
+    { name: 'Fund Opening Wizard', icon: 'bi-magic' },
+    { name: 'Opportunity Marketplace', icon: 'bi-shop-window' },
+    { name: 'Campaign Management', icon: 'bi-megaphone' },
+    { name: 'Event Registration', icon: 'bi-calendar-event' },
+    { name: 'Volunteer Management', icon: 'bi-people' },
+    { name: 'Membership Lifecycle', icon: 'bi-person-vcard' },
+    { name: 'Task Inbox', icon: 'bi-inbox' },
+    { name: 'Messaging Center', icon: 'bi-chat-dots' },
+    { name: 'Notifications Engine', icon: 'bi-bell' },
+    { name: 'Commenting & Collaboration', icon: 'bi-chat-square-text' },
+    { name: 'Admin Studio', icon: 'bi-sliders2' },
+    { name: 'Integration Hub', icon: 'bi-plug' },
+    { name: 'Mobile Companion', icon: 'bi-phone' },
+  ];
+
+  function openCmdPalette() {
+    cmdOverlay.classList.add('open');
+    cmdInput.value = '';
+    renderCmdResults('');
+    setTimeout(() => cmdInput.focus(), 50);
+  }
+
+  function closeCmdPalette() {
+    cmdOverlay.classList.remove('open');
+  }
+
+  function renderCmdResults(query) {
+    const q = query.toLowerCase().trim();
+    const filtered = q ? allModules.filter(m => m.name.toLowerCase().includes(q)) : allModules.slice(0, 8);
+    cmdResults.innerHTML = filtered.map(m =>
+      '<div class="cmd-result-item"><i class="bi ' + m.icon + '"></i><span>' + m.name + '</span></div>'
+    ).join('');
+  }
+
+  cmdPaletteBtn.addEventListener('click', openCmdPalette);
+  cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) closeCmdPalette(); });
+  cmdInput.addEventListener('input', e => renderCmdResults(e.target.value));
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      if (cmdOverlay.classList.contains('open')) closeCmdPalette();
+      else openCmdPalette();
+    }
+    if (e.key === 'Escape' && cmdOverlay.classList.contains('open')) closeCmdPalette();
+  });
+
+  /* ----------------------------------------------------------
+     Sidebar Nav Active State
+     ---------------------------------------------------------- */
+  document.querySelectorAll('.sidebar-nav .nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.sidebar-nav .nav-item').forEach(n => n.classList.remove('active'));
+      item.classList.add('active');
+      // Close mobile sidebar on nav click
+      if (window.innerWidth < 992) {
+        sidebar.classList.remove('mobile-open');
+        mobileOverlay.classList.remove('show');
+      }
+    });
+  });
+
+  /* ----------------------------------------------------------
+     Theme Workbench Radius Display
+     ---------------------------------------------------------- */
+  const thRadius = document.getElementById('thRadius');
+  const thRadiusVal = document.getElementById('thRadiusVal');
+  if (thRadius && thRadiusVal) {
+    thRadius.addEventListener('input', () => {
+      thRadiusVal.textContent = thRadius.value + 'rem';
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Theme Workbench Binding
+     ---------------------------------------------------------- */
+  if (typeof AtlasTheme !== 'undefined' && AtlasTheme.bindThemeWorkbench) {
+    AtlasTheme.bindThemeWorkbench({
+      defaults: {
+        primary: '#c9a84c',
+        secondary: '#8a8578',
+        accent: '#0a1628',
+        radius: '0.5rem',
+        headerBgLight: '#f5f0e8',
+        footerBgLight: '#f5f0e8',
+        mode: 'light'
+      },
+      ids: {
+        primary: 'thPrimary',
+        secondary: 'thSecondary',
+        accent: 'thAccent',
+        radius: 'thRadius',
+        modeToggle: 'modeToggle',
+        preset: 'thPreset',
+        exportBtn: 'thExport',
+        importBtn: 'thImport',
+        output: 'thOutput'
+      },
+      presets: {
+        atlas:  { primary: '#0d6efd', secondary: '#6c757d', accent: '#fd7e14', radius: '1rem' },
+        forest: { primary: '#2d6a4f', secondary: '#40916c', accent: '#d4a373', radius: '0.75rem' },
+        sunset: { primary: '#e07a5f', secondary: '#3d405b', accent: '#f2cc8f', radius: '1.2rem' },
+        ocean:  { primary: '#0077b6', secondary: '#023e8a', accent: '#90e0ef', radius: '0.5rem' },
+        mono:   { primary: '#212529', secondary: '#495057', accent: '#adb5bd', radius: '0.25rem' }
+      }
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
