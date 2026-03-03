@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="generator" content="VNote">
+
+    <title>gofund-features</title>
+
+    <style type="text/css">
+    div.code-toolbar > div.toolbar {
+    display: none;
+}
+
+    </style>
+
+    <style type="text/css">
+    *,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.container-fluid {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.col, .col-1, .col-10, .col-11, .col-12, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9, .col-auto, .col-lg, .col-lg-1, .col-lg-10, .col-lg-11, .col-lg-12, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-lg-auto, .col-md, .col-md-1, .col-md-10, .col-md-11, .col-md-12, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-auto, .col-sm, .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-auto, .col-xl, .col-xl-1, .col-xl-10, .col-xl-11, .col-xl-12, .col-xl-2, .col-xl-3, .col-xl-4, .col-xl-5, .col-xl-6, .col-xl-7, .col-xl-8, .col-xl-9, .col-xl-auto {
+    position: relative;
+    width: 100%;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.col-12 {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    .col-md-3 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 25%;
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+}
+
+@media (min-width: 768px) {
+    .col-md-9 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 75%;
+        flex: 0 0 75%;
+        max-width: 75%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .col-xl-2 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 16.666667%;
+        flex: 0 0 16.666667%;
+        max-width: 16.666667%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .col-xl-10 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 83.333333%;
+        flex: 0 0 83.333333%;
+        max-width: 83.333333%;
+    }
+}
+
+@media (min-width: 768px) {
+    .pt-md-3, .py-md-3 {
+        padding-top: 1rem!important;
+    }
+}
+
+@media (min-width: 768px) {
+    .pb-md-3, .py-md-3 {
+        padding-bottom: 1rem!important;
+    }
+}
+
+@media (min-width: 768px) {
+    .pl-md-5, .px-md-5 {
+        padding-left: 3rem!important;
+    }
+}
+
+.d-none {
+    display: none!important;
+}
+
+@media (min-width: 1200px) {
+    .d-xl-block {
+        display: block!important;
+    }
+}
+
+@media (min-width: 768px) {
+    .d-md-block {
+        display: block!important;
+    }
+}
+
+.bd-content {
+    -webkit-box-ordinal-group: 1;
+    -ms-flex-order: 0;
+    order: 0;
+}
+
+.bd-toc {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 4rem;
+    height: calc(100vh - 10rem);
+    overflow-y: auto;
+}
+
+.bd-toc {
+    -webkit-box-ordinal-group: 2;
+    -ms-flex-order: 1;
+    order: 1;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    font-size: .875rem;
+}
+
+.section-nav {
+    padding-left: 0;
+}
+
+.section-nav ul {
+    font-size: .875rem;
+    list-style-type: none;
+}
+
+.section-nav li {
+    font-size: .875rem;
+}
+
+.section-nav a {
+    color: inherit !important;
+    white-space: nowrap;
+}
+
+.row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+@media (min-width: 1200px) {
+    .flex-xl-nowrap {
+        flex-wrap: nowrap !important;
+    }
+}
+
+#floating-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #00897B;
+    position: fixed;
+    top: .5rem;
+    right: .5rem;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px #666;
+}
+
+#floating-button .more {
+    color: #F5F5F5;
+    position: absolute;
+    top: 0;
+    display: block;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    line-height: 2.5rem;
+    font-size: 2rem;
+    font-family: 'monospace';
+    font-weight: 300;
+}
+
+.hide-none {
+    display: none !important;
+}
+
+.col-expand {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 3rem !important;
+}
+
+.outline-bold {
+    font-weight: bolder !important;
+}
+
+@media print {
+    #floating-button {
+        display: none !important;
+    }
+}
+
+
+    #vx-content.vx-section-number, #vx-content.vx-section-number-2 h1, #vx-content.vx-section-number-3 h1, #vx-content.vx-section-number-3 h2 { counter-reset: section1 0 section2 0 section3 0 section4 0 section5 0 section6 0; }
+#vx-content.vx-section-number-1 h1, #vx-content.vx-section-number-2 h2, #vx-content.vx-section-number-3 h3 { counter-reset: section2 0 section3 0 section4 0 seciton5 0 section6 0; }
+#vx-content.vx-section-number-1 h2, #vx-content.vx-section-number-2 h3, #vx-content.vx-section-number-3 h4 { counter-reset: section3 0 section4 0 section5 0 section6 0; }
+#vx-content.vx-section-number-1 h3, #vx-content.vx-section-number-2 h4, #vx-content.vx-section-number-3 h5 { counter-reset: section4 0 section5 0 section6 0; }
+#vx-content.vx-section-number-1 h4, #vx-content.vx-section-number-2 h5 { counter-reset: section5 0 section6 0; }
+#vx-content.vx-section-number-1 h5 { counter-reset: section6 0; }
+#vx-content.vx-section-number-1 h1::before, #vx-content.vx-section-number-2 h2::before, #vx-content.vx-section-number-3 h3::before { counter-increment: section1 1; content: counter(section1) ". "; }
+#vx-content.vx-section-number-1 h2::before, #vx-content.vx-section-number-2 h3::before, #vx-content.vx-section-number-3 h4::before { counter-increment: section2 1; content: counter(section1) "." counter(section2) ". "; }
+#vx-content.vx-section-number-1 h3::before, #vx-content.vx-section-number-2 h4::before, #vx-content.vx-section-number-3 h5::before { counter-increment: section3 1; content: counter(section1) "." counter(section2) "." counter(section3) ". "; }
+#vx-content.vx-section-number-1 h4::before, #vx-content.vx-section-number-2 h5::before, #vx-content.vx-section-number-3 h6::before { counter-increment: section4 1; content: counter(section1) "." counter(section2) "." counter(section3) "." counter(section4) ". "; }
+#vx-content.vx-section-number-1 h5::before, #vx-content.vx-section-number-2 h6::before { counter-increment: section5 1; content: counter(section1) "." counter(section2) "." counter(section3) "." counter(section4) "." counter(section5) ". "; }
+#vx-content.vx-section-number-1 h6::before { counter-increment: section6 1; content: counter(section1) "." counter(section2) "." counter(section3) "." counter(section4) "." counter(section5) "." counter(section6) ". "; }
+#vx-content.vx-constrain-image-width img, #vx-content.vx-constrain-image-width div.vx-plantuml-graph > svg, #vx-content.vx-constrain-image-width div.vx-mermaid-graph, #vx-content.vx-constrain-image-width div.vx-flowchartjs-graph, #vx-content.vx-constrain-image-width div.vx-wavedrom-graph { max-width: 100% !important; height: auto !important; }
+figure { margin: auto; }
+figcaption { font-style: italic; }
+#vx-content.vx-image-align-center figure { text-align: center; }
+#vx-content.vx-image-align-center figcaption { text-align: center; }
+#vx-content.vx-image-align-center div.vx-plantuml-graph, #vx-content.vx-image-align-center div.vx-mermaid-graph, #vx-content.vx-image-align-center div.vx-flowchartjs-graph, #vx-content.vx-image-align-center div.vx-wavedrom-graph { margin-left: auto; margin-right: auto; }
+.vx-table-of-contents ol { list-style: none; }
+#vx-content.vx-section-number-1 .vx-table-of-contents ol { counter-reset: toc 0; }
+#vx-content.vx-section-number-1 .vx-table-of-contents ol li { counter-increment: toc 1; }
+#vx-content.vx-section-number-1 .vx-table-of-contents ol li::before { content: counters(toc, ".") ". "; font-family: cursive; }
+#vx-content.vx-section-number-2 .vx-table-of-contents > ol > li ol { counter-reset: toc 0; }
+#vx-content.vx-section-number-2 .vx-table-of-contents > ol > li ol li { counter-increment: toc 1; }
+#vx-content.vx-section-number-2 .vx-table-of-contents > ol > li ol li::before { content: counters(toc, ".") ". "; font-family: cursive; }
+#vx-content.vx-section-number-3 .vx-table-of-contents > ol > li > ol > li ol { counter-reset: toc 0; }
+#vx-content.vx-section-number-3 .vx-table-of-contents > ol > li > ol > li ol li { counter-increment: toc 1; }
+#vx-content.vx-section-number-3 .vx-table-of-contents > ol > li > ol > li ol li::before { content: counters(toc, ".") ". "; font-family: cursive; }
+.vx-header-anchor { visibility: hidden; vertical-align: middle; }
+.vx-header-anchor::after { content: attr(vx-data-anchor-icon); }
+#vx-content h1:hover .vx-header-anchor, #vx-content h2:hover .vx-header-anchor, #vx-content h3:hover .vx-header-anchor, #vx-content h4:hover .vx-header-anchor, #vx-content h5:hover .vx-header-anchor, #vx-content h6:hover .vx-header-anchor { visibility: visible; vertical-align: middle; }
+#vx-content.vx-indent-first-line p { text-indent: 2em; }
+body.vx-transparent-background { background-color: transparent !important; }
+#vx-content.vx-nonscrollable pre { white-space: pre-wrap !important; word-break: break-all !important; overflow: hidden !important; }
+#vx-content.vx-nonscrollable pre code { white-space: pre-wrap !important; word-break: break-all !important; }
+#vx-content.vx-nonscrollable code, #vx-content.vx-nonscrollable a { word-break: break-all !important; }
+body { margin: 0px auto; font-family: "YaHei Consolas Hybrid", "Noto Sans", "Helvetica Neue", "Segoe UI", Helvetica, Tahoma, Arial, Geneva, Georgia, Palatino, "Times New Roman", 冬青黑体, "Microsoft YaHei", 微软雅黑, "Microsoft YaHei UI", "WenQuanYi Micro Hei", 文泉驿雅黑, Dengxian, 等线体, STXihei, 华文细黑, "Liberation Sans", "Droid Sans", NSimSun, 新宋体, SimSun, 宋体, "Apple Color Emoji", "Segoe UI Emoji"; color: rgb(204, 209, 216); line-height: 1.5; padding: 16px; background-color: rgb(51, 56, 66); font-size: 16px; }
+h1, h2, h3, h4, h5, h6 { color: rgb(224, 108, 117); font-weight: bold; margin-top: 20px; margin-bottom: 10px; padding: 0px; }
+p { padding: 0px; margin-bottom: 16px; }
+h1 { font-size: 26px; }
+h2 { font-size: 24px; }
+h3 { font-size: 22px; }
+h4 { font-size: 20px; }
+h5 { font-size: 19px; }
+h6 { font-size: 18px; }
+a { color: rgb(97, 175, 239); margin: 0px; padding: 0px; vertical-align: baseline; text-decoration: none; word-break: break-word; }
+a:hover { text-decoration: underline; }
+a:visited { color: rgb(186, 104, 200); }
+ul, ol { padding: 0px 0px 0px 24px; }
+li { line-height: 24px; }
+li ul, li ol { margin-left: 16px; }
+p, ul, ol { font-size: 16px; line-height: 24px; }
+mark { color: rgb(0, 0, 0); background-color: rgb(196, 196, 0); }
+pre { display: block; overflow: auto hidden; tab-size: 4; }
+code { font-family: "YaHei Consolas Hybrid", Consolas, Monaco, "Andale Mono", monospace, "Courier New"; color: rgb(152, 195, 121); word-break: break-word; }
+pre code { display: block; padding-left: 0.5em; padding-right: 0.5em; color: rgb(152, 195, 121); background-color: rgb(45, 50, 59); line-height: 1.5; font-family: "YaHei Consolas Hybrid", Consolas, Monaco, "Andale Mono", monospace, "Courier New"; white-space: pre; tab-size: 4; }
+aside { display: block; float: right; width: 390px; }
+blockquote { color: rgb(171, 178, 191); border-left: 0.5em solid rgb(171, 178, 191); padding: 0px 1em; margin-left: 0px; }
+blockquote p { color: rgb(171, 178, 191); }
+hr { display: block; text-align: left; margin: 1em 0px; border: none; height: 2px; background-color: rgb(76, 85, 98); }
+table { padding: 0px; margin: 1rem 0.5rem; border-collapse: collapse; }
+table tr { border-top: 1px solid rgb(76, 85, 98); background-color: rgb(49, 55, 64); margin: 0px; padding: 0px; }
+table tr:hover { background-color: rgb(59, 66, 76); }
+table tr th { font-weight: bold; border: 1px solid rgb(76, 85, 98); margin: 0px; padding: 6px 13px; }
+table tr td { border: 1px solid rgb(76, 85, 98); margin: 0px; padding: 6px 13px; }
+table tr th :first-child, table tr td :first-child { margin-top: 0px; }
+table tr th :last-child, table tr td :last-child { margin-bottom: 0px; }
+div.vx-mermaid-graph { margin: 16px 0px; overflow-y: hidden; background: rgb(176, 190, 197); color: rgb(108, 108, 108); }
+div.vx-flowchartjs-graph { padding: 0px 5px; margin: 16px 0px; width: fit-content; overflow: hidden; background: rgb(176, 190, 197); color: rgb(108, 108, 108); }
+div.vx-wavedrom-graph { padding: 0px 5px; margin: 16px 0px; width: fit-content; overflow: hidden; background: rgb(176, 190, 197); color: rgb(108, 108, 108); }
+div.vx-plantuml-graph { padding: 5px 5px 0px; margin: 16px 0px; width: fit-content; overflow: hidden; background: rgb(176, 190, 197); color: rgb(108, 108, 108); }
+::selection { background-color: rgb(12, 123, 255); color: rgb(227, 229, 233); }
+::-webkit-scrollbar { background-color: rgb(42, 47, 54); width: 14px; height: 14px; border: none; }
+::-webkit-scrollbar-corner { background-color: rgb(42, 47, 54); }
+::-webkit-scrollbar-button { height: 14px; width: 14px; background-color: rgb(42, 47, 54); }
+::-webkit-scrollbar-button:hover { background-color: rgb(83, 93, 108); }
+::-webkit-scrollbar-button:active { background-color: rgb(49, 55, 64); }
+::-webkit-scrollbar-track { background-color: rgb(42, 47, 54); }
+::-webkit-scrollbar-thumb { border: none; background-color: rgb(59, 66, 76); }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(83, 93, 108); }
+::-webkit-scrollbar-thumb:active { background-color: rgb(76, 85, 98); }
+::-webkit-scrollbar-button:horizontal:increment { background-image: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?><svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 12L31 24L19 36" stroke="%239ea5b4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'); background-repeat: no-repeat; background-size: contain; }
+::-webkit-scrollbar-button:horizontal:decrement { background-image: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?><svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M31 36L19 24L31 12" stroke="%239ea5b4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'); background-repeat: no-repeat; background-size: contain; }
+::-webkit-scrollbar-button:vertical:increment { background-image: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?><svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 18L24 30L12 18" stroke="%239ea5b4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'); background-repeat: no-repeat; background-size: contain; }
+::-webkit-scrollbar-button:vertical:decrement { background-image: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?><svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 30L25 18L37 30" stroke="%239ea5b4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'); background-repeat: no-repeat; background-size: contain; }
+#vx-content span.vx-search-match { color: rgb(34, 34, 34); background-color: rgb(77, 182, 172); }
+#vx-content span.vx-current-search-match { color: rgb(34, 34, 34); background-color: rgb(102, 187, 106); }
+code[class*="language-"], pre[class*="language-"] { color: rgb(204, 204, 204); background: none; font-size: 1em; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; overflow-wrap: normal; line-height: 1.5; tab-size: 4; hyphens: none; }
+pre[class*="language-"] { padding: 1em; margin: 0.5em 0px; overflow: auto; }
+:not(pre) > code[class*="language-"], pre[class*="language-"] { background: rgb(45, 50, 59); }
+:not(pre) > code[class*="language-"] { padding: 0.1em; border-radius: 0.3em; white-space: normal; }
+.token.comment, .token.block-comment, .token.prolog, .token.doctype, .token.cdata { color: rgb(153, 153, 153); }
+.token.punctuation { color: rgb(204, 204, 204); }
+.token.tag, .token.attr-name, .token.namespace, .token.deleted { color: rgb(226, 119, 122); }
+.token.function-name { color: rgb(97, 150, 204); }
+.token.boolean, .token.number, .token.function { color: rgb(240, 141, 73); }
+.token.property, .token.class-name, .token.constant, .token.symbol { color: rgb(248, 197, 85); }
+.token.selector, .token.important, .token.atrule, .token.keyword, .token.builtin { color: rgb(204, 153, 205); }
+.token.string, .token.char, .token.attr-value, .token.regex, .token.variable { color: rgb(126, 198, 153); }
+.token.operator, .token.entity, .token.url { color: rgb(103, 205, 204); }
+.token.important, .token.bold { font-weight: bold; }
+.token.italic { font-style: italic; }
+.token.entity { cursor: help; }
+.token.inserted { color: green; }
+pre[class*="language-"].line-numbers { position: relative; padding-left: 3.8em; counter-reset: linenumber 0; }
+pre[class*="language-"].line-numbers > code { position: relative; white-space: inherit; }
+.line-numbers .line-numbers-rows { position: absolute; pointer-events: none; top: 0px; font-size: 100%; left: -3.8em; width: 3em; letter-spacing: -1px; border-right: 1px solid rgb(153, 153, 153); user-select: none; }
+.line-numbers-rows > span { display: block; counter-increment: linenumber 1; }
+.line-numbers-rows > span::before { content: counter(linenumber); color: rgb(153, 153, 153); display: block; padding-right: 0.8em; text-align: right; }
+div.code-toolbar { position: relative; }
+div.code-toolbar > .toolbar { position: absolute; top: 0.3em; right: 0.2em; transition: opacity 0.3s ease-in-out 0s; opacity: 0; }
+div.code-toolbar:hover > .toolbar { opacity: 1; }
+div.code-toolbar:focus-within > .toolbar { opacity: 1; }
+div.code-toolbar > .toolbar .toolbar-item { display: inline-block; }
+div.code-toolbar > .toolbar a { cursor: pointer; }
+div.code-toolbar > .toolbar button { background: none; border: 0px; color: inherit; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; font-size: inherit; font-family: inherit; font-optical-sizing: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; line-height: normal; overflow: visible; padding: 0px; user-select: none; }
+div.code-toolbar > .toolbar a, div.code-toolbar > .toolbar button, div.code-toolbar > .toolbar span { color: rgb(187, 187, 187); font-size: 0.8em; padding: 0px 0.5em; background: rgba(224, 224, 224, 0.2); box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 0px 0px; border-radius: 0.5em; }
+div.code-toolbar > .toolbar a:hover, div.code-toolbar > .toolbar a:focus, div.code-toolbar > .toolbar button:hover, div.code-toolbar > .toolbar button:focus, div.code-toolbar > .toolbar span:hover, div.code-toolbar > .toolbar span:focus { color: inherit; text-decoration: none; }
+.vx-image-view-image { transition: all 0.3s ease 0s; }
+.vx-modal-box { display: none; position: fixed; z-index: 1000; padding-top: 50px; left: 0px; top: 0px; width: 100%; height: 100%; overflow: hidden; background-color: rgba(51, 56, 66, 0.85); }
+.vx-modal-content { margin: auto; display: block; width: auto; height: auto; cursor: move; }
+.vx-modal-content { animation-name: zoom; animation-duration: 0.6s; }
+@-webkit-keyframes zoom { 
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+@keyframes zoom { 
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+span.vx-modal-close { position: absolute; z-index: 1000; top: 15px; right: 35px; color: rgb(171, 178, 191); font-size: 40px; font-weight: bold; transition: all 0.3s ease 0s; }
+span.vx-modal-close:hover, span.vx-modal-close:focus { color: rgb(215, 218, 224); text-decoration: none; cursor: pointer; }
+ul.contains-task-list { list-style-type: none; }
+.vx-alert { position: relative; padding: 0.75rem 1.25rem; margin-bottom: 1rem; border: 1px solid transparent; border-radius: 0.25rem; }
+.alert-primary { color: rgb(0, 64, 133); background-color: rgb(204, 229, 255); border-color: rgb(184, 218, 255); }
+.alert-secondary { color: rgb(56, 61, 65); background-color: rgb(226, 227, 229); border-color: rgb(214, 216, 219); }
+.alert-success { color: rgb(21, 87, 36); background-color: rgb(212, 237, 218); border-color: rgb(195, 230, 203); }
+.alert-info { color: rgb(12, 84, 96); background-color: rgb(209, 236, 241); border-color: rgb(190, 229, 235); }
+.alert-warning { color: rgb(133, 100, 4); background-color: rgb(255, 243, 205); border-color: rgb(255, 238, 186); }
+.alert-danger { color: rgb(114, 28, 36); background-color: rgb(248, 215, 218); border-color: rgb(245, 198, 203); }
+.alert-light { color: rgb(129, 129, 130); background-color: rgb(254, 254, 254); border-color: rgb(253, 253, 254); }
+.alert-dark { color: rgb(27, 30, 33); background-color: rgb(214, 216, 217); border-color: rgb(198, 200, 202); }
+
+    </style>
+
+    <script type="text/javascript">
+        var vxOutlineToc = [];
+
+var setVisible = function(node, visible) {
+    var cl = 'hide-none';
+    if (visible) {
+        node.classList.remove(cl);
+    } else {
+        node.classList.add(cl);
+    }
+};
+
+var isVisible = function(node) {
+    var cl = 'hide-none';
+    return !node.classList.contains(cl);
+};
+
+var setPostContentExpanded = function(node, expanded) {
+    var cl = 'col-expand';
+    if (expanded) {
+        node.classList.add(cl);
+    } else {
+        node.classList.remove(cl);
+    }
+};
+
+var setOutlinePanelVisible = function(visible) {
+    var outlinePanel = document.getElementById('outline-panel');
+    var postContent = document.getElementById('post-content');
+
+    setVisible(outlinePanel, visible);
+    setPostContentExpanded(postContent, !visible);
+};
+
+var isOutlinePanelVisible = function() {
+    var outlinePanel = document.getElementById('outline-panel');
+    return isVisible(outlinePanel);
+};
+
+window.addEventListener('load', function() {
+    var outlinePanel = document.getElementById('outline-panel');
+    outlinePanel.style.display = 'initial';
+
+    var floatingContainer = document.getElementById('container-floating');
+    floatingContainer.style.display = 'initial';
+
+    var outlineContent = document.getElementById('outline-content');
+    var postContent = document.getElementById('post-content');
+
+    // Escape @text to Html.
+    var escapeHtml = function(text) {
+        var map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+
+        return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    // Fetch the outline.
+    var headers = postContent.querySelectorAll("h1, h2, h3, h4, h5, h6");
+    vxOutlineToc = [];
+    for (var i = 0; i < headers.length; ++i) {
+        var header = headers[i];
+
+        vxOutlineToc.push({
+            level: parseInt(header.tagName.substr(1)),
+            anchor: header.id,
+            title: escapeHtml(header.textContent)
+        });
+    }
+
+    if (vxOutlineToc.length == 0) {
+        setOutlinePanelVisible(false);
+        setVisible(floatingContainer, false);
+        return;
+    }
+
+    var baseLevel = baseLevelOfToc(vxOutlineToc);
+    var tocTree = tocToTree(toPerfectToc(vxOutlineToc, baseLevel), baseLevel);
+
+    outlineContent.innerHTML = tocTree;
+    setOutlinePanelVisible(true);
+    setVisible(floatingContainer, true);
+});
+
+// Return the topest level of @vxOutlineToc, starting from 1.
+var baseLevelOfToc = function(p_toc) {
+    var level = -1;
+    for (i in p_toc) {
+        if (level == -1) {
+            level = p_toc[i].level;
+        } else if (level > p_toc[i].level) {
+            level = p_toc[i].level;
+        }
+    }
+
+    if (level == -1) {
+        level = 1;
+    }
+
+    return level;
+};
+
+// Handle wrong title levels, such as '#' followed by '###'
+var toPerfectToc = function(p_toc, p_baseLevel) {
+    var i;
+    var curLevel = p_baseLevel - 1;
+    var perfToc = [];
+    for (i in p_toc) {
+        var item = p_toc[i];
+
+        // Insert empty header.
+        while (item.level > curLevel + 1) {
+            curLevel += 1;
+            var tmp = { level: curLevel,
+                        anchor: '',
+                        title: '[EMPTY]'
+                      };
+            perfToc.push(tmp);
+        }
+
+        perfToc.push(item);
+        curLevel = item.level;
+    }
+
+    return perfToc;
+};
+
+var itemToHtml = function(item) {
+    return '<a href="#' + item.anchor + '" title="' + item.title + '" data="' + item.anchor + '">' + item.title + '</a>';
+};
+
+// Turn a perfect toc to a tree using <ul>
+var tocToTree = function(p_toc, p_baseLevel) {
+    var i;
+    var front = '<li>';
+    var ending = ['</li>'];
+    var curLevel = p_baseLevel;
+    for (i in p_toc) {
+        var item = p_toc[i];
+        if (item.level == curLevel) {
+            front += '</li>';
+            front += '<li>';
+            front += itemToHtml(item);
+        } else if (item.level > curLevel) {
+            // assert(item.level - curLevel == 1)
+            front += '<ul>';
+            ending.push('</ul>');
+            front += '<li>';
+            front += itemToHtml(item);
+            ending.push('</li>');
+            curLevel = item.level;
+        } else {
+            while (item.level < curLevel) {
+                var ele = ending.pop();
+                front += ele;
+                if (ele == '</ul>') {
+                    curLevel--;
+                }
+            }
+            front += '</li>';
+            front += '<li>';
+            front += itemToHtml(item);
+        }
+    }
+    while (ending.length > 0) {
+        front += ending.pop();
+    }
+    front = front.replace("<li></li>", "");
+    front = '<ul>' + front + '</ul>';
+    return front;
+};
+
+var toggleMore = function() {
+    if (vxOutlineToc.length == 0) {
+        return;
+    }
+
+    var p = document.getElementById('floating-more');
+    if (isOutlinePanelVisible()) {
+        p.textContent = '<';
+        setOutlinePanelVisible(false);
+    } else {
+        p.textContent = '>';
+        setOutlinePanelVisible(true);
+    }
+};
+
+window.addEventListener('scroll', function() {
+    if (vxOutlineToc.length == 0 || !isOutlinePanelVisible()) {
+        return;
+    }
+
+    var postContent = document.getElementById('post-content');
+    var scrollTop = document.documentElement.scrollTop
+                    || document.body.scrollTop
+                    || window.pageYOffset;
+    var eles = postContent.querySelectorAll("h1, h2, h3, h4, h5, h6");
+
+    if (eles.length == 0) {
+        return;
+    }
+
+    var idx = -1;
+    var biaScrollTop = scrollTop + 50;
+    for (var i = 0; i < eles.length; ++i) {
+        if (biaScrollTop >= eles[i].offsetTop) {
+            idx = i;
+        } else {
+            break;
+        }
+    }
+
+    var header = '';
+    if (idx != -1) {
+        header = eles[idx].id;
+    }
+
+    highlightItemOnlyInOutline(header);
+});
+
+var highlightItemOnlyInOutline = function(id) {
+    var cl = 'outline-bold';
+    var outlineContent = document.getElementById('outline-content');
+    var eles = outlineContent.querySelectorAll("a");
+    var target = null;
+    for (var i = 0; i < eles.length; ++i) {
+        var ele = eles[i];
+        if (ele.getAttribute('data') == id) {
+            target = ele;
+            ele.classList.add(cl);
+        } else {
+            ele.classList.remove(cl);
+        }
+    }
+
+    // TODO: scroll target into view within the outline panel scroll area.
+};
+
+    </script>
+
+    <!-- VX_SCRIPTS_PLACEHOLDER -->
+
+    <!-- VX_HEAD_PLACEHOLDER -->
+</head>
+<body class="vx-transparent-background">
+    <div class="container-fluid">
+    <div class="row flex-xl-nowrap">
+        <!-- VX_OUTLINE_PANEL_START -->
+        <div id="outline-panel" style="display:none;" class="d-none d-md-block d-xl-block col-md-3 col-xl-2 bd-toc">
+            <div id="outline-content" class="section-nav"></div>
+        </div>
+        <!-- VX_OUTLINE_PANEL_END -->
+
+        <div id="post-content" class="col-12 col-md-9 col-xl-10 py-md-3 pl-md-5 bd-content">
+        <div id="vx-content" class="vx-constrain-image-width line-numbers"><h1 id="gofund-feature-summary" class="source-line" data-source-line="0">GOfund Feature Summary<a class="vx-header-anchor" href="#gofund-feature-summary" vx-data-anchor-icon="¶"></a></h1>
+<p class="source-line" data-source-line="2"><em>Last updated: March 1, 2026</em></p>
+<h2 id="scope" class="source-line" data-source-line="4">Scope<a class="vx-header-anchor" href="#scope" vx-data-anchor-icon="¶"></a></h2>
+<p class="source-line" data-source-line="6">This summary is based on the baseline code in:</p>
+<ul>
+<li class="source-line" data-source-line="8"><code>/Users/paul/Projects/BcoGO/src/GOfund/GOfund.Web</code></li>
+<li class="source-line" data-source-line="9"><code>/Users/paul/Projects/BcoGO/src/GOfund/GOfund.Services</code></li>
+</ul>
+<p class="source-line" data-source-line="11">It captures capabilities currently implemented in the donor/fundholder portal layer (not speculative roadmap items).</p>
+<h2 id="1)-access,-identity,-and-security" class="source-line" data-source-line="13">1) Access, Identity, and Security<a class="vx-header-anchor" href="#1)-access,-identity,-and-security" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="15">Multi-tenant portal architecture (tenant-aware routing, tenant-specific auth cookies).</li>
+<li class="source-line" data-source-line="16">Authenticated-by-default Razor Pages with selected anonymous routes for login/invite/onboarding/impersonation.</li>
+<li class="source-line" data-source-line="17">Email/password login with tenant settings gate for allowing sign-ins.</li>
+<li class="source-line" data-source-line="18">Optional tenant-controlled 2FA flow.</li>
+<li class="source-line" data-source-line="19">Invite-based onboarding with invite lifecycle states (in-progress, completed, resend on expired invites).</li>
+<li class="source-line" data-source-line="20">New user onboarding endpoint for account bootstrap flow.</li>
+<li class="source-line" data-source-line="21">Impersonation flow using encrypted short-lived payloads and explicit impersonation claims.</li>
+<li class="source-line" data-source-line="22">Session support with per-user timezone and IANA timezone claims used across pages.</li>
+<li class="source-line" data-source-line="23">Standard Identity account management pages (password/email/2FA/recovery controls).</li>
+</ul>
+<h2 id="2)-navigation-and-portal-shell" class="source-line" data-source-line="25">2) Navigation and Portal Shell<a class="vx-header-anchor" href="#2)-navigation-and-portal-shell" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="27">Top navigation with profile-aware and settings-aware feature visibility.</li>
+<li class="source-line" data-source-line="28">Fund selector behavior with automatic default fund selection if user has one fund.</li>
+<li class="source-line" data-source-line="29">Quick access to grant draft cart/count from navigation.</li>
+<li class="source-line" data-source-line="30">Optional Recurring Donations link in profile menu.</li>
+<li class="source-line" data-source-line="31">Optional cross-link to GOdonate ("Give to Another Fund") via secure SSO-style redirect payload.</li>
+<li class="source-line" data-source-line="32">Tenant-configured header text/footer content rendered in portal pages.</li>
+</ul>
+<h2 id="3)-home-experience" class="source-line" data-source-line="34">3) Home Experience<a class="vx-header-anchor" href="#3)-home-experience" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="36">Optional home page enablement (otherwise redirect to Fund Summary).</li>
+<li class="source-line" data-source-line="37">Optional homepage hero image.</li>
+<li class="source-line" data-source-line="38">Configurable homepage context content.</li>
+<li class="source-line" data-source-line="39">Fund-specific action cards for grant recommendation and grant history (permission-gated).</li>
+<li class="source-line" data-source-line="40">Featured funding opportunities on home.</li>
+<li class="source-line" data-source-line="41">Optional RSS/Atom news feed block with async load and recent item rendering.</li>
+</ul>
+<h2 id="4)-fund-summary-and-fund-level-visibility" class="source-line" data-source-line="43">4) Fund Summary and Fund-Level Visibility<a class="vx-header-anchor" href="#4)-fund-summary-and-fund-level-visibility" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="45">Fund summary view with:</li>
+<li class="source-line" data-source-line="46">Fund code, fund name, fund type, primary donor/contact labeling.</li>
+<li class="source-line" data-source-line="47">Balance, spendable/available-to-grant amount, pending amount.</li>
+<li class="source-line" data-source-line="48">With/without-accounting behavior for spendable display logic.</li>
+<li class="source-line" data-source-line="49">Configurable minimum balance enforcement context used in recommendation flows.</li>
+<li class="source-line" data-source-line="50">Top-3 gift history and top-3 grant history tables.</li>
+<li class="source-line" data-source-line="51">Scheduled distributions and pending disbursements tables.</li>
+<li class="source-line" data-source-line="52">Per-fund and per-department content/header/footer/logo overrides.</li>
+<li class="source-line" data-source-line="53">Donation modal entry from fund page (if donations enabled).</li>
+<li class="source-line" data-source-line="54">Fund-level document visibility (permission + setting controlled).</li>
+</ul>
+<h2 id="5)-fund-statements" class="source-line" data-source-line="56">5) Fund Statements<a class="vx-header-anchor" href="#5)-fund-statements" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="58">Fund statement page and PDF retrieval with fund-level authorization checks.</li>
+<li class="source-line" data-source-line="59">Permission-gated statement access (<code>GrantDetailDrillDownAccess</code> + settings checks).</li>
+<li class="source-line" data-source-line="60">Tenant and department overrides for statement availability.</li>
+<li class="source-line" data-source-line="61">Configurable statement date window min/max enforcement.</li>
+<li class="source-line" data-source-line="62">Optional fiscal year default start-date mode.</li>
+<li class="source-line" data-source-line="63">Optional fund group print checkbox if user has fund-group access.</li>
+<li class="source-line" data-source-line="64">Statement viewed event publishing for analytics/audit logging.</li>
+</ul>
+<h2 id="6)-grant-recommendation-workflows" class="source-line" data-source-line="66">6) Grant Recommendation Workflows<a class="vx-header-anchor" href="#6)-grant-recommendation-workflows" vx-data-anchor-icon="¶"></a></h2>
+<h3 id="6.1-organization-grants" class="source-line" data-source-line="68">6.1 Organization Grants<a class="vx-header-anchor" href="#6.1-organization-grants" vx-data-anchor-icon="¶"></a></h3>
+<ul>
+<li class="source-line" data-source-line="70">Recommend grant to external organization flow.</li>
+<li class="source-line" data-source-line="71">Organization source options:</li>
+<li class="source-line" data-source-line="72">Existing org selection.</li>
+<li class="source-line" data-source-line="73">Recent org selection.</li>
+<li class="source-line" data-source-line="74">CRA charity search integration.</li>
+<li class="source-line" data-source-line="75">IRS tax-exempt organization search integration.</li>
+<li class="source-line" data-source-line="76">New organization creation with full contact/address validation.</li>
+<li class="source-line" data-source-line="77">Amount validation (required, &gt;0, two decimal precision) with min/max/available checks.</li>
+<li class="source-line" data-source-line="78">Grant timing options:</li>
+<li class="source-line" data-source-line="79">ASAP.</li>
+<li class="source-line" data-source-line="80">Specific date.</li>
+<li class="source-line" data-source-line="81">Recurring (frequency + start/end).</li>
+<li class="source-line" data-source-line="82">Grant type and purpose controls, including designated giving requirements.</li>
+<li class="source-line" data-source-line="83">Optional recommendation note and optional/required comments based on settings.</li>
+<li class="source-line" data-source-line="84">Optional/required file attachments (with max size checks and file reconstruction support when editing drafts).</li>
+<li class="source-line" data-source-line="85">Optional dedication/in-memory/in-honor fields with conditional validation.</li>
+<li class="source-line" data-source-line="86">Optional anonymity and certification requirement.</li>
+<li class="source-line" data-source-line="87">Proposed address update capture.</li>
+<li class="source-line" data-source-line="88">Custom form payload support (JSON definition + JSON response pattern).</li>
+<li class="source-line" data-source-line="89">Funding-opportunity and request-prefill support.</li>
+<li class="source-line" data-source-line="90">Submit-now path (creates recommendation) and submit-later path (saves draft).</li>
+</ul>
+<h3 id="6.2-interfund-grants" class="source-line" data-source-line="92">6.2 Interfund Grants<a class="vx-header-anchor" href="#6.2-interfund-grants" vx-data-anchor-icon="¶"></a></h3>
+<ul>
+<li class="source-line" data-source-line="94">Recommend grant from one fund to another established fund.</li>
+<li class="source-line" data-source-line="95">Gift fund selection constrained to eligible funds.</li>
+<li class="source-line" data-source-line="96">Validation for amount, timing, certification, comments/purpose requirements (settings-driven).</li>
+<li class="source-line" data-source-line="97">Optional file attachments and custom form payload support.</li>
+<li class="source-line" data-source-line="98">Submit-now and submit-later draft support.</li>
+</ul>
+<h3 id="6.3-error-handling-and-follow-up" class="source-line" data-source-line="100">6.3 Error Handling and Follow-Up<a class="vx-header-anchor" href="#6.3-error-handling-and-follow-up" vx-data-anchor-icon="¶"></a></h3>
+<ul>
+<li class="source-line" data-source-line="102">Specific handling for spendable-balance and eligibility exceptions.</li>
+<li class="source-line" data-source-line="103">Post-submission draft status update to completed.</li>
+<li class="source-line" data-source-line="104">Confirmation email workflow (settings/template driven).</li>
+<li class="source-line" data-source-line="105">Error logging to CRM/GoFund logs on submission failures.</li>
+<li class="source-line" data-source-line="106">Cache invalidation handlers tied to new recommendation activity.</li>
+</ul>
+<h2 id="7)-draft-recommendation-queue" class="source-line" data-source-line="108">7) Draft Recommendation Queue<a class="vx-header-anchor" href="#7)-draft-recommendation-queue" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="110">Draft list page for pending recommendation drafts.</li>
+<li class="source-line" data-source-line="111">Edit, delete, submit single, submit all actions.</li>
+<li class="source-line" data-source-line="112">Batch submit with success/failure tracking and toast feedback.</li>
+<li class="source-line" data-source-line="113">Draft statuses supported in flow (including ready-to-submit, completed, error handling paths).</li>
+<li class="source-line" data-source-line="114">Confirmation notifications for single and batch submission paths.</li>
+</ul>
+<h2 id="8)-grant-and-gift-history" class="source-line" data-source-line="116">8) Grant and Gift History<a class="vx-header-anchor" href="#8)-grant-and-gift-history" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="118">Separate Grant History and Gift History pages.</li>
+<li class="source-line" data-source-line="119">Fund/date filtering with session-persisted filters.</li>
+<li class="source-line" data-source-line="120">Grant history additional filter by recipient/applicant.</li>
+<li class="source-line" data-source-line="121">Permission checks by fund connection (<code>GrantHistoryAccess</code>, <code>GiftHistoryAccess</code>).</li>
+<li class="source-line" data-source-line="122">Clear filter actions.</li>
+<li class="source-line" data-source-line="123">XLSX export for both grant and gift history.</li>
+<li class="source-line" data-source-line="124">Export events published for logging/analytics.</li>
+</ul>
+<h2 id="9)-funding-opportunities" class="source-line" data-source-line="126">9) Funding Opportunities<a class="vx-header-anchor" href="#9)-funding-opportunities" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="128">Funding opportunities list page (published opportunities).</li>
+<li class="source-line" data-source-line="129">Featured vs non-featured grouping for UI.</li>
+<li class="source-line" data-source-line="130">Opportunity detail page with access checks against user fund connections.</li>
+<li class="source-line" data-source-line="131">Recommend-from-opportunity path support.</li>
+<li class="source-line" data-source-line="132">Opportunity image endpoints (thumbnail/primary image handlers).</li>
+</ul>
+<h2 id="10)-charts-and-analytics-views" class="source-line" data-source-line="134">10) Charts and Analytics Views<a class="vx-header-anchor" href="#10)-charts-and-analytics-views" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="136">Fund charts page with chart catalog and ordering.</li>
+<li class="source-line" data-source-line="137">Date/fund filter persistence in session.</li>
+<li class="source-line" data-source-line="138">Async chart loading endpoint.</li>
+<li class="source-line" data-source-line="139">Chart types include number cards and Chart.js visualizations.</li>
+<li class="source-line" data-source-line="140">Server-side chart generation helpers and error capture per chart.</li>
+</ul>
+<h2 id="11)-documents" class="source-line" data-source-line="142">11) Documents<a class="vx-header-anchor" href="#11)-documents" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="144">Documents page for:</li>
+<li class="source-line" data-source-line="145">Global/shared GOfund documents.</li>
+<li class="source-line" data-source-line="146">Fund-specific documents by connected fund.</li>
+<li class="source-line" data-source-line="147">Fund filter and "ignore fund filter" mode.</li>
+<li class="source-line" data-source-line="148">Permission-gated fund document visibility (<code>DocumentAccess</code>).</li>
+<li class="source-line" data-source-line="149">File download streaming via documents service (SharePoint-backed in current implementation).</li>
+</ul>
+<h2 id="12)-donations-and-checkout" class="source-line" data-source-line="151">12) Donations and Checkout<a class="vx-header-anchor" href="#12)-donations-and-checkout" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="153">Donation initiation from fund page.</li>
+<li class="source-line" data-source-line="154">Donation details support:</li>
+<li class="source-line" data-source-line="155">Amount.</li>
+<li class="source-line" data-source-line="156">Gift type/designated purpose.</li>
+<li class="source-line" data-source-line="157">Dedication fields and notification addressee details.</li>
+<li class="source-line" data-source-line="158">Checkout flow with existing donor selection or new donor capture.</li>
+<li class="source-line" data-source-line="159">Stripe payment intent generation and payment transaction updates.</li>
+<li class="source-line" data-source-line="160">Donation transaction flattening from donation records into transaction.</li>
+<li class="source-line" data-source-line="161">One-time and recurring frequency selection in checkout (if recurring enabled).</li>
+<li class="source-line" data-source-line="162">Completion page:</li>
+<li class="source-line" data-source-line="163">Stripe payment verification.</li>
+<li class="source-line" data-source-line="164">Transaction fee capture.</li>
+<li class="source-line" data-source-line="165">Receipt rendering from template.</li>
+<li class="source-line" data-source-line="166">Confirmation email send with dedupe guard.</li>
+</ul>
+<h2 id="13)-recurring-donations-management" class="source-line" data-source-line="168">13) Recurring Donations Management<a class="vx-header-anchor" href="#13)-recurring-donations-management" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="170">Recurring donations list page (active/inactive filtering).</li>
+<li class="source-line" data-source-line="171">Actions from list/detail: retry, pause, cancel, resume.</li>
+<li class="source-line" data-source-line="172">Retry action queues background processing job.</li>
+<li class="source-line" data-source-line="173">Detail page for recurring donation editing/replacement.</li>
+<li class="source-line" data-source-line="174">Up to 12 fund/amount split slots on recurring donation model.</li>
+<li class="source-line" data-source-line="175">Validation for required donor/frequency/next occurrence and positive amounts.</li>
+<li class="source-line" data-source-line="176">Guardrail: total amount cannot change during edit; replacement workflow required for changes.</li>
+<li class="source-line" data-source-line="177">Timeline note creation on recurring actions/replacements.</li>
+</ul>
+<h2 id="14)-fund-profile-management" class="source-line" data-source-line="179">14) Fund Profile Management<a class="vx-header-anchor" href="#14)-fund-profile-management" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="181">Standard fund profile edit:</li>
+<li class="source-line" data-source-line="182">Formal fund name.</li>
+<li class="source-line" data-source-line="183">Grantmaking anonymity.</li>
+<li class="source-line" data-source-line="184">Purpose text.</li>
+<li class="source-line" data-source-line="185">Extended profile edit variant (Dubuque flow) with:</li>
+<li class="source-line" data-source-line="186">Giving center profile content.</li>
+<li class="source-line" data-source-line="187">At-a-glance sections.</li>
+<li class="source-line" data-source-line="188">About/mission/story blocks.</li>
+<li class="source-line" data-source-line="189">Contact/social fields.</li>
+<li class="source-line" data-source-line="190">Media/file uploads (logo, photos, Form 990).</li>
+<li class="source-line" data-source-line="191">Fund profile update permission enforcement (<code>FundProfileUpdateAccess</code>).</li>
+</ul>
+<h2 id="15)-branding,-theming,-and-content-customization" class="source-line" data-source-line="193">15) Branding, Theming, and Content Customization<a class="vx-header-anchor" href="#15)-branding,-theming,-and-content-customization" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="195">Tenant theme style injection via tag helper.</li>
+<li class="source-line" data-source-line="196">Runtime theme colors for primary/secondary/link/navbar with contrast handling.</li>
+<li class="source-line" data-source-line="197">Tenant/dept logo endpoints for navbar, fund navbar, primary logo, homepage hero.</li>
+<li class="source-line" data-source-line="198">Configurable labels for key navigation/actions (e.g., grant labels, charts label, funding opportunities label).</li>
+<li class="source-line" data-source-line="199">Header and footer configurable HTML content regions.</li>
+</ul>
+<h2 id="16)-events,-logging,-and-operational-tooling" class="source-line" data-source-line="201">16) Events, Logging, and Operational Tooling<a class="vx-header-anchor" href="#16)-events,-logging,-and-operational-tooling" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="203">Portal events for sign-in, invite lifecycle, password flows, impersonation.</li>
+<li class="source-line" data-source-line="204">Events for statement viewed and gift/grant history export.</li>
+<li class="source-line" data-source-line="205">Logger handlers and analytics handlers for key user actions.</li>
+<li class="source-line" data-source-line="206">Support diagnostics page showing routes/claims and cache flush.</li>
+<li class="source-line" data-source-line="207">Background job infrastructure (Hangfire) used for invite and recurring-payment processes.</li>
+</ul>
+<h2 id="17)-permission-and-settings-model-(cross-cutting)" class="source-line" data-source-line="209">17) Permission and Settings Model (Cross-Cutting)<a class="vx-header-anchor" href="#17)-permission-and-settings-model-(cross-cutting)" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="211">Tenant-level feature flags govern page/module visibility (home, charts, docs, opportunities, recurring, profile changes, etc.).</li>
+<li class="source-line" data-source-line="212">Department-level overrides for selected behaviors (for example, statement access and fund-specific header/footer/logo).</li>
+<li class="source-line" data-source-line="213">Fund-connection permission gates used throughout:</li>
+<li class="source-line" data-source-line="214"><code>GrantSubmissionAccess</code></li>
+<li class="source-line" data-source-line="215"><code>GrantHistoryAccess</code></li>
+<li class="source-line" data-source-line="216"><code>GiftHistoryAccess</code></li>
+<li class="source-line" data-source-line="217"><code>GrantDetailDrillDownAccess</code></li>
+<li class="source-line" data-source-line="218"><code>DocumentAccess</code></li>
+<li class="source-line" data-source-line="219"><code>FundProfileUpdateAccess</code></li>
+</ul>
+<h2 id="18)-integration-touchpoints-present-in-baseline" class="source-line" data-source-line="221">18) Integration Touchpoints Present in Baseline<a class="vx-header-anchor" href="#18)-integration-touchpoints-present-in-baseline" vx-data-anchor-icon="¶"></a></h2>
+<ul>
+<li class="source-line" data-source-line="223">CRM-centric query/command model (GOportals + akoyaGO service commands).</li>
+<li class="source-line" data-source-line="224">Accounting-aware fund calculations/labels (with-accounting vs without-accounting behavior).</li>
+<li class="source-line" data-source-line="225">Stripe integration for payment intent and payment status.</li>
+<li class="source-line" data-source-line="226">SharePoint-backed document retrieval service.</li>
+<li class="source-line" data-source-line="227">Email template generation + send pipeline for invites, confirmations, and receipts.</li>
+</ul>
+</div>
+        </div>
+    </div>
+    </div>
+
+    <!-- VX_OUTLINE_BUTTON_START -->
+    <div id="container-floating" style="display:none;" class="d-none d-md-block d-xl-block">
+        <div id="floating-button" onclick="toggleMore()">
+            <p id="floating-more" class="more">&gt;</p>
+        </div>
+    </div>
+    <!-- VX_OUTLINE_BUTTON_END -->
+</body>
+</html>
