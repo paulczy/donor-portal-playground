@@ -85,30 +85,36 @@
       padding: 5px 12px; border-radius: 10px; font-size: .82rem; font-weight: 600;
       border: 1.5px solid var(--shell-border); background: var(--shell-surface);
       cursor: pointer; transition: all .2s; color: var(--bs-body-color); white-space: nowrap;
+      max-width: 280px;
+    }
+    .fund-switcher-btn .fund-name {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; display: inline-block;
     }
     .fund-switcher-btn:hover { border-color: var(--tenant-primary); }
     .fund-switcher-btn .fund-balance {
       font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
       background: color-mix(in srgb, var(--tenant-primary) 12%, transparent);
-      color: var(--tenant-primary);
+      color: var(--tenant-primary); flex-shrink: 0;
     }
     .fund-switcher-dropdown {
       display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
-      min-width: 280px; background: var(--shell-surface); border: 1px solid var(--shell-border);
+      min-width: 300px; max-width: 380px; background: var(--shell-surface); border: 1px solid var(--shell-border);
       border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.12); z-index: 300; padding: 8px;
+      max-height: 60vh; overflow-y: auto;
     }
     .fund-switcher-dropdown.open { display: block; }
     html[data-bs-theme="dark"] .fund-switcher-dropdown { box-shadow: 0 12px 40px rgba(0,0,0,.4); }
     .fund-search { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--shell-border); background: transparent; font-size: .82rem; color: var(--bs-body-color); margin-bottom: 6px; }
     .fund-search:focus { outline: none; border-color: var(--tenant-primary); }
     .fund-option {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: .82rem;
       transition: background .15s; border: none; background: transparent; width: 100%; text-align: left; color: var(--bs-body-color);
     }
+    .fund-option > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
     .fund-option:hover { background: color-mix(in srgb, var(--tenant-primary) 8%, transparent); }
     .fund-option.active { background: color-mix(in srgb, var(--tenant-primary) 12%, transparent); font-weight: 600; }
-    .fund-option .fund-amt { font-family: "Sora", sans-serif; font-weight: 600; font-size: .78rem; color: var(--tenant-primary); }
+    .fund-option .fund-amt { font-family: "Sora", sans-serif; font-weight: 600; font-size: .78rem; color: var(--tenant-primary); flex-shrink: 0; white-space: nowrap; }
 
     /* ============================================================
        RIBBON NAVIGATION
@@ -385,22 +391,45 @@
       body.nav-sidebar.sidebar-collapsed .mosaic-wrap { margin-left: 0 !important; }
 
       .mosaic { grid-template-columns: 1fr; }
-      .span-3,.span-4,.span-6,.span-8,.span-12 { grid-column: span 1; }
-      .topbar { flex-wrap: wrap; gap: 8px; }
+      .span-3,.span-4,.span-6,.span-8,.span-12,
+      .quick-links-bar,
+      .hero-card { grid-column: span 1 !important; }
+      .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
+      .brand { font-size: 1rem; }
       .search-box { order: 10; max-width: 100%; flex-basis: 100%; }
-      .kpi-strip { gap: 16px; }
+      .user-pill { font-size: .76rem; padding: 4px 10px 4px 4px; }
+      .user-pill .avatar { width: 24px; height: 24px; font-size: .7rem; }
+      .topbar-btn { width: 32px; height: 32px; font-size: .92rem; }
+      .kpi-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .kpi-item .kpi-val { font-size: 1.2rem; }
       .hero-card { padding: 20px; }
       .hero-card h2 { font-size: 1.2rem; }
+      .hero-card p { font-size: .8rem; }
+      .ribbon { padding: 0 10px; }
       .ribbon-tabs { gap: 0; }
       .ribbon-tab { padding: 8px 10px 6px; font-size: .72rem; }
-      .fund-switcher-btn { font-size: .76rem; padding: 4px 8px; }
+      .ribbon-tab i { display: none; }
+      .fund-switcher { max-width: none; }
+      .fund-switcher-btn { font-size: .76rem; padding: 4px 8px; max-width: 200px; }
+      .fund-switcher-btn .fund-name { max-width: 120px; }
       .fund-switcher-btn .fund-balance { display: none; }
+      .fund-switcher-dropdown {
+        position: fixed; left: 10px; right: 10px; top: auto;
+        min-width: auto; max-width: none; width: auto;
+        margin-top: 8px;
+      }
+      .quick-links-bar { gap: 6px; }
       .quick-link { padding: 8px 14px; font-size: .78rem; }
+      .m-card-body { padding: 14px 14px 16px; }
     }
     @media (max-width: 480px) {
-      .mosaic { padding: 0 12px 16px; gap: 8px; }
+      .mosaic { padding: 0 10px 16px; gap: 8px; }
       .ribbon-tab .tab-count { display: none; }
+      .ribbon-tab { padding: 8px 8px 6px; font-size: .68rem; }
+      .topbar { padding: 8px 10px; }
+      .kpi-item .kpi-val { font-size: 1rem; }
+      .quick-link { padding: 6px 10px; font-size: .72rem; gap: 4px; }
+      .quick-link i { font-size: .8rem; }
     }
   </style>
 </head>
@@ -461,23 +490,27 @@
   <div class="fund-switcher" id="fundSwitcher">
     <button class="fund-switcher-btn" onclick="toggleFundDropdown()">
       <i class="bi bi-wallet2"></i>
-      <span id="activeFundName">Smith Family Fund</span>
+      <span class="fund-name" id="activeFundName" title="Smith Family Fund">Smith Family Fund</span>
       <span class="fund-balance" id="activeFundBalance">$1.2M</span>
       <i class="bi bi-chevron-down" style="font-size:.7rem;opacity:.6"></i>
     </button>
     <div class="fund-switcher-dropdown" id="fundDropdown">
       <input type="text" class="fund-search" placeholder="Search funds..." oninput="filterFunds(this.value)">
       <button class="fund-option active" data-fund="Smith Family Fund" data-balance="$1.2M" onclick="selectFund(this)">
-        <span><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-finance)"></i> Smith Family Fund</span>
+        <span title="Smith Family Fund"><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-finance)"></i> Smith Family Fund</span>
         <span class="fund-amt">$1,247,800</span>
       </button>
       <button class="fund-option" data-fund="Rivera Education DAF" data-balance="$680K" onclick="selectFund(this)">
-        <span><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-core)"></i> Rivera Education DAF</span>
+        <span title="Rivera Education DAF"><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-core)"></i> Rivera Education DAF</span>
         <span class="fund-amt">$680,200</span>
       </button>
-      <button class="fund-option" data-fund="Arts & Culture Pool" data-balance="$490K" onclick="selectFund(this)">
-        <span><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-governance)"></i> Arts &amp; Culture Pool</span>
+      <button class="fund-option" data-fund="Arts &amp; Culture Pool" data-balance="$490K" onclick="selectFund(this)">
+        <span title="Arts &amp; Culture Pool"><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-governance)"></i> Arts &amp; Culture Pool</span>
         <span class="fund-amt">$490,600</span>
+      </button>
+      <button class="fund-option" data-fund="The Margaret &amp; William Richardson Memorial Scholarship Endowment" data-balance="$2.1M" onclick="selectFund(this)">
+        <span title="The Margaret &amp; William Richardson Memorial Scholarship Endowment"><i class="bi bi-wallet2" style="margin-right:6px;color:var(--mod-engage)"></i> The Margaret &amp; William Richardson Memorial Scholarship Endowment</span>
+        <span class="fund-amt">$2,142,300</span>
       </button>
     </div>
   </div>
@@ -1012,7 +1045,10 @@
   function selectFund(option) {
     document.querySelectorAll('.fund-option').forEach(function(o) { o.classList.remove('active'); });
     option.classList.add('active');
-    document.getElementById('activeFundName').textContent = option.getAttribute('data-fund');
+    var name = option.getAttribute('data-fund');
+    var el = document.getElementById('activeFundName');
+    el.textContent = name;
+    el.title = name;
     document.getElementById('activeFundBalance').textContent = option.getAttribute('data-balance');
     document.getElementById('fundDropdown').classList.remove('open');
   }
